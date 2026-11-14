@@ -1,0 +1,366 @@
+[
+  [
+    "python-async",
+    "Python · asyncio",
+    "https://docs.python.org/3/library/asyncio-task.html",
+    "官方文档",
+    "基础"
+  ],
+  [
+    "fastapi",
+    "FastAPI · 并发与 async",
+    "https://fastapi.tiangolo.com/async/",
+    "官方文档",
+    "后端"
+  ],
+  [
+    "pydantic",
+    "Pydantic · Models",
+    "https://docs.pydantic.dev/latest/concepts/models/",
+    "官方文档",
+    "契约"
+  ],
+  [
+    "transformer",
+    "Attention Is All You Need",
+    "https://arxiv.org/abs/1706.03762",
+    "论文",
+    "模型基础"
+  ],
+  [
+    "tokenizer",
+    "Hugging Face · Tokenizers",
+    "https://huggingface.co/learn/llm-course/chapter2/4",
+    "官方课程",
+    "模型基础"
+  ],
+  [
+    "hf-agents",
+    "Hugging Face · What is an Agent?",
+    "https://huggingface.co/learn/agents-course/unit1/what-are-agents",
+    "官方课程",
+    "Agent"
+  ],
+  [
+    "patterns",
+    "Anthropic · Building effective agents",
+    "https://www.anthropic.com/research/building-effective-agents",
+    "工程文章",
+    "架构"
+  ],
+  [
+    "text-api",
+    "OpenAI · Text generation",
+    "https://developers.openai.com/api/docs/guides/text",
+    "官方文档",
+    "API"
+  ],
+  [
+    "prompt",
+    "OpenAI · Prompt engineering",
+    "https://developers.openai.com/api/docs/guides/prompt-engineering",
+    "官方文档",
+    "提示词"
+  ],
+  [
+    "structured",
+    "OpenAI · Structured outputs",
+    "https://developers.openai.com/api/docs/guides/structured-outputs",
+    "官方文档",
+    "契约"
+  ],
+  [
+    "function",
+    "OpenAI · Function calling",
+    "https://developers.openai.com/api/docs/guides/function-calling",
+    "官方文档",
+    "工具"
+  ],
+  [
+    "sdk-run",
+    "Agents SDK · Running agents",
+    "https://openai.github.io/openai-agents-python/running_agents/",
+    "官方文档",
+    "运行时"
+  ],
+  [
+    "sdk-handoff",
+    "Agents SDK · Handoffs",
+    "https://openai.github.io/openai-agents-python/handoffs/",
+    "官方文档",
+    "多Agent"
+  ],
+  [
+    "sdk-tools",
+    "Agents SDK · Tools",
+    "https://openai.github.io/openai-agents-python/tools/",
+    "官方文档",
+    "工具"
+  ],
+  [
+    "sdk-guard",
+    "Agents SDK · Guardrails",
+    "https://openai.github.io/openai-agents-python/guardrails/",
+    "官方文档",
+    "安全"
+  ],
+  [
+    "sdk-session",
+    "Agents SDK · Sessions",
+    "https://openai.github.io/openai-agents-python/sessions/",
+    "官方文档",
+    "记忆"
+  ],
+  [
+    "sdk-trace",
+    "Agents SDK · Tracing",
+    "https://openai.github.io/openai-agents-python/tracing/",
+    "官方文档",
+    "可观测"
+  ],
+  [
+    "conversation",
+    "OpenAI · Conversation state",
+    "https://developers.openai.com/api/docs/guides/conversation-state",
+    "官方文档",
+    "上下文"
+  ],
+  [
+    "context",
+    "Anthropic · Effective context engineering",
+    "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "工程文章",
+    "上下文"
+  ],
+  [
+    "graph",
+    "LangGraph · Overview",
+    "https://docs.langchain.com/oss/python/langgraph/overview",
+    "官方文档",
+    "编排"
+  ],
+  [
+    "durable",
+    "LangGraph · Persistence & replay",
+    "https://docs.langchain.com/oss/python/langgraph/persistence",
+    "官方文档",
+    "恢复"
+  ],
+  [
+    "interrupt",
+    "LangGraph · Interrupts",
+    "https://docs.langchain.com/oss/python/langgraph/interrupts",
+    "官方文档",
+    "人审"
+  ],
+  [
+    "memory",
+    "LangGraph · Memory",
+    "https://docs.langchain.com/oss/python/langgraph/memory",
+    "官方文档",
+    "记忆"
+  ],
+  [
+    "rag-paper",
+    "Retrieval-Augmented Generation",
+    "https://arxiv.org/abs/2005.11401",
+    "论文",
+    "RAG"
+  ],
+  [
+    "embeddings",
+    "OpenAI · Embeddings",
+    "https://developers.openai.com/api/docs/guides/embeddings",
+    "官方文档",
+    "检索"
+  ],
+  [
+    "retrieval",
+    "OpenAI · Retrieval",
+    "https://developers.openai.com/api/docs/guides/retrieval",
+    "官方文档",
+    "检索"
+  ],
+  [
+    "hybrid",
+    "Qdrant · Hybrid queries",
+    "https://qdrant.tech/documentation/concepts/hybrid-queries/",
+    "官方文档",
+    "检索"
+  ],
+  [
+    "ragas-precision",
+    "Ragas · Context precision",
+    "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/",
+    "官方文档",
+    "评测"
+  ],
+  [
+    "ragas-faith",
+    "Ragas · Faithfulness",
+    "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/",
+    "官方文档",
+    "评测"
+  ],
+  [
+    "lost-middle",
+    "Lost in the Middle",
+    "https://arxiv.org/abs/2307.03172",
+    "论文",
+    "上下文"
+  ],
+  [
+    "mcp-arch",
+    "MCP · Architecture",
+    "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
+    "协议文档",
+    "MCP"
+  ],
+  [
+    "mcp-tools",
+    "MCP · Tools",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+    "协议文档",
+    "MCP"
+  ],
+  [
+    "mcp-auth",
+    "MCP · Authorization",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+    "协议文档",
+    "MCP"
+  ],
+  [
+    "mcp-security",
+    "MCP · Security best practices",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices",
+    "协议文档",
+    "MCP"
+  ],
+  [
+    "owasp-injection",
+    "OWASP · Prompt Injection",
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "安全指南",
+    "安全"
+  ],
+  [
+    "owasp-agency",
+    "OWASP · Excessive Agency",
+    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+    "安全指南",
+    "安全"
+  ],
+  [
+    "bola",
+    "OWASP API1 · Broken Object Level Authorization",
+    "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+    "安全指南",
+    "权限"
+  ],
+  [
+    "rls",
+    "PostgreSQL · Row Security Policies",
+    "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "官方文档",
+    "权限"
+  ],
+  [
+    "eval",
+    "OpenAI · Evaluation best practices",
+    "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+    "官方文档",
+    "评测"
+  ],
+  [
+    "otel",
+    "OpenTelemetry · GenAI semantic conventions repository",
+    "https://github.com/open-telemetry/semantic-conventions-genai",
+    "协议文档",
+    "可观测"
+  ],
+  [
+    "rate",
+    "OpenAI · Rate limits",
+    "https://developers.openai.com/api/docs/guides/rate-limits",
+    "官方文档",
+    "可靠性"
+  ],
+  [
+    "latency",
+    "OpenAI · Latency optimization",
+    "https://developers.openai.com/api/docs/guides/latency-optimization",
+    "官方文档",
+    "性能"
+  ],
+  [
+    "caching",
+    "OpenAI · Prompt caching",
+    "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "官方文档",
+    "性能"
+  ],
+  [
+    "production",
+    "OpenAI · Production best practices",
+    "https://developers.openai.com/api/docs/guides/production-best-practices",
+    "官方文档",
+    "上线"
+  ],
+  [
+    "idempotent",
+    "AWS · Making retries safe with idempotent APIs",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "工程文章",
+    "可靠性"
+  ],
+  [
+    "react-paper",
+    "ReAct: Synergizing Reasoning and Acting",
+    "https://arxiv.org/abs/2210.03629",
+    "论文",
+    "Agent"
+  ],
+  [
+    "multi",
+    "Anthropic · Multi-agent research system",
+    "https://www.anthropic.com/research/multi-agent-research-system",
+    "工程文章",
+    "多Agent"
+  ],
+  [
+    "lora",
+    "Hugging Face PEFT · LoRA",
+    "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
+    "官方文档",
+    "微调"
+  ],
+  [
+    "sse",
+    "MDN · Using server-sent events",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+    "官方文档",
+    "交互"
+  ],
+  [
+    "promptfoo-doc",
+    "Promptfoo · Configuration",
+    "https://www.promptfoo.dev/docs/configuration/guide/",
+    "官方文档",
+    "评测"
+  ],
+  [
+    "data-controls",
+    "OpenAI · Data controls",
+    "https://developers.openai.com/api/docs/guides/your-data",
+    "官方文档",
+    "数据"
+  ],
+  [
+    "langfuse-doc",
+    "Langfuse · Observability overview",
+    "https://langfuse.com/docs/observability/overview",
+    "官方文档",
+    "可观测"
+  ]
+]

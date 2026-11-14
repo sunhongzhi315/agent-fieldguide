@@ -1,0 +1,267 @@
+[
+  {
+    "repo": "microsoft/ai-agents-for-beginners",
+    "url": "https://github.com/microsoft/ai-agents-for-beginners",
+    "checkedAt": "2026-11-12T18:13:45+08:00",
+    "branch": "main",
+    "commit": "4bcf574c06d3deb7d93566c0b69d40df1a3d1979",
+    "lastCommit": "2026-11-06T16:09:34Z",
+    "archived": false,
+    "license": "MIT",
+    "description": "18 Lessons to Get Started Building AI Agents",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/4bcf574c06d3deb7d93566c0b69d40df1a3d1979/README.md",
+        "characters": 20296
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/4bcf574c06d3deb7d93566c0b69d40df1a3d1979/LICENSE",
+        "characters": 1141
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "huggingface/agents-course",
+    "url": "https://github.com/huggingface/agents-course",
+    "checkedAt": "2026-11-12T18:13:45+08:00",
+    "branch": "main",
+    "commit": "9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
+    "lastCommit": "2026-11-03T18:32:56Z",
+    "archived": false,
+    "license": "Apache-2.0",
+    "description": "This repository contains the Hugging Face Agents Course. ",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/README.md",
+        "characters": 5276
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/LICENSE",
+        "characters": 11357
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "openai/openai-agents-python",
+    "url": "https://github.com/openai/openai-agents-python",
+    "checkedAt": "2026-11-12T18:13:45+08:00",
+    "branch": "main",
+    "commit": "64fbde5d02b42ae5f9db668eb0184cdb3fc9d775",
+    "lastCommit": "2026-11-11T13:01:18Z",
+    "archived": false,
+    "license": "MIT",
+    "description": "A lightweight, powerful framework for multi-agent workflows",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/openai/openai-agents-python/blob/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/README.md",
+        "characters": 9009
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/openai/openai-agents-python/blob/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/LICENSE",
+        "characters": 1063
+      },
+      {
+        "path": "src/agents/run.py",
+        "url": "https://github.com/openai/openai-agents-python/blob/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/src/agents/run.py",
+        "characters": 154954
+      },
+      {
+        "path": "src/agents/tool.py",
+        "url": "https://github.com/openai/openai-agents-python/blob/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/src/agents/tool.py",
+        "characters": 116811
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "langchain-ai/langgraph",
+    "url": "https://github.com/langchain-ai/langgraph",
+    "checkedAt": "2026-11-12T18:13:45+08:00",
+    "branch": "main",
+    "commit": "b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab",
+    "lastCommit": "2026-11-12T01:43:53Z",
+    "archived": false,
+    "license": "MIT",
+    "description": "Build resilient agents.",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/langchain-ai/langgraph/blob/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab/README.md",
+        "characters": 6351
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/langchain-ai/langgraph/blob/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab/LICENSE",
+        "characters": 1072
+      },
+      {
+        "path": "libs/langgraph/langgraph/types.py",
+        "url": "https://github.com/langchain-ai/langgraph/blob/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab/libs/langgraph/langgraph/types.py",
+        "characters": 38431
+      },
+      {
+        "path": "libs/langgraph/langgraph/pregel/main.py",
+        "url": "https://github.com/langchain-ai/langgraph/blob/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab/libs/langgraph/langgraph/pregel/main.py",
+        "characters": 184584
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "huggingface/smolagents",
+    "url": "https://github.com/huggingface/smolagents",
+    "checkedAt": "2026-11-12T18:13:45+08:00",
+    "branch": "main",
+    "commit": "96f33faaf028479119ec8d34507b47694cf14e34",
+    "lastCommit": "2026-10-06T09:38:53Z",
+    "archived": false,
+    "license": "Apache-2.0",
+    "description": "🤗 smolagents: a barebones library for agents that think in code.",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/huggingface/smolagents/blob/96f33faaf028479119ec8d34507b47694cf14e34/README.md",
+        "characters": 14105
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/huggingface/smolagents/blob/96f33faaf028479119ec8d34507b47694cf14e34/LICENSE",
+        "characters": 11357
+      },
+      {
+        "path": "src/smolagents/agents.py",
+        "url": "https://github.com/huggingface/smolagents/blob/96f33faaf028479119ec8d34507b47694cf14e34/src/smolagents/agents.py",
+        "characters": 80780
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "run-llama/llama_index",
+    "url": "https://github.com/run-llama/llama_index",
+    "checkedAt": "2026-11-12T18:13:51+08:00",
+    "branch": "main",
+    "commit": "baeabbfe26241a6916e13e2a8c8156a02e0602cd",
+    "lastCommit": "2026-11-11T14:37:14Z",
+    "archived": false,
+    "license": "MIT",
+    "description": "LlamaIndex is the document processing platform for AI",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/run-llama/llama_index/blob/baeabbfe26241a6916e13e2a8c8156a02e0602cd/README.md",
+        "characters": 11558
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/run-llama/llama_index/blob/baeabbfe26241a6916e13e2a8c8156a02e0602cd/LICENSE",
+        "characters": 1065
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "langgenius/dify",
+    "url": "https://github.com/langgenius/dify",
+    "checkedAt": "2026-11-12T18:13:55+08:00",
+    "branch": "main",
+    "commit": "ea974667af5e7674e6380dbb12466b66c2490fc8",
+    "lastCommit": "2026-11-12T10:00:09Z",
+    "archived": false,
+    "license": "NOASSERTION",
+    "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/langgenius/dify/blob/ea974667af5e7674e6380dbb12466b66c2490fc8/README.md",
+        "characters": 12660
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/langgenius/dify/blob/ea974667af5e7674e6380dbb12466b66c2490fc8/LICENSE",
+        "characters": 1800
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "url": "https://github.com/langfuse/langfuse",
+    "checkedAt": "2026-11-12T18:13:56+08:00",
+    "branch": "main",
+    "commit": "592f14574184400a812584a92870a45b54e92234",
+    "lastCommit": "2026-11-12T09:51:42Z",
+    "archived": false,
+    "license": "NOASSERTION",
+    "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/langfuse/langfuse/blob/592f14574184400a812584a92870a45b54e92234/README.md",
+        "characters": 58254
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/langfuse/langfuse/blob/592f14574184400a812584a92870a45b54e92234/LICENSE",
+        "characters": 1646
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "promptfoo/promptfoo",
+    "url": "https://github.com/promptfoo/promptfoo",
+    "checkedAt": "2026-11-12T18:13:56+08:00",
+    "branch": "main",
+    "commit": "e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe",
+    "lastCommit": "2026-11-12T07:12:47Z",
+    "archived": false,
+    "license": "MIT",
+    "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/promptfoo/promptfoo/blob/e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe/README.md",
+        "characters": 4595
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/promptfoo/promptfoo/blob/e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe/LICENSE",
+        "characters": 1053
+      }
+    ],
+    "status": "fetched"
+  },
+  {
+    "repo": "microsoft/agent-framework",
+    "url": "https://github.com/microsoft/agent-framework",
+    "checkedAt": "2026-11-12T18:13:56+08:00",
+    "branch": "main",
+    "commit": "01de1979b22b8ee9d877be3c4b1a7f588ba1d662",
+    "lastCommit": "2026-11-12T08:57:16Z",
+    "archived": false,
+    "license": "MIT",
+    "description": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET.",
+    "files": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/microsoft/agent-framework/blob/01de1979b22b8ee9d877be3c4b1a7f588ba1d662/README.md",
+        "characters": 14041
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/microsoft/agent-framework/blob/01de1979b22b8ee9d877be3c4b1a7f588ba1d662/LICENSE",
+        "characters": 1141
+      }
+    ],
+    "status": "fetched"
+  }
+]

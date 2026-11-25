@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/tmp/agent-fieldguide-20261125/sdk-env/bin/python",
+    "-m",
+    "pytest",
+    "tests/models/test_codex_provider.py",
+    "tests/models/test_codex_inputs.py",
+    "-q",
+    "-o",
+    "addopts=",
+    "--junitxml=/Users/sunhongzhi/Documents/ChatGPT/\u6280\u672f/agent-fieldguide/research/validation/2026-11-25/sdk-unit.xml"
+  ],
+  "source_commit": "87e8f533c3b457fe632a5eb38ac42590d7f4d9fc",
+  "exit_code": 0,
+  "scope": "Official focused upstream tests; real Python Runner with fake Core events. No real model client or native binary execution."
+}

@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-25",
+  "sdk": {
+    "source_commit": "87e8f533c3b457fe632a5eb38ac42590d7f4d9fc",
+    "focused_unit_tests": 82,
+    "native_wheel": {
+      "passed": true,
+      "version": "1.0.0a1",
+      "native": {
+        "provider_requests": 7,
+        "tool_effects": 1,
+        "resumed_tokens": 45,
+        "live_streaming": true,
+        "concurrent_survivor_and_reuse_after_cancel": true
+      }
+    },
+    "wheel_sha256": "19a49f51ff30a201252ab1059e7b3ca00ab2b53f9d935ae65c489a6ee3284eba",
+    "real_model_used": false
+  },
+  "langgraph": {
+    "old": {
+      "version": "1.2.23",
+      "python": "3.12.3",
+      "scope": "Actual installed LangGraph reducer and DeltaChannel with synthetic messages and local serialized snapshot. Not a production checkpointer, crash process, model call or data deletion test.",
+      "passed": 0,
+      "total": 4,
+      "records": [
+        {
+          "case": "batch_reset",
+          "passed": false,
+          "error_type": "AssertionError",
+          "error": "['old', 'dropped', 'kept']"
+        },
+        {
+          "case": "sequential_reset",
+          "passed": false,
+          "error_type": "AssertionError",
+          "error": "['old', 'dropped', 'kept']"
+        },
+        {
+          "case": "null_checkpoint_replay",
+          "passed": false,
+          "error_type": "TypeError",
+          "error": "'NoneType' object is not iterable"
+        },
+        {
+          "case": "snapshot_replay_and_history_boundary",
+          "passed": false,
+          "error_type": "AssertionError",
+          "error": "['old', 'dropped', 'kept']"
+        }
+      ]
+    },
+    "new": {
+      "version": "1.2.24",
+      "python": "3.12.3",
+      "scope": "Actual installed LangGraph reducer and DeltaChannel with synthetic messages and local serialized snapshot. Not a production checkpointer, crash process, model call or data deletion test.",
+      "passed": 4,
+      "total": 4,
+      "records": [
+        {
+          "case": "batch_reset",
+          "passed": true,
+          "observed": [
+            "kept"
+          ]
+        },
+        {
+          "case": "sequential_reset",
+          "passed": true,
+          "observed": [
+            "kept"
+          ]
+        },
+        {
+          "case": "null_checkpoint_replay",
+          "passed": true,
+          "observed": [
+            "kept"
+          ]
+        },
+        {
+          "case": "snapshot_replay_and_history_boundary",
+          "passed": true,
+          "observed": {
+            "current": [
+              "kept"
+            ],
+            "historical_fixture": [
+              "old"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "langfuse": {
+    "typescript_passed": 11,
+    "rust_passed": 7,
+    "complete_stack_tested": false,
+    "concurrent_overshoot_measured": false
+  },
+  "new_sources": {
+    "passed": 14,
+    "total": 14
+  }
+}

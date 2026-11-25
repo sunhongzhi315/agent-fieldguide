@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-11-25T11:49:58+08:00",
+  "target": "http://localhost:5173/",
+  "method": "Separate anonymous Chrome session controlled by agent-browser; native CUA entry points timed out twice. Existing user browser profiles were not reused.",
+  "cases": [
+    {
+      "case": "mobile_provider_preview_and_scope",
+      "viewport": [
+        390,
+        844
+      ],
+      "document_width": 390,
+      "passed": true,
+      "screenshot": "mobile-provider.png"
+    },
+    {
+      "case": "mobile_budget_interview_answer_expand",
+      "viewport": [
+        390,
+        844
+      ],
+      "document_width": 390,
+      "details_open": true,
+      "parent_open": true,
+      "answer_items": 3,
+      "passed": true,
+      "screenshot": "mobile-interview-open.png"
+    },
+    {
+      "case": "desktop_LangGraph_supplement",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "document_width": 1440,
+      "version": "LangGraph 1.2.24",
+      "old_version_evidence_visible": true,
+      "passed": true,
+      "screenshot": "desktop-state.png"
+    },
+    {
+      "case": "homepage_update_entry_navigation",
+      "result_route": "#/lesson/28",
+      "preview_visible": true,
+      "passed": true
+    },
+    {
+      "case": "validation_report_download",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "case": "browser_page_errors",
+      "count": 0,
+      "passed": true
+    }
+  ],
+  "limits": "No new authenticated progress-sync test, physical-device test or production-browser check. Screenshots are kept in local research/validation/2026-11-25, not the public source archive."
+}

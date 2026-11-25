@@ -1,0 +1,33 @@
+{
+  "version": "1.2.23",
+  "python": "3.12.3",
+  "scope": "Actual installed LangGraph reducer and DeltaChannel with synthetic messages and local serialized snapshot. Not a production checkpointer, crash process, model call or data deletion test.",
+  "passed": 0,
+  "total": 4,
+  "records": [
+    {
+      "case": "batch_reset",
+      "passed": false,
+      "error_type": "AssertionError",
+      "error": "['old', 'dropped', 'kept']"
+    },
+    {
+      "case": "sequential_reset",
+      "passed": false,
+      "error_type": "AssertionError",
+      "error": "['old', 'dropped', 'kept']"
+    },
+    {
+      "case": "null_checkpoint_replay",
+      "passed": false,
+      "error_type": "TypeError",
+      "error": "'NoneType' object is not iterable"
+    },
+    {
+      "case": "snapshot_replay_and_history_boundary",
+      "passed": false,
+      "error_type": "AssertionError",
+      "error": "['old', 'dropped', 'kept']"
+    }
+  ]
+}

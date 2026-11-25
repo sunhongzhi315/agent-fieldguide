@@ -1,6 +1,6 @@
 # Agent 工程手册
 
-中文 Agent 业务开发学习网站，覆盖从基础到上线的 32 课、32 道原创面试题、3 个企业练习项目、3 个交互实验和 10 个开源项目。课程解释关联 62 条来源记录；生成页面后复查了 111 个对外链接。
+中文 Agent 业务开发学习网站，覆盖从基础到上线的 32 课、32 道原创面试题、3 个企业练习项目、3 个交互实验和 10 个开源项目。课程关联 76 条来源记录：原始快照 62 条，2026-11-25 增加 14 条固定版本资料；不同日期的核验分别保留记录。
 
 **在线学习：[打开 Agent 工程手册](https://agent-fieldguide-shz-261112.sunhongzhi2025.chatgpt.site/)**
 
@@ -20,6 +20,10 @@
 - `research/repositories.json`：仓库固定提交与已获取的文件。
 - `research/source-check-report.json`：全部外链复查结果，保留失败重试记录。
 - `research/PRODUCT_DESIGN.md`：信息结构、交互与跨设备设计。
+- `content/verified-updates.mjs`：第 28、15、24 课及面试题的版本补充、适用条件和相关课程入口。
+- `research/verified-updates.json`：新增来源、固定提交、核验日期和结论边界。
+- [2026-11-25 验证报告](research/validation/2026-11-25/report.md)：SDK 82 项定向测试及原生 wheel 集成验证、LangGraph 四项版本对照、Langfuse 11 项 TS 用例和 7 项 Rust 单元测试。
+- [复现入口](examples/contracts/README.md)：测试脚本、所需版本、运行命令和验证限制。
 
 `content/data.json` 和 `public/downloads/` 由 `node scripts/prepare-content.mjs` 生成，不要只修改生成文件。网站中的合成业务数据、建议验收条件和面试题不是生产案例或招聘原题。
 
@@ -69,4 +73,4 @@ python3 scripts/check-sources.py
 
 当前网站没有接入真实模型，浏览课程和教学实验不会产生模型 API 调用。访问流量和保存的记录属于站点托管用量；通过 Codex 开发、修改网站属于 Codex 使用量。具体托管额度和计费规则以 [Sites 官方说明](https://learn.chatgpt.com/docs/sites?surface=web) 为准。访客登录自己的账号用于区分学习记录。
 
-研究和来源核验日期为 **2026-11-12**。真实模型质量、生产负载和两台实体设备同步尚未验证。发现错误或失效来源时，可以提交 Issue 或 Pull Request，并附上对应课程和原始资料链接。第三方资料与依赖的许可条件以其各自的许可证为准。
+原始研究快照日期为 **2026-11-12**，三项版本案例补充核验于 **2026-11-25**。CodexProvider 为 `v1.0.0-alpha.1` 预览版；测试中的模型服务使用本地替身。真实模型质量、生产负载、完整 Langfuse 基础设施及两台实体设备同步尚未验证。发现错误或失效来源时，可以提交 Issue 或 Pull Request，并附上对应课程和原始资料链接。第三方资料与依赖的许可条件以其各自的许可证为准。

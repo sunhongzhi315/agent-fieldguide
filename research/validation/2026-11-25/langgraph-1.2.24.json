@@ -1,0 +1,42 @@
+{
+  "version": "1.2.24",
+  "python": "3.12.3",
+  "scope": "Actual installed LangGraph reducer and DeltaChannel with synthetic messages and local serialized snapshot. Not a production checkpointer, crash process, model call or data deletion test.",
+  "passed": 4,
+  "total": 4,
+  "records": [
+    {
+      "case": "batch_reset",
+      "passed": true,
+      "observed": [
+        "kept"
+      ]
+    },
+    {
+      "case": "sequential_reset",
+      "passed": true,
+      "observed": [
+        "kept"
+      ]
+    },
+    {
+      "case": "null_checkpoint_replay",
+      "passed": true,
+      "observed": [
+        "kept"
+      ]
+    },
+    {
+      "case": "snapshot_replay_and_history_boundary",
+      "passed": true,
+      "observed": {
+        "current": [
+          "kept"
+        ],
+        "historical_fixture": [
+          "old"
+        ]
+      }
+    }
+  ]
+}

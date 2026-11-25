@@ -1,0 +1,14 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "spend::"
+  ],
+  "exit_code": 0,
+  "commit": "fe82bdc24d3bbaac919b20d8fe8708920a9a81a8",
+  "scope": "Tagged Rust spend unit tests, including shared user counter identity, calendar window, pricing and counter-store circuit-breaker fixture. Not full Redis/web/Postgres integration or concurrent-budget measurement.",
+  "passed": 7,
+  "total": 7,
+  "filtered_out": 274
+}

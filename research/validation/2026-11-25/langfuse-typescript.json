@@ -1,0 +1,77 @@
+{
+  "tag": "v4.83.0",
+  "commit": "fe82bdc24d3bbaac919b20d8fe8708920a9a81a8",
+  "node": "v22.16.0",
+  "typescript": "5.9.3",
+  "scope": "Execute tagged upstream TypeScript policy/window modules, plus its exact default resolver function extracted by TypeScript AST. Environment module and Decimal values are test doubles. No HTTP route, database, permission enforcement or production stack test.",
+  "passed": 11,
+  "total": 11,
+  "records": [
+    {
+      "case": "self_hosted_NONE_stays_NONE",
+      "passed": true
+    },
+    {
+      "case": "Cloud_saved_NONE_becomes_USAGE",
+      "passed": true
+    },
+    {
+      "case": "budgets_page_gate_DEV_STAGING_only",
+      "passed": true
+    },
+    {
+      "case": "key_default_used_only_without_own_budget",
+      "passed": true
+    },
+    {
+      "case": "own_TOTAL_budget_replaces_default_MONTHLY",
+      "passed": true
+    },
+    {
+      "case": "default_key_budget_has_separate_counter_id_per_key",
+      "passed": true
+    },
+    {
+      "case": "same_user_default_has_same_counter_id_across_key_resolves",
+      "passed": true
+    },
+    {
+      "case": "missing_default_and_own_means_no_limit",
+      "passed": true
+    },
+    {
+      "case": "daily_window_is_UTC_not_Beijing_midnight",
+      "passed": true
+    },
+    {
+      "case": "weekly_window_starts_Monday_UTC",
+      "passed": true
+    },
+    {
+      "case": "monthly_window_rolls_year_and_TOTAL_never_resets",
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "file": "web/src/features/ai-gateway/fns/gatewayIngestionModePolicy.ts",
+      "sha256": "0d554310f714b610063af7c78748930c540526df389cf9efeba1830741c8f863"
+    },
+    {
+      "file": "web/src/features/ai-gateway/fns/isGatewayBudgetsPageAvailable.ts",
+      "sha256": "ae7b0c514424259cec09b7b02c771bc51cbeef7f7409aa36503c78660e9631c0"
+    },
+    {
+      "file": "web/src/features/ai-gateway/fns/gatewaySpendLimitWindow.ts",
+      "sha256": "da1ca7342c55b851bd2b8fc105018f51eea1bf36b0240626f653729df3660f51"
+    },
+    {
+      "file": "web/src/features/ai-gateway/server/spendLimits/gatewayDefaultSpendLimits.ts",
+      "sha256": "04f9023743e8f45fb9f131e14fb529446ad024b1b650bc87ab608157fe80bda2"
+    },
+    {
+      "file": "web/src/features/ai-gateway/server/auth/gatewayApiKeyAuthenticator.ts",
+      "sha256": "3ab20cf1af2c88ff461ee35da47725a323a9b89719a9d87f784df05d18fa1c69"
+    }
+  ]
+}

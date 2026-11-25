@@ -1,5 +1,13 @@
 {
   "date": "2026-11-12",
+  "updatedAt": "2026-11-25",
+  "validationReport": "/downloads/validation-2026-11-25.md",
+  "supplementVerification": {
+    "date": "2026-11-25",
+    "total": 14,
+    "passed": 14,
+    "scope": "New versioned sources only. GET/title/body checks are separate from code reading and runtime tests documented in the validation report."
+  },
   "verification": {
     "total": 111,
     "passed": 111,
@@ -126,7 +134,9 @@
         "eval",
         "owasp-agency",
         "multi"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "02",
@@ -192,7 +202,9 @@
         "bola",
         "production",
         "sdk-trace"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "03",
@@ -258,7 +270,9 @@
         "conversation",
         "lost-middle",
         "context"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "04",
@@ -324,7 +338,9 @@
         "pydantic",
         "text-api",
         "production"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "05",
@@ -391,6 +407,13 @@
         "bola",
         "sdk-tools",
         "context"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "28",
+          "text": "CodexProvider 预览版：SDK 与原生工具执行器"
+        }
       ]
     },
     {
@@ -456,7 +479,9 @@
         "rate",
         "react-paper",
         "sdk-trace"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "07",
@@ -521,6 +546,13 @@
         "idempotent",
         "durable",
         "interrupt"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "28",
+          "text": "预览 provider 的审批与重放边界"
+        }
       ]
     },
     {
@@ -586,6 +618,13 @@
         "idempotent",
         "python-async",
         "rate"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "28",
+          "text": "取消之后，为什么仍要核对已发生动作"
+        }
       ]
     },
     {
@@ -651,7 +690,9 @@
         "context",
         "bola",
         "rls"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "10",
@@ -716,7 +757,9 @@
         "latency",
         "retrieval",
         "bola"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "11",
@@ -782,7 +825,9 @@
         "ragas-faith",
         "owasp-injection",
         "owasp-agency"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "12",
@@ -847,7 +892,9 @@
         "ragas-faith",
         "eval",
         "promptfoo-doc"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "13",
@@ -915,6 +962,13 @@
         "durable",
         "sdk-session",
         "bola"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "15",
+          "text": "清空当前消息不等于删除历史检查点"
+        }
       ]
     },
     {
@@ -980,6 +1034,13 @@
         "memory",
         "lost-middle",
         "eval"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "15",
+          "text": "消息重置的批处理与恢复对照"
+        }
       ]
     },
     {
@@ -1045,8 +1106,65 @@
         "durable",
         "memory",
         "interrupt",
-        "idempotent"
-      ]
+        "idempotent",
+        "graph-reset-release",
+        "graph-reset-fix",
+        "graph-reset-tests"
+      ],
+      "supplements": [
+        {
+          "id": "message-reset",
+          "title": "消息清空后，批处理与恢复重放也要成立",
+          "date": "2026-11-25",
+          "version": "LangGraph 1.2.24",
+          "status": "已发布修复",
+          "applies": "针对实验性 _messages_delta_reducer / DeltaChannel 路径。不是所有 LangGraph 消息通道的通用缺陷，也不代表历史数据已被删除。",
+          "evidence": "本地在真实安装的 1.2.23 与 1.2.24 上运行相同四个用例：旧版全部重现问题，新版全部通过。使用合成消息及本地序列化快照，未连接生产持久化器或模型。",
+          "sections": [
+            {
+              "title": "先定义清空标记的顺序语义",
+              "body": "1.2.24 的实验性 reducer 处理 REMOVE_ALL_MESSAGES 时，丢弃最后一个清空标记之前的旧消息和本批次写入，保留标记之后的消息。用 old → dropped → RESET → kept 验证，当前结果应只剩 kept；分批归并也应得到相同结果。",
+              "refs": [
+                "graph-reset-release",
+                "graph-reset-fix",
+                "graph-reset-tests"
+              ]
+            },
+            {
+              "title": "恢复必须使用同一条状态合同",
+              "body": "DeltaChannel.from_checkpoint(None) 在这个版本按空通道恢复，随后可重放消息；旧版在该路径可能把 None 传给 reducer 而报 TypeError。验收至少覆盖直接执行、分批执行、序列化快照重放和空检查点，不能只看前端列表变空。实验性 reducer 仍不等于完整 add_messages 行为。",
+              "refs": [
+                "graph-reset-fix",
+                "graph-reset-tests"
+              ]
+            },
+            {
+              "title": "当前上下文与历史副本分别处理",
+              "body": "本地测试中，重放后的当前集合只剩 kept，先前保存的合成快照仍能读取 old。这说明当前状态重置没有自动删除那份历史副本；真实系统还需分别验证 checkpointer 历史、store、缓存、日志和模型服务的保留策略。这里不声称已完成数据删除或生产恢复验收。",
+              "refs": [
+                "graph-reset-fix",
+                "durable",
+                "memory"
+              ]
+            }
+          ],
+          "exercise": "运行两个版本的同一组测试，提交版本、预期、实际输出和检查点样本；再用自己的持久化器增加进程退出后恢复的验证。不要用不可信输入反序列化测试中的本地 pickle 样本。",
+          "related": [
+            "13",
+            "14",
+            "16",
+            "31"
+          ],
+          "refs": [
+            "graph-reset-release",
+            "graph-reset-fix",
+            "graph-reset-tests",
+            "durable",
+            "memory"
+          ]
+        }
+      ],
+      "relatedUpdates": []
     },
     {
       "id": "16",
@@ -1112,6 +1230,17 @@
         "interrupt",
         "durable",
         "idempotent"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "28",
+          "text": "原生审批与 SDK 审批是两条路径"
+        },
+        {
+          "lesson": "15",
+          "text": "恢复后验证消息状态"
+        }
       ]
     },
     {
@@ -1178,7 +1307,9 @@
         "bola",
         "idempotent",
         "sdk-trace"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "18",
@@ -1243,6 +1374,13 @@
         "retrieval",
         "rls",
         "production"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "24",
+          "text": "预算主体、默认规则与权限条件"
+        }
       ]
     },
     {
@@ -1308,7 +1446,9 @@
         "owasp-agency",
         "sdk-guard",
         "eval"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "20",
@@ -1380,6 +1520,13 @@
         "latency",
         "multi",
         "sdk-run"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "24",
+          "text": "任务预算与网关周期预算分别验收"
+        }
       ]
     },
     {
@@ -1445,7 +1592,9 @@
         "promptfoo-doc",
         "production",
         "ragas-faith"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "22",
@@ -1510,7 +1659,9 @@
         "multi",
         "owasp-agency",
         "promptfoo-doc"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "23",
@@ -1574,6 +1725,13 @@
         "langfuse-doc",
         "data-controls",
         "otel"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "24",
+          "text": "计数、缺 usage 与真实账单的区别"
+        }
       ]
     },
     {
@@ -1641,8 +1799,80 @@
         "multi",
         "production",
         "data-controls",
-        "rate"
-      ]
+        "rate",
+        "gateway-budget-release",
+        "gateway-budget-runtime",
+        "gateway-budget-defaults",
+        "gateway-budget-mutations",
+        "gateway-budget-modes",
+        "gateway-budget-ui",
+        "gateway-budget-window",
+        "gateway-budget-deploy"
+      ],
+      "supplements": [
+        {
+          "id": "gateway-budget",
+          "title": "预算写了多少，还要看它何时、对谁生效",
+          "date": "2026-11-25",
+          "version": "Langfuse v4.83.0",
+          "status": "固定版本案例",
+          "applies": "该标签的 AI Gateway 实现。网关周期预算不替代任务总预算或账单核对；Cloud、自托管及页面开关必须分别判断。",
+          "evidence": "本地 11 项 TypeScript 函数用例及 7 项 Rust 预算单元测试通过。TS 环境配置和 Decimal 为测试替身，Rust 包含计数服务熔断测试；没有运行完整网关/数据库部署，也没有测量真实并发超额量或账单。",
+          "sections": [
+            {
+              "title": "默认额度是兜底规则，未必是强制上限",
+              "body": "key 或用户没有自身预算时才使用相应的默认预算；只要存在自身预算，就完全替代同范围默认值，即使周期不同。用户周期预算与 key 周期预算可同时约束请求。需要限制个人总量时，应核对管理员控制的用户范围、身份归属及 service key 条件，不能只在界面设置一个 key 默认值。",
+              "refs": [
+                "gateway-budget-defaults",
+                "gateway-budget-deploy"
+              ]
+            },
+            {
+              "title": "日预算要写清时间窗口和计数起点",
+              "body": "日、周、月窗口按 UTC 日历边界，周从周一开始，TOTAL 不按周期重置。北京时间业务日不能直接等同 daily。计数从预算创建时开始；只改金额与修改周期、删除后重建的含义不同。默认规则与自身规则切换也不能假定旧计数会自动合并。",
+              "refs": [
+                "gateway-budget-window",
+                "gateway-budget-mutations"
+              ]
+            },
+            {
+              "title": "请求前检查、响应后计费，仍可能并发超额",
+              "body": "这个标签在转发前读取累计计数，响应后异步记账，没有为在途请求预留预计成本。源码明确允许并发请求超出额度；超出多少仍需用自己的并发和定价测量。缺 usage、缺价格及计数服务不可用的分支也要单独验证，预算计数不是最终账单。",
+              "refs": [
+                "gateway-budget-runtime"
+              ]
+            },
+            {
+              "title": "记录模式与发布条件会改变可用性",
+              "body": "自托管实际处于 NONE ingestion 时，resolve 不发送预算限制；Cloud 将保存的 NONE 映射为 USAGE，不能套用自托管结论。该标签的 Budgets 页面仅对 DEV / STAGING 开放；页面是否出现与执行层是否支持不是一回事。引入 user scope 时还应按维护者要求先部署 gateway 和 worker，再部署 web，避免旧消费者拒绝 resolve 响应。",
+              "refs": [
+                "gateway-budget-modes",
+                "gateway-budget-ui",
+                "gateway-budget-deploy"
+              ]
+            }
+          ],
+          "exercise": "用合成 usage 验证同用户多 key、自身预算覆盖默认值、UTC 边界和有效记录模式；接入真实网关后，再增加 Redis 故障、缺 usage 与并发近额度测试。若业务需要预授权式硬约束，应另外验证预留、结算、释放和对账。",
+          "related": [
+            "18",
+            "20",
+            "23",
+            "28",
+            "31"
+          ],
+          "refs": [
+            "gateway-budget-release",
+            "gateway-budget-runtime",
+            "gateway-budget-defaults",
+            "gateway-budget-mutations",
+            "gateway-budget-modes",
+            "gateway-budget-ui",
+            "gateway-budget-window",
+            "gateway-budget-deploy"
+          ]
+        }
+      ],
+      "relatedUpdates": []
     },
     {
       "id": "25",
@@ -1708,7 +1938,9 @@
         "multi",
         "patterns",
         "eval"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "26",
@@ -1776,7 +2008,9 @@
         "mcp-auth",
         "mcp-security",
         "bola"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "27",
@@ -1846,7 +2080,9 @@
         "rag-paper",
         "patterns",
         "latency"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "28",
@@ -1924,8 +2160,68 @@
         "repo-llama",
         "repo-langfuse",
         "repo-ms",
-        "repo-promptfoo"
-      ]
+        "repo-promptfoo",
+        "codex-preview-release",
+        "codex-preview-contract",
+        "codex-preview-source"
+      ],
+      "supplements": [
+        {
+          "id": "codex-provider",
+          "title": "切换模型后端，也要核对执行与恢复合同",
+          "date": "2026-11-25",
+          "version": "Agents SDK v1.0.0-alpha.1",
+          "status": "预览版",
+          "applies": "仅限发行提交 87e8f533 的 CodexProvider 合同。它是可选预览能力，不能写成稳定版 1.0 或默认迁移建议。",
+          "evidence": "本地 82 项定向测试通过；校验 SHA-256 后安装原生 wheel，官方集成验证也通过。后者使用真实 Runner/Codex Core 和本地模拟模型服务，覆盖 SDK 工具审批恢复、流式输出、取消及 provider 复用，未测试真实模型质量或账号额度。",
+          "sections": [
+            {
+              "title": "先列出谁执行工具、谁处理审批",
+              "body": "Runner 负责 SDK 函数工具、handoff、SDK 审批及输出校验；Codex Core 负责模型连接和原生工作区工具。原生审批与 SDK 工具审批不是同一路径：此预览版遇到原生审批请求会结束模型调用，不能由 Runner 的 SDK 审批界面直接回答。选择 provider 也不代表所有 Python 回调自动进入原生沙箱。",
+              "refs": [
+                "codex-preview-contract",
+                "codex-preview-source"
+              ]
+            },
+            {
+              "title": "同一 Agent 不保证能力完全相同",
+              "body": "model_provider 接管模型名或默认模型的选择；Agent 上显式传入的模型对象不会仅因这个参数被替换。托管工具、服务端 response ID 和部分模型参数不具备相同合同。先用能力清单核对工具、参数、事件与历史，再决定是否切换。",
+              "refs": [
+                "codex-preview-contract"
+              ]
+            },
+            {
+              "title": "失败后先查副作用，再决定重试",
+              "body": "原生工具可能在响应失败前已改变工作区，取消和输出 guardrail 不会回滚这些动作；该实现把自动重放安全性标为 unsafe。应用仍需核对真实回执、工作区状态与业务幂等。每次模型调用使用新临时原生线程，跨调用历史由 SDK session 或应用保存。",
+              "refs": [
+                "codex-preview-contract",
+                "codex-preview-source"
+              ]
+            },
+            {
+              "title": "不要跨预览版复用检查点",
+              "body": "发行说明要求先在 v0.24.0-alpha.8 环境完成未结束的原生运行与审批。旧 SessionState 与 Runner 的 RunState 格式不同，alpha.1 应建立新的 SDK session。此迁移提示经发行说明核实；本课程没有执行真实业务检查点迁移，也没有核验认证方式对应的配额和计费。",
+              "refs": [
+                "codex-preview-release"
+              ]
+            }
+          ],
+          "exercise": "用同一只读工具比较默认 provider 与预览 provider，保留实际执行器、审批路线、参数拒绝和状态回执。无模型环境时可先运行仓库中的定向合同测试，不能把模拟结果写成真实模型效果。",
+          "related": [
+            "05",
+            "07",
+            "08",
+            "16",
+            "19"
+          ],
+          "refs": [
+            "codex-preview-release",
+            "codex-preview-contract",
+            "codex-preview-source"
+          ]
+        }
+      ],
+      "relatedUpdates": []
     },
     {
       "id": "29",
@@ -1998,7 +2294,9 @@
         "sdk-trace",
         "eval",
         "production"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "30",
@@ -2071,7 +2369,9 @@
         "durable",
         "eval",
         "sdk-trace"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     },
     {
       "id": "31",
@@ -2140,6 +2440,17 @@
         "production",
         "sdk-trace",
         "langfuse-doc"
+      ],
+      "supplements": [],
+      "relatedUpdates": [
+        {
+          "lesson": "15",
+          "text": "状态重置恢复用例"
+        },
+        {
+          "lesson": "24",
+          "text": "预算生效条件与故障用例"
+        }
       ]
     },
     {
@@ -2211,7 +2522,9 @@
         "function",
         "interrupt",
         "mcp-arch"
-      ]
+      ],
+      "supplements": [],
+      "relatedUpdates": []
     }
   ],
   "interviews": [
@@ -2231,6 +2544,7 @@
         "用评测支持升级"
       ],
       "stage": 0,
+      "supplements": [],
       "refs": [
         "patterns",
         "hf-agents",
@@ -2255,6 +2569,7 @@
         "说明取消和并发边界"
       ],
       "stage": 0,
+      "supplements": [],
       "refs": [
         "python-async",
         "fastapi",
@@ -2280,6 +2595,7 @@
         "提出可复现对照"
       ],
       "stage": 0,
+      "supplements": [],
       "refs": [
         "transformer",
         "text-api",
@@ -2305,6 +2621,7 @@
         "保留业务校验"
       ],
       "stage": 0,
+      "supplements": [],
       "refs": [
         "prompt",
         "eval",
@@ -2330,6 +2647,7 @@
         "有边界测试"
       ],
       "stage": 1,
+      "supplements": [],
       "refs": [
         "function",
         "owasp-agency",
@@ -2355,6 +2673,7 @@
         "有明确停止条件"
       ],
       "stage": 1,
+      "supplements": [],
       "refs": [
         "function",
         "sdk-run",
@@ -2379,6 +2698,7 @@
         "区分失败与未知"
       ],
       "stage": 1,
+      "supplements": [],
       "refs": [
         "sdk-tools",
         "owasp-agency",
@@ -2403,6 +2723,7 @@
         "核对已发生副作用"
       ],
       "stage": 1,
+      "supplements": [],
       "refs": [
         "latency",
         "sse",
@@ -2427,6 +2748,7 @@
         "验证实际可见结果"
       ],
       "stage": 2,
+      "supplements": [],
       "refs": [
         "retrieval",
         "rag-paper",
@@ -2451,6 +2773,7 @@
         "用数据比较"
       ],
       "stage": 2,
+      "supplements": [],
       "refs": [
         "embeddings",
         "hybrid",
@@ -2475,6 +2798,7 @@
         "覆盖拒答与版本"
       ],
       "stage": 2,
+      "supplements": [],
       "refs": [
         "retrieval",
         "rag-paper",
@@ -2500,6 +2824,7 @@
         "保留失败证据"
       ],
       "stage": 2,
+      "supplements": [],
       "refs": [
         "ragas-precision",
         "retrieval",
@@ -2524,6 +2849,7 @@
         "解释上下文选择"
       ],
       "stage": 3,
+      "supplements": [],
       "refs": [
         "conversation",
         "context",
@@ -2549,6 +2875,7 @@
         "压缩前后回归"
       ],
       "stage": 3,
+      "supplements": [],
       "refs": [
         "context",
         "conversation",
@@ -2573,13 +2900,42 @@
         "提出幂等与验证"
       ],
       "stage": 3,
+      "supplements": [
+        {
+          "title": "清空聊天后服务恢复又出现旧消息，你会检查哪些状态操作？",
+          "version": "LangGraph 1.2.24",
+          "status": "已发布修复",
+          "applies": "针对实验性 _messages_delta_reducer / DeltaChannel 路径。不是所有 LangGraph 消息通道的通用缺陷，也不代表历史数据已被删除。",
+          "answer": [
+            "检查 reducer 是否识别清空标记，并比较批次顺序、分批归并和重放结果；不要只检查 UI。",
+            "用 old、dropped、RESET、kept 和 null checkpoint 构造对照。此版本实验性通道的修复已经在本地重现，不代表所有通道都有同一问题。",
+            "分别列出当前上下文、历史检查点、store、缓存和日志的生命周期。清空当前消息不能作为历史副本已删除的证据。"
+          ],
+          "followup": "同一输入直接执行、批处理和重启恢复，怎样证明最终状态一致？还缺哪些真实持久化器证据？",
+          "rubric": [
+            "明确适用通道",
+            "覆盖批处理与重放",
+            "区分清空和历史保留"
+          ],
+          "refs": [
+            "graph-reset-release",
+            "graph-reset-fix",
+            "graph-reset-tests",
+            "durable",
+            "memory"
+          ]
+        }
+      ],
       "refs": [
         "graph",
         "patterns",
         "durable",
         "memory",
         "interrupt",
-        "idempotent"
+        "idempotent",
+        "graph-reset-release",
+        "graph-reset-fix",
+        "graph-reset-tests"
       ]
     },
     {
@@ -2598,6 +2954,7 @@
         "恢复不重复写"
       ],
       "stage": 3,
+      "supplements": [],
       "refs": [
         "owasp-agency",
         "bola",
@@ -2622,6 +2979,7 @@
         "有可查询终态"
       ],
       "stage": 4,
+      "supplements": [],
       "refs": [
         "patterns",
         "owasp-agency",
@@ -2646,6 +3004,7 @@
         "理解数据库例外"
       ],
       "stage": 4,
+      "supplements": [],
       "refs": [
         "bola",
         "mcp-auth",
@@ -2670,6 +3029,7 @@
         "安全与可用性同测"
       ],
       "stage": 4,
+      "supplements": [],
       "refs": [
         "owasp-injection",
         "context",
@@ -2694,6 +3054,7 @@
         "定义子任务终止边界"
       ],
       "stage": 4,
+      "supplements": [],
       "refs": [
         "durable",
         "idempotent",
@@ -2721,6 +3082,7 @@
         "独立验证与版本化"
       ],
       "stage": 5,
+      "supplements": [],
       "refs": [
         "eval",
         "promptfoo-doc",
@@ -2744,6 +3106,7 @@
         "终态可核对"
       ],
       "stage": 5,
+      "supplements": [],
       "refs": [
         "eval",
         "idempotent",
@@ -2768,6 +3131,7 @@
         "考虑数据边界"
       ],
       "stage": 5,
+      "supplements": [],
       "refs": [
         "sdk-trace",
         "langfuse-doc",
@@ -2791,6 +3155,35 @@
         "发布可回滚"
       ],
       "stage": 5,
+      "supplements": [
+        {
+          "title": "设置了每人预算，为什么仍可能超额，或换一个 key 后行为不同？",
+          "version": "Langfuse v4.83.0",
+          "status": "固定版本案例",
+          "applies": "该标签的 AI Gateway 实现。网关周期预算不替代任务总预算或账单核对；Cloud、自托管及页面开关必须分别判断。",
+          "answer": [
+            "先核对计数主体是任务、key 还是用户；同范围自身预算可以替代默认值，默认 key 规则不能直接充当个人不可覆盖上限。",
+            "核对 UTC 窗口、创建时刻、模式及版本。此网关请求前检查、响应后记账，没有在途预留，因此并发仍可能超额。",
+            "逐项验证多 key、近额度并发、缺 usage、Redis 故障和 Cloud/自托管差异。若要求硬约束，另设计预留、结算与对账，并报告测试覆盖范围。"
+          ],
+          "followup": "一次串行请求被拒绝，能否证明并发额度封顶？你需要哪些计数、请求和账单证据？",
+          "rubric": [
+            "解释主体与覆盖规则",
+            "说明并发和模式条件",
+            "提出可测量验收"
+          ],
+          "refs": [
+            "gateway-budget-release",
+            "gateway-budget-runtime",
+            "gateway-budget-defaults",
+            "gateway-budget-mutations",
+            "gateway-budget-modes",
+            "gateway-budget-ui",
+            "gateway-budget-window",
+            "gateway-budget-deploy"
+          ]
+        }
+      ],
       "refs": [
         "latency",
         "fastapi",
@@ -2798,7 +3191,15 @@
         "multi",
         "production",
         "data-controls",
-        "rate"
+        "rate",
+        "gateway-budget-release",
+        "gateway-budget-runtime",
+        "gateway-budget-defaults",
+        "gateway-budget-mutations",
+        "gateway-budget-modes",
+        "gateway-budget-ui",
+        "gateway-budget-window",
+        "gateway-budget-deploy"
       ]
     },
     {
@@ -2817,6 +3218,7 @@
         "总成本与故障比较"
       ],
       "stage": 6,
+      "supplements": [],
       "refs": [
         "sdk-tools",
         "sdk-handoff",
@@ -2841,6 +3243,7 @@
         "版本和安全条件"
       ],
       "stage": 6,
+      "supplements": [],
       "refs": [
         "mcp-arch",
         "mcp-tools",
@@ -2865,6 +3268,7 @@
         "理解 LoRA 限制"
       ],
       "stage": 6,
+      "supplements": [],
       "refs": [
         "prompt",
         "eval",
@@ -2891,6 +3295,30 @@
         "许可与替换成本"
       ],
       "stage": 6,
+      "supplements": [
+        {
+          "title": "同一个 Agent 只换 provider，为什么原来的审批与重试方案可能失效？",
+          "version": "Agents SDK v1.0.0-alpha.1",
+          "status": "预览版",
+          "applies": "仅限发行提交 87e8f533 的 CodexProvider 合同。它是可选预览能力，不能写成稳定版 1.0 或默认迁移建议。",
+          "answer": [
+            "先核对实际模型对象选择，再区分 SDK 工具、原生工作区工具、各自执行器及审批路线。",
+            "此预览版不能回答原生审批；原生动作可能已发生，取消或响应失败后先查回执和状态，按业务幂等条件决定重试。",
+            "旧 alpha.8 SessionState 不能直接当 Runner RunState。需按发行迁移说明处理未结束的运行、审批和会话；测试和认证配额分开说明。"
+          ],
+          "followup": "怎样设计一个不调用真实模型的合同测试？它能证明哪些行为，不能证明哪些行为？",
+          "rubric": [
+            "说清版本与预览状态",
+            "区分执行器及审批",
+            "用状态与迁移证据回答"
+          ],
+          "refs": [
+            "codex-preview-release",
+            "codex-preview-contract",
+            "codex-preview-source"
+          ]
+        }
+      ],
       "refs": [
         "sdk-run",
         "graph",
@@ -2902,7 +3330,10 @@
         "repo-llama",
         "repo-langfuse",
         "repo-ms",
-        "repo-promptfoo"
+        "repo-promptfoo",
+        "codex-preview-release",
+        "codex-preview-contract",
+        "codex-preview-source"
       ]
     },
     {
@@ -2921,6 +3352,7 @@
         "失败和生命周期"
       ],
       "stage": 7,
+      "supplements": [],
       "refs": [
         "retrieval",
         "bola",
@@ -2948,6 +3380,7 @@
         "测试范围诚实"
       ],
       "stage": 7,
+      "supplements": [],
       "refs": [
         "function",
         "bola",
@@ -2975,6 +3408,7 @@
         "修复有回归"
       ],
       "stage": 7,
+      "supplements": [],
       "refs": [
         "rate",
         "durable",
@@ -3000,6 +3434,7 @@
         "能讨论替代与局限"
       ],
       "stage": 7,
+      "supplements": [],
       "refs": [
         "patterns",
         "repo-ms",
@@ -4382,6 +4817,258 @@
       "reviewedAt": "2026-11-12",
       "takeaway": "适合 .NET / Python 团队比较编排、持久化、人工参与与可观察性。",
       "boundary": "微软托管服务的账户、计费和部署条件与框架源码许可分开。"
+    },
+    {
+      "id": "codex-preview-release",
+      "title": "Agents SDK · v1.0.0-alpha.1 发行说明",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.1",
+      "kind": "固定版本资料",
+      "topic": "预览版与迁移",
+      "takeaway": "预览版发行、安装方式及 alpha.8 到 Runner 的迁移边界。",
+      "boundary": "不是稳定版 1.0；未执行真实业务检查点迁移或账号配额核验。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:50+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.1",
+      "sha256": "244f67972b3e0c3afc4b1aa9384d226bbd2b01573bb69771e4d4f54ae4ac85c4",
+      "bytes": 157220,
+      "pageTitle": "Release Agents SDK v1.0.0-alpha.1 · openai/openai-agents-python · GitHub"
+    },
+    {
+      "id": "codex-preview-contract",
+      "title": "Agents SDK · CodexProvider 预览合同",
+      "url": "https://github.com/openai/openai-agents-python/blob/87e8f533c3b457fe632a5eb38ac42590d7f4d9fc/docs/models/codex.md",
+      "kind": "固定版本资料",
+      "topic": "工具与审批",
+      "takeaway": "区分 SDK 与原生工具、审批、模型选择、历史及支持的能力。",
+      "boundary": "只适用于固定提交的预览版；工具执行器和模型能力需逐项核对。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:51+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/87e8f533c3b457fe632a5eb38ac42590d7f4d9fc/docs/models/codex.md",
+      "sha256": "fd092d80aca3cab73e9003b766453b10594db5efb3ab4880aa218384946d67c4",
+      "bytes": 277251,
+      "pageTitle": "openai-agents-python/docs/models/codex.md at 87e8f533c3b457fe632a5eb38ac42590d7f4d9fc · openai/openai-agents-python · GitHub"
+    },
+    {
+      "id": "codex-preview-source",
+      "title": "Agents SDK · CodexProvider 实现",
+      "url": "https://github.com/openai/openai-agents-python/blob/87e8f533c3b457fe632a5eb38ac42590d7f4d9fc/src/agents/models/codex.py",
+      "kind": "固定版本资料",
+      "topic": "重试与执行",
+      "takeaway": "原生工具可能已有副作用，provider 标记重放为 unsafe。",
+      "boundary": "本地合同测试使用模拟事件，不证明真实模型或生产执行条件。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:54+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/87e8f533c3b457fe632a5eb38ac42590d7f4d9fc/src/agents/models/codex.py",
+      "sha256": "6bc12b73d94ad79e6ef12d41a234c3f77224c0ca27721a03503f538903d085e2",
+      "bytes": 591431,
+      "pageTitle": "openai-agents-python/src/agents/models/codex.py at 87e8f533c3b457fe632a5eb38ac42590d7f4d9fc · openai/openai-agents-python · GitHub"
+    },
+    {
+      "id": "graph-reset-release",
+      "title": "LangGraph · 1.2.24 发行说明",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
+      "kind": "固定版本资料",
+      "topic": "状态恢复",
+      "takeaway": "发行包含实验性消息 reducer 重置和 None checkpoint 修复。",
+      "boundary": "不推广为所有 LangGraph 通道都有同一缺陷。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:53+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
+      "sha256": "1cd96ba613632599ac54a0f8e11b711dbfb95bb844bb825bb0ea9286d0a46f3b",
+      "bytes": 150502,
+      "pageTitle": "Release langgraph==1.2.24 · langchain-ai/langgraph · GitHub"
+    },
+    {
+      "id": "graph-reset-fix",
+      "title": "LangGraph · 消息重置修复源码",
+      "url": "https://github.com/langchain-ai/langgraph/blob/8aea1fea7fb4d23344b5c3714ab86694f7744a26/libs/langgraph/langgraph/pregel/_messages.py",
+      "kind": "固定版本资料",
+      "topic": "消息状态",
+      "takeaway": "最后一次清空标记之前的消息和本批次写入被丢弃，之后的消息保留。",
+      "boundary": "实验性 reducer 不是完整 add_messages 替代；不保证历史副本删除。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:52+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langchain-ai/langgraph/blob/8aea1fea7fb4d23344b5c3714ab86694f7744a26/libs/langgraph/langgraph/pregel/_messages.py",
+      "sha256": "4de0584427d67384e4d32b1f15df3b16a1e12502b00b27b213e449654266b275",
+      "bytes": 570870,
+      "pageTitle": "langgraph/libs/langgraph/langgraph/pregel/_messages.py at 8aea1fea7fb4d23344b5c3714ab86694f7744a26 · langchain-ai/langgraph · GitHub"
+    },
+    {
+      "id": "graph-reset-tests",
+      "title": "LangGraph · 消息与通道回归测试",
+      "url": "https://github.com/langchain-ai/langgraph/blob/8aea1fea7fb4d23344b5c3714ab86694f7744a26/libs/langgraph/tests/test_channels.py",
+      "kind": "固定版本资料",
+      "topic": "恢复验收",
+      "takeaway": "覆盖消息重置、分批一致性与空检查点重放。",
+      "boundary": "本地另做两版本对照；没有验证生产持久化器和跨进程崩溃恢复。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:55+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langchain-ai/langgraph/blob/8aea1fea7fb4d23344b5c3714ab86694f7744a26/libs/langgraph/tests/test_channels.py",
+      "sha256": "02b3550fac7491c431651d54e78c101d8b7c6c92f7d97dd5ca622849c0410eac",
+      "bytes": 730780,
+      "pageTitle": "langgraph/libs/langgraph/tests/test_channels.py at 8aea1fea7fb4d23344b5c3714ab86694f7744a26 · langchain-ai/langgraph · GitHub"
+    },
+    {
+      "id": "gateway-budget-release",
+      "title": "Langfuse · v4.83.0 发行说明",
+      "url": "https://github.com/langfuse/langfuse/releases/tag/v4.83.0",
+      "kind": "固定版本资料",
+      "topic": "成本治理",
+      "takeaway": "本版包含 key、用户与默认预算能力。",
+      "boundary": "版本中的页面开关、部署顺序和执行边界需要另外核对。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:53+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langfuse/langfuse/releases/tag/v4.83.0",
+      "sha256": "05ea673fe67f465c6b379baacbc0b61d09cf4f04611f9e4f62029318bb36f912",
+      "bytes": 211150,
+      "pageTitle": "Release v4.83.0 · langfuse/langfuse · GitHub"
+    },
+    {
+      "id": "gateway-budget-runtime",
+      "title": "Langfuse · 网关预算执行源码",
+      "url": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/ai-gateway/src/spend/mod.rs",
+      "kind": "固定版本资料",
+      "topic": "并发与计费",
+      "takeaway": "请求前检查、响应后累计，没有成本预留，源码明确允许并发超额。",
+      "boundary": "不能称为严格资金封顶；没有测量真实并发超出量和账单。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:55+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/ai-gateway/src/spend/mod.rs",
+      "sha256": "a1aa7136b8fb5298734623e285e0d25b488d63a304ab0deee479a27789b3af35",
+      "bytes": 516286,
+      "pageTitle": "langfuse/ai-gateway/src/spend/mod.rs at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub"
+    },
+    {
+      "id": "gateway-budget-defaults",
+      "title": "Langfuse · 自身预算与默认预算选择",
+      "url": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/server/auth/gatewayApiKeyAuthenticator.ts",
+      "kind": "固定版本资料",
+      "topic": "预算范围",
+      "takeaway": "自身预算替代同范围默认值；默认计数身份按 key 或用户构造。",
+      "boundary": "本地测试提取原函数并使用测试 Decimal；不是数据库权限验收。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:56+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/server/auth/gatewayApiKeyAuthenticator.ts",
+      "sha256": "ed0d6596ffbc67d231e88c96ec96a60fb82991ae43c385bae9fc1a489c51da22",
+      "bytes": 412346,
+      "pageTitle": "langfuse/web/src/features/ai-gateway/server/auth/gatewayApiKeyAuthenticator.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub"
+    },
+    {
+      "id": "gateway-budget-mutations",
+      "title": "Langfuse · 预算修改与计数起点",
+      "url": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts",
+      "kind": "固定版本资料",
+      "topic": "计数生命周期",
+      "takeaway": "修改金额保留同周期记录，改周期或重建预算建立新的计数起点。",
+      "boundary": "此部分经源码核对，未对数据库事务及计数迁移做运行验证。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:58+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts",
+      "sha256": "5a4793b67e95d6486349a3f81b0dbb2c30d761bee5d9cc07d2c4cf58af0d82d7",
+      "bytes": 699735,
+      "pageTitle": "langfuse/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub"
+    },
+    {
+      "id": "gateway-budget-modes",
+      "title": "Langfuse · Cloud 与自托管记录模式",
+      "url": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/gatewayIngestionModePolicy.ts",
+      "kind": "固定版本资料",
+      "topic": "记录与预算",
+      "takeaway": "自托管 NONE 保持 NONE；Cloud 中保存的 NONE 按 USAGE 生效。",
+      "boundary": "必须根据有效模式判断，不能只读保存的配置名字。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:57+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/gatewayIngestionModePolicy.ts",
+      "sha256": "68e5dc6169dc4b33e39e3c47eb8a50e761185d487487ffb519de31fbbd554fed",
+      "bytes": 212188,
+      "pageTitle": "langfuse/web/src/features/ai-gateway/fns/gatewayIngestionModePolicy.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub"
+    },
+    {
+      "id": "gateway-budget-ui",
+      "title": "Langfuse · Budgets 页面开关",
+      "url": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/isGatewayBudgetsPageAvailable.ts",
+      "kind": "固定版本资料",
+      "topic": "版本可用性",
+      "takeaway": "该 tag 的 Budgets 页面仅对 DEV / STAGING 区域开放。",
+      "boundary": "不等于所有生产或本地界面已经开放，也不等于执行层关闭。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:57+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/isGatewayBudgetsPageAvailable.ts",
+      "sha256": "6c886980d25466c394e04f13b20db338b979d87b3855c463db9cf2b65df80271",
+      "bytes": 197505,
+      "pageTitle": "langfuse/web/src/features/ai-gateway/fns/isGatewayBudgetsPageAvailable.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub"
+    },
+    {
+      "id": "gateway-budget-window",
+      "title": "Langfuse · UTC 预算窗口",
+      "url": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/gatewaySpendLimitWindow.ts",
+      "kind": "固定版本资料",
+      "topic": "时间窗口",
+      "takeaway": "日、周、月按 UTC 日历，周一开始，TOTAL 不按周期重置。",
+      "boundary": "与北京时间业务日不同，创建和重建预算的计数起点单独核对。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:33:58+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/gatewaySpendLimitWindow.ts",
+      "sha256": "50e67d03ec8d69e6aff4bcfe8a22487104ebca0dde752357013f20ef3c271372",
+      "bytes": 226017,
+      "pageTitle": "langfuse/web/src/features/ai-gateway/fns/gatewaySpendLimitWindow.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub"
+    },
+    {
+      "id": "gateway-budget-deploy",
+      "title": "Langfuse · 用户预算及发布顺序",
+      "url": "https://github.com/langfuse/langfuse/pull/20377",
+      "kind": "固定版本资料",
+      "topic": "预算与发布",
+      "takeaway": "用户预算和 key 预算共同约束；新 user scope 要求消费者先兼容。",
+      "boundary": "维护者要求 gateway、worker 先于 web；这是源码和 PR 依据，非本项目部署验证。",
+      "reviewed": true,
+      "reviewedAt": "2026-11-25",
+      "checkedAt": "2026-11-25T11:34:02+08:00",
+      "httpStatus": 200,
+      "status": "fetched",
+      "finalUrl": "https://github.com/langfuse/langfuse/pull/20377",
+      "sha256": "833e913c5e4a8233083e39d1c43910caa1d993a963a02c1b99e228450dfd0e5b",
+      "bytes": 661933,
+      "pageTitle": "feat(ai-gateway): add Budgets page with per-user spend budgets by wochinge · Pull Request #20377 · langfuse/langfuse · GitHub"
     }
   ],
   "repos": [
@@ -4769,5 +5456,5 @@
       "licenseNote": "MIT；云服务、集成和依赖需单独确认。"
     }
   ],
-  "notes": "# Agent 业务开发：研究与学习笔记\n\n研究日期：2026-11-12（Asia/Shanghai）。面向能从事后端业务开发、希望转入 Agent 应用开发的学习者；零基础先补 Python、HTTP、数据库。主线使用 Python，概念可迁移到 TypeScript、Java 或 .NET。本文是对一手资料的归纳和课程设计，不代表作者已穷尽整个研究领域。\n\n后续对话使用方法：先按主题找到本笔记及课程条目，再读取相应来源。涉及 SDK 接口、模型、价格、配额、许可证、协议版本时重新检查官方资料。证据登记见 [source-audit.json](source-audit.json)，仓库固定提交见 [repositories.json](repositories.json)。\n\n## 研究方法与证据强度\n\n1. 定义能力问题：需要解释机制、作出取舍、实现边界、证明结果。不能用“知道框架名字”代替掌握。\n2. 资料优先级：协议/官方文档与源码用于接口语义；原始论文用于研究结论；厂商工程文章用于案例经验。厂商的一次实验不能推出行业通用收益。\n3. GitHub 项目检查 README、许可证和固定提交；对 Agents SDK、LangGraph、smolagents 额外阅读关键源码。没有声称运行过全部项目或付费云端例子。\n4. 核验分两层：链接能获取正文；正文确实支持对应结论。保留最终 URL、HTTP 状态、正文摘要与获取哈希；正文缓存只在本地，不随网站分发。\n5. 教材里的工单、租户、文档和评测数字均为原创练习数据，不能当作真实公司案例、性能成绩或行业标准。\n\n## 01. 先判断业务是否需要 Agent\n\n工作流的关键路径由代码规定；Agent 允许模型根据观察选择下一步工具。二者可以组合。明确步骤的审批流程适合工作流；开放式调查更可能需要动态决策。先建立单次调用或单 Agent 基线，只有评测发现收益才增加复杂度。[Anthropic 架构文章](https://www.anthropic.com/research/building-effective-agents)、[Hugging Face 定义](https://huggingface.co/learn/agents-course/unit1/what-are-agents)\n\n定义业务成功时写清楚最终系统状态，例如“在当前租户下创建一张经批准的工单并给出真实编号”，而不只是“回复很像客服”。把允许动作、不可接受错误、接管条件、成本和延迟放进产品验收。后者是本文基于工程资料设计的练习方法。[评测设计](https://developers.openai.com/api/docs/guides/evaluation-best-practices)\n\n## 02. 模型基础要学到能解释工程影响\n\nTransformer 原论文提出基于注意力的序列建模架构；今天的产品细节不能只由这篇论文推断。学习 token、上下文长度、输出预算、embedding、推理与训练的区别即可开始应用开发；不需要先从头训练大模型。token 不是固定一个汉字或一个单词，应使用目标模型的 tokenizer/实际 usage 测量。[Transformer](https://arxiv.org/abs/1706.03762)、[Tokenizer 课程](https://huggingface.co/learn/llm-course/chapter2/4)\n\n结构化输出约束格式，不证明事实、权限或业务状态正确。处理拒绝、截断、无输出和校验失败；业务端仍检查对象权限和字段语义。提示词应明确职责、输入边界、示例和输出条件，并作为版本化配置参加回归。[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)、[提示工程](https://developers.openai.com/api/docs/guides/prompt-engineering)\n\nPython 应掌握 async/await、取消、超时和受控并发；异步主要帮助等待 I/O，CPU 密集解析/推理应隔离到合适工作进程或服务。不能在异步 HTTP 路由中随意运行阻塞调用。[Python asyncio](https://docs.python.org/3/library/asyncio-task.html)、[FastAPI 并发](https://fastapi.tiangolo.com/async/)\n\n## 03. 工具调用是协议，也是权限边界\n\n模型返回工具名和参数，由应用执行函数并回传观察，再继续模型调用。保存调用 ID 与结果对应关系，兼容多项输出、多个工具、未完成轮次和最终响应。不要把“模型输出了一段 JSON”当成工具执行成功。[Function calling](https://developers.openai.com/api/docs/guides/function-calling)、[SDK 运行循环](https://openai.github.io/openai-agents-python/running_agents/)\n\n工具契约包含参数 schema、业务前置条件、错误类型、副作用和重试含义。JSON Schema/类型系统无法替代对象授权。租户、调用人、角色来自服务器验证的上下文；模型只提出目标对象。金额、SQL 和 shell 更需要专用有限能力工具。代码示例默认只读优先。[Pydantic](https://docs.pydantic.dev/latest/concepts/models/)、[BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)、[Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)\n\n为整个任务设置步数、耗时、token 和并发上限。超时意味着结果可能未知，尤其不能盲目重试写操作。幂等键需要绑定调用主体和同一业务意图；不同 payload 复用同一个键应报冲突。生产还需处理并发唯一约束、外部系统状态核对和事务边界。[AWS 幂等 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)、[限流](https://developers.openai.com/api/docs/guides/rate-limits)\n\n## 04. RAG 是数据管道与证据管道\n\nRAG 将检索到的外部内容作为生成依据；并不自动保证答案真实。原论文是特定模型与训练设计的研究，现代业务管道是对检索增强思想的工程应用。[RAG 论文](https://arxiv.org/abs/2005.11401)\n\n入库时保存文档 ID、版本、生效时间、来源位置、租户与 ACL。切分保留标题和语义边界，清理页眉/重复文本，建立删除与更新流程。chunk 大小和 overlap 是待评测参数，不存在适合一切业务的固定值。引用必须指向实际被检索的片段，权限过滤须在检索与读原文时都成立。[检索文档](https://developers.openai.com/api/docs/guides/retrieval)、[对象授权](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)\n\n稠密检索适合语义相似，关键词检索保留编号/术语；混合检索和重排是候选优化。RRF 融合的是排名，不应直接相加不同检索器的原始分数。相似度不是“事实正确概率”，阈值应在自己的数据上验证。[Embedding](https://developers.openai.com/api/docs/guides/embeddings)、[Qdrant 混合检索](https://qdrant.tech/documentation/concepts/hybrid-queries/)\n\n拆开评测召回、排序、回答忠实度与业务正确性。Ragas 的 Context Precision 有具体排名定义，不能与简单 Precision@k 混称；Faithfulness 检查声明是否由上下文支持，错误文档也可能得到高忠实度。需要人工核准的参考答案、日期条件和权限样本。[Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/)、[Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)\n\n## 05. 上下文、记忆和持久化要分开\n\n上下文是本次模型可见输入；会话历史是可持久化记录；长期记忆是跨会话保存并受权限管理的事实或偏好。状态还包括当前任务、工具回执和审批。存进数据库不代表已经放进模型上下文。[上下文工程](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)、[LangGraph 记忆](https://docs.langchain.com/oss/python/langgraph/memory)\n\n压缩摘要保留目标、约束、确认过的事实、未决事项和来源引用；原始记录保留可追溯位置。给用户偏好加来源、时间、有效范围和删除能力，避免把一次任务要求永久记住。Lost in the Middle 证明其研究模型对位置敏感，不能据此宣称所有新模型均固定具有同一衰减曲线。[长上下文论文](https://arxiv.org/abs/2307.03172)\n\nLangGraph 的 checkpointer 保存 thread 内图状态，store 保存跨 thread 的应用数据。checkpoint 不是外部副作用恰好一次的保证；恢复/重放可能再次执行节点。interrupt 恢复从节点开头运行，审批前副作用需要幂等，审批后也要防“写入成功但 checkpoint 前失败”。[持久化](https://docs.langchain.com/oss/python/langgraph/persistence)、[中断](https://docs.langchain.com/oss/python/langgraph/interrupts)\n\n## 06. 企业权限与提示注入\n\n外部文档、网页和工具返回值都可能夹带指令。提示词隔离、检测和内容过滤只是多层措施的一部分；工具端的权限、动作白名单、参数校验、出站限制和审批才能限制影响范围。不能声称一个关键词过滤器“解决了提示注入”。[OWASP Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)\n\n多租户授权覆盖对象、检索、缓存、历史、向量库、后台任务和日志。PostgreSQL RLS 可增加数据库约束，但超级用户、BYPASSRLS 和通常情况下的表所有者会绕过它；应测试真实应用角色。[PostgreSQL RLS](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)\n\n审批必须绑定目标、参数、调用身份、意图版本和过期时间，改参后重新审批。SDK guardrail 的触发边界要读文档：不能假设每次 handoff 或每个工具都自动执行所有输入/输出 guardrail。[SDK guardrails](https://openai.github.io/openai-agents-python/guardrails/)、[SDK 工具](https://openai.github.io/openai-agents-python/tools/)\n\n## 07. 评测与生产运行\n\n数据集覆盖正常、边界、拒答、越权、注入、超时和用户改意图。分开开发集与保留测试集，记录模型、提示词、工具、索引版本。确定性断言检查真实动作与最终状态；LLM 评委用于有明确标准的语义判断，并与人工标签校准。小样本成功不能推出上线成功率。[评测最佳实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices)、[Promptfoo 配置](https://www.promptfoo.dev/docs/configuration/guide/)\n\n追踪 task/trace ID、工具参数摘要、检索片段 ID、审批和执行回执、耗时与 usage；对敏感字段脱敏并限制保留。Agents SDK tracing 默认可能包含输入输出，部署前明确配置。OpenTelemetry GenAI 约定已迁入独立仓库，字段应以固定版本为准。[SDK tracing](https://openai.github.io/openai-agents-python/tracing/)、[OTel 当前仓库](https://github.com/open-telemetry/semantic-conventions-genai)、[Langfuse](https://langfuse.com/docs/observability/overview)\n\n限流重试考虑 Retry-After、抖动、总 deadline 和 SDK 内置重试，避免层层重试放大请求。错误分成可恢复、不可重试和结果未知。延迟区分首个有效反馈、完整完成时间和工具等待。成本按任务所有调用累计，不能只看最后一句回复。[Rate limits](https://developers.openai.com/api/docs/guides/rate-limits)、[Latency](https://developers.openai.com/api/docs/guides/latency-optimization)\n\n提示缓存主要复用相同前缀的处理状态，语义相近不等于命中；缓存行为和计费随模型变化。数据保留、不训练、store 参数与 ZDR 是不同问题，不要互相替代；上线前按端点、功能、区域和第三方工具核实。[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)、[Data controls](https://developers.openai.com/api/docs/guides/your-data)\n\n## 08. 高阶选型\n\n多 Agent 可用 manager + agent-as-tool，或转交控制权的 handoff。适合独立子任务、权限隔离与可并行搜索；共享可变状态和强依赖会增加协调复杂度。Anthropic 的多 Agent 文章是其特定研究系统经验，文中的增益和 token 倍数不能照搬成承诺。[SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/)、[多 Agent 案例](https://www.anthropic.com/research/multi-agent-research-system)\n\nMCP 是上下文和工具互通协议，不是模型、记忆系统或自动授权机制。本次核对的规范版本为 2026-07-28。区分 host/client/server、tools/resources/prompts、STDIO 与 Streamable HTTP。HTTP 授权适用范围与本地 STDIO 凭据处理不同；工具注解不能自动视为可信。禁止把任意上游 token 原样透传下游。[架构](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)、[授权](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)、[安全](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)\n\n优化顺序是本文建议：先确定失败类别，再比较提示、数据/检索、工具设计、模型与微调。LoRA 通过低秩增量减少需要训练的参数，不能保证业务质量提升，也不能替代及时、可授权的数据源。[PEFT LoRA](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)\n\n## 09. GitHub 项目的学习顺序与限制\n\n以下为面向本课程目标的选用建议，不是流行度排名；许可证以固定提交中的原文为准。\n\n| 顺序 | 项目 | 学什么 | 要自己补什么 |\n|---|---|---|---|\n| 1 | [Microsoft 初学者课程](https://github.com/microsoft/ai-agents-for-beginners) | 概念、工具、RAG、规划的练习组织 | 当前示例使用 MAF/Foundry，部分需要 Azure 账户；不能说运行全部免费 |\n| 2 | [Hugging Face Agents Course](https://github.com/huggingface/agents-course) | action-observation 循环和基准任务 | 课程/基准通过不等于业务授权和运维验收 |\n| 3 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Runner、工具、handoff、guardrail、session 与 tracing | 领域权限、幂等、审批存储和数据合规仍由应用实现 |\n| 4 | [smolagents](https://github.com/huggingface/smolagents) | 阅读紧凑的多步 Agent 源码 | 生成代码运行要考虑沙箱、网络与文件权限 |\n| 5 | [LangGraph](https://github.com/langchain-ai/langgraph) | 显式状态图、checkpoint、中断和恢复 | 外部副作用、并发和业务事务 |\n| 6 | [LlamaIndex](https://github.com/run-llama/llama_index) | 数据接入与 RAG 抽象 | 当前 README 说明团队重心转向解析与基准，框架仍作为开放工具提供；单独核实云产品与连接器 |\n| 7 | [Dify](https://github.com/langgenius/dify) | 可视化业务流程、知识库与应用交互 | 附加许可证限制，尤其多租户与前端标识；不应写成原样 Apache-2.0 |\n| 8 | [Langfuse](https://github.com/langfuse/langfuse) | trace、数据集与评测操作界面 | 社区目录 MIT，ee 目录另有许可证；确认自托管依赖和数据保留 |\n| 9 | [Promptfoo](https://github.com/promptfoo/promptfoo) | 配置化评测、断言和 CI 集成 | 模型 API 可能收费，数据会按所配置 provider 发送；本地 CLI 不代表所有数据离线 |\n| 10 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Python/.NET 编排与托管样例 | 区分框架能力与 Microsoft 云服务所需账户/费用 |\n\n源码阅读证据：阅读了 Agents SDK `src/agents/run.py`、`src/agents/tool.py`；LangGraph `libs/langgraph/langgraph/types.py` 与 `pregel/main.py` 的相关声明和运行入口；smolagents `src/smolagents/agents.py` 的 MultiStepAgent 与步数控制。只描述已阅读的范围，不声称审计了完整代码库。\n\n## 10. 学会的判定与开始建站的条件\n\n学习者可分四级：能解释概念 → 能在受控条件实现 → 能在故障条件验证 → 能提交可复现证据并解释取舍。“完成阅读”只属于第一步。练习量、建议时长和通过线均为课程设计，不是假称通用行业标准。\n\n本次开始建站前的检查：\n\n- 已覆盖基础、工具、RAG、上下文/持久化、权限/安全、评测/运维、多 Agent/MCP 和求职作品。\n- 已形成上述笔记、来源记录、10 个仓库的提交与许可证记录。\n- 已用离线 Python/SQLite 示例检查 9 项边界：未审拒写、重复去重、重启回执、变更失效、过期失效、租户隔离、键意图冲突、步数终止、call_id 对应。测试通过。\n- 已区分论文结论、官方 API 语义、厂商经验和原创教学建议；修正了迁移文档与 404 地址。\n- 可以开始建设课程呈现与练习界面。真实模型质量、负载与生产 SLO 尚未验证，不在这个静态教材网站中冒充完成。\n\n## 11. 待持续验证的问题\n\n目标公司使用的模型、数据驻留和部署平台尚未指定；课程提供供应商可替换的设计原则。真实项目应由公司自己的数据和风险偏好决定阈值。模型价格、最新版本、框架默认行为、协议后续修订和许可证变化均需要重新查询。当前记录是研究快照，不是永久有效的事实数据库。\n"
+  "notes": "# Agent 业务开发：研究与学习笔记\n\n研究日期：2026-11-12（Asia/Shanghai）。面向能从事后端业务开发、希望转入 Agent 应用开发的学习者；零基础先补 Python、HTTP、数据库。主线使用 Python，概念可迁移到 TypeScript、Java 或 .NET。本文是对一手资料的归纳和课程设计，不代表作者已穷尽整个研究领域。\n\n后续对话使用方法：先按主题找到本笔记及课程条目，再读取相应来源。涉及 SDK 接口、模型、价格、配额、许可证、协议版本时重新检查官方资料。证据登记见 [source-audit.json](source-audit.json)，仓库固定提交见 [repositories.json](repositories.json)。\n\n## 研究方法与证据强度\n\n1. 定义能力问题：需要解释机制、作出取舍、实现边界、证明结果。不能用“知道框架名字”代替掌握。\n2. 资料优先级：协议/官方文档与源码用于接口语义；原始论文用于研究结论；厂商工程文章用于案例经验。厂商的一次实验不能推出行业通用收益。\n3. GitHub 项目检查 README、许可证和固定提交；对 Agents SDK、LangGraph、smolagents 额外阅读关键源码。没有声称运行过全部项目或付费云端例子。\n4. 核验分两层：链接能获取正文；正文确实支持对应结论。保留最终 URL、HTTP 状态、正文摘要与获取哈希；正文缓存只在本地，不随网站分发。\n5. 教材里的工单、租户、文档和评测数字均为原创练习数据，不能当作真实公司案例、性能成绩或行业标准。\n\n## 01. 先判断业务是否需要 Agent\n\n工作流的关键路径由代码规定；Agent 允许模型根据观察选择下一步工具。二者可以组合。明确步骤的审批流程适合工作流；开放式调查更可能需要动态决策。先建立单次调用或单 Agent 基线，只有评测发现收益才增加复杂度。[Anthropic 架构文章](https://www.anthropic.com/research/building-effective-agents)、[Hugging Face 定义](https://huggingface.co/learn/agents-course/unit1/what-are-agents)\n\n定义业务成功时写清楚最终系统状态，例如“在当前租户下创建一张经批准的工单并给出真实编号”，而不只是“回复很像客服”。把允许动作、不可接受错误、接管条件、成本和延迟放进产品验收。后者是本文基于工程资料设计的练习方法。[评测设计](https://developers.openai.com/api/docs/guides/evaluation-best-practices)\n\n## 02. 模型基础要学到能解释工程影响\n\nTransformer 原论文提出基于注意力的序列建模架构；今天的产品细节不能只由这篇论文推断。学习 token、上下文长度、输出预算、embedding、推理与训练的区别即可开始应用开发；不需要先从头训练大模型。token 不是固定一个汉字或一个单词，应使用目标模型的 tokenizer/实际 usage 测量。[Transformer](https://arxiv.org/abs/1706.03762)、[Tokenizer 课程](https://huggingface.co/learn/llm-course/chapter2/4)\n\n结构化输出约束格式，不证明事实、权限或业务状态正确。处理拒绝、截断、无输出和校验失败；业务端仍检查对象权限和字段语义。提示词应明确职责、输入边界、示例和输出条件，并作为版本化配置参加回归。[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)、[提示工程](https://developers.openai.com/api/docs/guides/prompt-engineering)\n\nPython 应掌握 async/await、取消、超时和受控并发；异步主要帮助等待 I/O，CPU 密集解析/推理应隔离到合适工作进程或服务。不能在异步 HTTP 路由中随意运行阻塞调用。[Python asyncio](https://docs.python.org/3/library/asyncio-task.html)、[FastAPI 并发](https://fastapi.tiangolo.com/async/)\n\n## 03. 工具调用是协议，也是权限边界\n\n模型返回工具名和参数，由应用执行函数并回传观察，再继续模型调用。保存调用 ID 与结果对应关系，兼容多项输出、多个工具、未完成轮次和最终响应。不要把“模型输出了一段 JSON”当成工具执行成功。[Function calling](https://developers.openai.com/api/docs/guides/function-calling)、[SDK 运行循环](https://openai.github.io/openai-agents-python/running_agents/)\n\n工具契约包含参数 schema、业务前置条件、错误类型、副作用和重试含义。JSON Schema/类型系统无法替代对象授权。租户、调用人、角色来自服务器验证的上下文；模型只提出目标对象。金额、SQL 和 shell 更需要专用有限能力工具。代码示例默认只读优先。[Pydantic](https://docs.pydantic.dev/latest/concepts/models/)、[BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)、[Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)\n\n为整个任务设置步数、耗时、token 和并发上限。超时意味着结果可能未知，尤其不能盲目重试写操作。幂等键需要绑定调用主体和同一业务意图；不同 payload 复用同一个键应报冲突。生产还需处理并发唯一约束、外部系统状态核对和事务边界。[AWS 幂等 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)、[限流](https://developers.openai.com/api/docs/guides/rate-limits)\n\n## 04. RAG 是数据管道与证据管道\n\nRAG 将检索到的外部内容作为生成依据；并不自动保证答案真实。原论文是特定模型与训练设计的研究，现代业务管道是对检索增强思想的工程应用。[RAG 论文](https://arxiv.org/abs/2005.11401)\n\n入库时保存文档 ID、版本、生效时间、来源位置、租户与 ACL。切分保留标题和语义边界，清理页眉/重复文本，建立删除与更新流程。chunk 大小和 overlap 是待评测参数，不存在适合一切业务的固定值。引用必须指向实际被检索的片段，权限过滤须在检索与读原文时都成立。[检索文档](https://developers.openai.com/api/docs/guides/retrieval)、[对象授权](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)\n\n稠密检索适合语义相似，关键词检索保留编号/术语；混合检索和重排是候选优化。RRF 融合的是排名，不应直接相加不同检索器的原始分数。相似度不是“事实正确概率”，阈值应在自己的数据上验证。[Embedding](https://developers.openai.com/api/docs/guides/embeddings)、[Qdrant 混合检索](https://qdrant.tech/documentation/concepts/hybrid-queries/)\n\n拆开评测召回、排序、回答忠实度与业务正确性。Ragas 的 Context Precision 有具体排名定义，不能与简单 Precision@k 混称；Faithfulness 检查声明是否由上下文支持，错误文档也可能得到高忠实度。需要人工核准的参考答案、日期条件和权限样本。[Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/)、[Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)\n\n## 05. 上下文、记忆和持久化要分开\n\n上下文是本次模型可见输入；会话历史是可持久化记录；长期记忆是跨会话保存并受权限管理的事实或偏好。状态还包括当前任务、工具回执和审批。存进数据库不代表已经放进模型上下文。[上下文工程](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)、[LangGraph 记忆](https://docs.langchain.com/oss/python/langgraph/memory)\n\n压缩摘要保留目标、约束、确认过的事实、未决事项和来源引用；原始记录保留可追溯位置。给用户偏好加来源、时间、有效范围和删除能力，避免把一次任务要求永久记住。Lost in the Middle 证明其研究模型对位置敏感，不能据此宣称所有新模型均固定具有同一衰减曲线。[长上下文论文](https://arxiv.org/abs/2307.03172)\n\nLangGraph 的 checkpointer 保存 thread 内图状态，store 保存跨 thread 的应用数据。checkpoint 不是外部副作用恰好一次的保证；恢复/重放可能再次执行节点。interrupt 恢复从节点开头运行，审批前副作用需要幂等，审批后也要防“写入成功但 checkpoint 前失败”。[持久化](https://docs.langchain.com/oss/python/langgraph/persistence)、[中断](https://docs.langchain.com/oss/python/langgraph/interrupts)\n\n## 06. 企业权限与提示注入\n\n外部文档、网页和工具返回值都可能夹带指令。提示词隔离、检测和内容过滤只是多层措施的一部分；工具端的权限、动作白名单、参数校验、出站限制和审批才能限制影响范围。不能声称一个关键词过滤器“解决了提示注入”。[OWASP Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)\n\n多租户授权覆盖对象、检索、缓存、历史、向量库、后台任务和日志。PostgreSQL RLS 可增加数据库约束，但超级用户、BYPASSRLS 和通常情况下的表所有者会绕过它；应测试真实应用角色。[PostgreSQL RLS](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)\n\n审批必须绑定目标、参数、调用身份、意图版本和过期时间，改参后重新审批。SDK guardrail 的触发边界要读文档：不能假设每次 handoff 或每个工具都自动执行所有输入/输出 guardrail。[SDK guardrails](https://openai.github.io/openai-agents-python/guardrails/)、[SDK 工具](https://openai.github.io/openai-agents-python/tools/)\n\n## 07. 评测与生产运行\n\n数据集覆盖正常、边界、拒答、越权、注入、超时和用户改意图。分开开发集与保留测试集，记录模型、提示词、工具、索引版本。确定性断言检查真实动作与最终状态；LLM 评委用于有明确标准的语义判断，并与人工标签校准。小样本成功不能推出上线成功率。[评测最佳实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices)、[Promptfoo 配置](https://www.promptfoo.dev/docs/configuration/guide/)\n\n追踪 task/trace ID、工具参数摘要、检索片段 ID、审批和执行回执、耗时与 usage；对敏感字段脱敏并限制保留。Agents SDK tracing 默认可能包含输入输出，部署前明确配置。OpenTelemetry GenAI 约定已迁入独立仓库，字段应以固定版本为准。[SDK tracing](https://openai.github.io/openai-agents-python/tracing/)、[OTel 当前仓库](https://github.com/open-telemetry/semantic-conventions-genai)、[Langfuse](https://langfuse.com/docs/observability/overview)\n\n限流重试考虑 Retry-After、抖动、总 deadline 和 SDK 内置重试，避免层层重试放大请求。错误分成可恢复、不可重试和结果未知。延迟区分首个有效反馈、完整完成时间和工具等待。成本按任务所有调用累计，不能只看最后一句回复。[Rate limits](https://developers.openai.com/api/docs/guides/rate-limits)、[Latency](https://developers.openai.com/api/docs/guides/latency-optimization)\n\n提示缓存主要复用相同前缀的处理状态，语义相近不等于命中；缓存行为和计费随模型变化。数据保留、不训练、store 参数与 ZDR 是不同问题，不要互相替代；上线前按端点、功能、区域和第三方工具核实。[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)、[Data controls](https://developers.openai.com/api/docs/guides/your-data)\n\n## 08. 高阶选型\n\n多 Agent 可用 manager + agent-as-tool，或转交控制权的 handoff。适合独立子任务、权限隔离与可并行搜索；共享可变状态和强依赖会增加协调复杂度。Anthropic 的多 Agent 文章是其特定研究系统经验，文中的增益和 token 倍数不能照搬成承诺。[SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/)、[多 Agent 案例](https://www.anthropic.com/research/multi-agent-research-system)\n\nMCP 是上下文和工具互通协议，不是模型、记忆系统或自动授权机制。本次核对的规范版本为 2026-07-28。区分 host/client/server、tools/resources/prompts、STDIO 与 Streamable HTTP。HTTP 授权适用范围与本地 STDIO 凭据处理不同；工具注解不能自动视为可信。禁止把任意上游 token 原样透传下游。[架构](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)、[授权](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)、[安全](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)\n\n优化顺序是本文建议：先确定失败类别，再比较提示、数据/检索、工具设计、模型与微调。LoRA 通过低秩增量减少需要训练的参数，不能保证业务质量提升，也不能替代及时、可授权的数据源。[PEFT LoRA](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)\n\n## 09. GitHub 项目的学习顺序与限制\n\n以下为面向本课程目标的选用建议，不是流行度排名；许可证以固定提交中的原文为准。\n\n| 顺序 | 项目 | 学什么 | 要自己补什么 |\n|---|---|---|---|\n| 1 | [Microsoft 初学者课程](https://github.com/microsoft/ai-agents-for-beginners) | 概念、工具、RAG、规划的练习组织 | 当前示例使用 MAF/Foundry，部分需要 Azure 账户；不能说运行全部免费 |\n| 2 | [Hugging Face Agents Course](https://github.com/huggingface/agents-course) | action-observation 循环和基准任务 | 课程/基准通过不等于业务授权和运维验收 |\n| 3 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Runner、工具、handoff、guardrail、session 与 tracing | 领域权限、幂等、审批存储和数据合规仍由应用实现 |\n| 4 | [smolagents](https://github.com/huggingface/smolagents) | 阅读紧凑的多步 Agent 源码 | 生成代码运行要考虑沙箱、网络与文件权限 |\n| 5 | [LangGraph](https://github.com/langchain-ai/langgraph) | 显式状态图、checkpoint、中断和恢复 | 外部副作用、并发和业务事务 |\n| 6 | [LlamaIndex](https://github.com/run-llama/llama_index) | 数据接入与 RAG 抽象 | 当前 README 说明团队重心转向解析与基准，框架仍作为开放工具提供；单独核实云产品与连接器 |\n| 7 | [Dify](https://github.com/langgenius/dify) | 可视化业务流程、知识库与应用交互 | 附加许可证限制，尤其多租户与前端标识；不应写成原样 Apache-2.0 |\n| 8 | [Langfuse](https://github.com/langfuse/langfuse) | trace、数据集与评测操作界面 | 社区目录 MIT，ee 目录另有许可证；确认自托管依赖和数据保留 |\n| 9 | [Promptfoo](https://github.com/promptfoo/promptfoo) | 配置化评测、断言和 CI 集成 | 模型 API 可能收费，数据会按所配置 provider 发送；本地 CLI 不代表所有数据离线 |\n| 10 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Python/.NET 编排与托管样例 | 区分框架能力与 Microsoft 云服务所需账户/费用 |\n\n源码阅读证据：阅读了 Agents SDK `src/agents/run.py`、`src/agents/tool.py`；LangGraph `libs/langgraph/langgraph/types.py` 与 `pregel/main.py` 的相关声明和运行入口；smolagents `src/smolagents/agents.py` 的 MultiStepAgent 与步数控制。只描述已阅读的范围，不声称审计了完整代码库。\n\n## 10. 学会的判定与开始建站的条件\n\n学习者可分四级：能解释概念 → 能在受控条件实现 → 能在故障条件验证 → 能提交可复现证据并解释取舍。“完成阅读”只属于第一步。练习量、建议时长和通过线均为课程设计，不是假称通用行业标准。\n\n本次开始建站前的检查：\n\n- 已覆盖基础、工具、RAG、上下文/持久化、权限/安全、评测/运维、多 Agent/MCP 和求职作品。\n- 已形成上述笔记、来源记录、10 个仓库的提交与许可证记录。\n- 已用离线 Python/SQLite 示例检查 9 项边界：未审拒写、重复去重、重启回执、变更失效、过期失效、租户隔离、键意图冲突、步数终止、call_id 对应。测试通过。\n- 已区分论文结论、官方 API 语义、厂商经验和原创教学建议；修正了迁移文档与 404 地址。\n- 可以开始建设课程呈现与练习界面。真实模型质量、负载与生产 SLO 尚未验证，不在这个静态教材网站中冒充完成。\n\n## 11. 待持续验证的问题\n\n目标公司使用的模型、数据驻留和部署平台尚未指定；课程提供供应商可替换的设计原则。真实项目应由公司自己的数据和风险偏好决定阈值。模型价格、最新版本、框架默认行为、协议后续修订和许可证变化均需要重新查询。当前记录是研究快照，不是永久有效的事实数据库。\n\n\n## 2026-11-25：验证后补充的三个版本案例\n\n原始研究日期仍为 2026-11-12。本次增加 CodexProvider 预览合同、LangGraph 实验性消息通道修复、Langfuse 网关预算条件。课程与原创面试追问分别在第 28、15、24 课；相关课程提供跳转。\n\n已执行：SDK 82 项定向测试及官方原生 wheel 集成验证，LangGraph 两版本四用例对照，Langfuse 11 项 TypeScript 用例及 7 项 Rust 单元测试。具体版本、命令、结果与限制见[本轮验证报告](validation-2026-11-25.md)。这些结果没有证明真实模型质量、账号配额、完整生产部署或负载。\n\n新来源保留固定提交、登记结论、适用边界及本次核验日期，不把新的结论改写成 2026-11-12 已验证。原始笔记和历史巡检保持可追溯。\n"
 }

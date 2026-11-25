@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "version": "1.0.0a1",
+  "native": {
+    "provider_requests": 7,
+    "tool_effects": 1,
+    "resumed_tokens": 45,
+    "live_streaming": true,
+    "concurrent_survivor_and_reuse_after_cancel": true
+  }
+}

@@ -681,6 +681,54 @@
       "httpStatus": 200,
       "finalUrl": "https://www.promptfoo.dev/docs/configuration/expected-outputs/#mathematical-expressions",
       "sha256": "34e7a667c9800fb69058562f432d4199113dc4307e35880f12f7faf7ee9ec416"
+    },
+    {
+      "id": "openai-org-key-creation",
+      "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/api_key_settings/methods/update",
+      "title": "OpenAI · 组织密钥创建策略",
+      "kind": "官方文档",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "分别控制能否新建个人项目密钥与服务账号密钥。",
+      "boundary": "creation 为 null 时代表治理不可用。已有密钥的清点、轮换和吊销分别处理。",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T18:07:35+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/api_key_settings/methods/update",
+      "status": "fetched",
+      "sha256": "c66beb56a19fe4d3bfec4f31ff24cbf31e960bf3ddd0c652da493498a97b21ab"
+    },
+    {
+      "id": "openai-org-service-tiers",
+      "url": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/service_tier_settings/methods/update",
+      "title": "OpenAI · 组织服务层设置",
+      "kind": "官方文档",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "enabled_tiers 为 all 或可选服务层列表，空列表只允许 Standard。",
+      "boundary": "项目设置和服务层资格仍适用，配置允许不代表请求实际走相应服务层。",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T18:07:34+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/service_tier_settings/methods/update",
+      "status": "fetched",
+      "sha256": "a6f4cf87cc818042827ea911772c0998373b291dff611744e68d80801c086834"
+    },
+    {
+      "id": "openai-admin-scope",
+      "url": "https://developers.openai.com/api/docs/guides/admin-apis.md",
+      "title": "OpenAI · Admin API 凭据范围",
+      "kind": "官方文档",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "用独立的 Admin API key 操作组织管理接口。",
+      "boundary": "将组织管理权限与应用运行的项目凭据分开。",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T18:07:31+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://developers.openai.com/api/docs/guides/admin-apis.md",
+      "status": "fetched",
+      "sha256": "52039a09f2bccf19906b954d12d066bb7a26bc4a9e4ac05252dca54cad2ddbe3"
     }
   ]
 }

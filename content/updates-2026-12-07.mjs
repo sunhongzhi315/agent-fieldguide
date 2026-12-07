@@ -3,6 +3,24 @@ export const updateDate = '2026-12-07';
 // Each item uses one lesson ID for the case and its interview follow-up.
 export const updates = [
   {
+    id: 'organization-api-policy', lesson: '31', title: '上线前分别核对组织策略和应用权限',
+    version: 'OpenAI Admin API · 2026-12-04', status: '官方文档案例',
+    applies: '具有相应 Admin API 凭据且组织治理功能可用的 OpenAI API 环境。',
+    evidence: '核对 12 月 4 日更新记录、两个设置接口的字段和 Admin API 凭据说明。实际组织的功能资格、权限及变更生效待单独验收。',
+    sections: [
+      { title: '新建密钥与清理已有密钥分开', body: '组织可分别控制能否新建个人项目密钥与服务账号密钥。配置返回 creation=null 时，按文档理解为该治理能力不可用，不能当成允许创建。接管时另外清点、轮换或吊销已有密钥。用独立的 Admin API 凭据处理管理操作，运行 Agent 使用应用自己的项目凭据。', refs: ['openai-org-key-creation', 'openai-admin-scope'] },
+      { title: '服务层同时受组织和项目约束', body: '组织 enabled_tiers 可以设为 all 或可选服务层列表。all 容纳当前及未来的服务层，空列表只允许 Standard。项目设置和服务层使用资格仍须满足。上线时按项目核对请求与实际使用的服务层，再看用量和费用。', refs: ['openai-org-service-tiers', 'openai-health-alerts'] },
+    ],
+    exercise: '用合成组织和两个项目做变更清单。分别记录个人项目密钥、服务账号密钥的创建策略和已有密钥处置，以及组织服务层、项目权限、请求目标和实际用量。先用模拟结果检查回滚记录，再在有权限的测试环境确认生效。',
+    related: ['18', '20', '24'],
+    interview: {
+      title: '关闭个人项目密钥创建后，怎样确认旧密钥和高价服务层也已受控？',
+      answer: ['创建策略只回答能否新建。盘点已有密钥，按权限执行独立的轮换或吊销，并核对旧密钥状态。', '分别读取组织和项目的服务层设置，核对请求实际使用的服务层及用量。', '由专门的管理流程变更组织配置，保留修改前后配置和失败处理记录。'],
+      followup: 'enabled_tiers 设为 all，为什么仍需核对项目配置和服务层资格？',
+      rubric: ['区分新建与已有密钥', '按组织和项目核对服务层', '保留用量和变更证据'],
+    },
+  },
+  {
     id: 'schema-wire-type', lesson: '04', title: '把 JSON 协议和应用里的类型分开验收',
     version: 'Agents SDK 0.26.1 · GPT-6.2 接口', status: '固定版本案例',
     applies: 'SDK 的严格 RootModel 输出，以及课程所列 GPT-6.2 Astra/Sol API 组合。',

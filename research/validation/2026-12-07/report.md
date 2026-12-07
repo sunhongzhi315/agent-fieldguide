@@ -39,3 +39,9 @@ alpha.4 原生 wheel 下载受连接中断影响。预览案例以发行标签�
 ## 尚待单独验证的旧候选
 
 已实现的是上表列出的内容。早期预览版（alpha.8、alpha.2）的原生审批和检查点执行验证、MAF 已弃用记忆接口迁移、子图独立 thread 流事件、Promptfoo 代码扫描子功能、Langfuse 组织级预算与协议方言的完整兼容测试，仍保留在维护记录。它们分别依赖固定的版本、存储或部署条件。当前教材原有固定案例及来源快照继续按各自版本引用。
+
+## 当晚巡检补充
+
+第 31 课新增组织级密钥创建与服务层治理案例，并加入对应原创面试追问。OpenAI 的更新记录标注发布于 12 月 4 日，页面未给精确发布时间。接口字段、适用范围及独立的 Admin API 凭据已核对。来源见[更新记录](https://developers.openai.com/api/docs/changelog.md)、[密钥创建设置](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/api_key_settings/methods/update)及[服务层设置](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/service_tier_settings/methods/update)。
+
+课堂练习使用合成组织和项目。真实功能资格、权限、已有密钥状态与实际服务层待所在组织验证。此次核验未执行组织写入。

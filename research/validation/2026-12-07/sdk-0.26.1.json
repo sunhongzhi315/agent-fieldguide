@@ -1,0 +1,24 @@
+{
+  "sdk": "0.26.1",
+  "checkpoint": {
+    "new_checkpoint_rejected": true,
+    "schema": "1.26"
+  },
+  "strict_root": {
+    "wire": {
+      "response": [
+        1,
+        2
+      ]
+    },
+    "python_root": [
+      1,
+      2
+    ]
+  },
+  "branch": {
+    "matched_turn_copied": false,
+    "prior_items": 2,
+    "name_reused_after_miss": true
+  }
+}

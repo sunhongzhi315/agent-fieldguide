@@ -1,0 +1,14 @@
+{
+  "total": 40,
+  "passed": 40,
+  "failures": [],
+  "scope": "TLS, canonical response body and raw digest rechecks. Claims are reviewed separately and use fixed releases, official documentation, or explicitly marked author cases.",
+  "additional_verified": [
+    "https://github.com/langchain-ai/langgraph/pull/9728",
+    "https://github.com/langchain-ai/langgraph/pull/9730",
+    "https://www.anthropic.com/research/components-of-agent-memory",
+    "https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/web/src/ee/features/public-sharing/server/publicSharing.ts",
+    "https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/packages/shared/src/features/entitlements/entitlements.ts",
+    "https://www.promptfoo.dev/docs/configuration/expected-outputs/#mathematical-expressions"
+  ]
+}

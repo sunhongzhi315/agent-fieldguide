@@ -1,0 +1,14 @@
+{
+  "langgraph": "1.2.25",
+  "sync": {
+    "order": [
+      "delivered",
+      "returned"
+    ],
+    "checkpoints_with_same_input_id": 3
+  },
+  "async_order": [
+    "delivered",
+    "returned"
+  ]
+}

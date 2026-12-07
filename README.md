@@ -1,6 +1,6 @@
 # Agent 工程手册
 
-中文 Agent 业务开发学习网站，覆盖从基础到上线的 32 课、32 道原创面试题、3 个企业练习项目、3 个交互实验和 10 个开源项目。课程关联 76 条来源记录：原始快照 62 条，2026-11-25 增加 14 条固定版本资料；不同日期的核验分别保留记录。
+中文 Agent 业务开发学习网站，覆盖从基础到上线的 32 课、32 道原创面试题、3 个企业练习项目、3 个交互实验和 10 个开源项目。课程来源包含原始快照和按日期登记的版本补充。
 
 **在线学习：[打开 Agent 工程手册](https://agent-fieldguide-shz-261112.sunhongzhi2025.chatgpt.site/)**
 
@@ -20,8 +20,9 @@
 - `research/repositories.json`：仓库固定提交与已获取的文件。
 - `research/source-check-report.json`：全部外链复查结果，保留失败重试记录。
 - `research/PRODUCT_DESIGN.md`：信息结构、交互与跨设备设计。
-- `content/verified-updates.mjs`：第 28、15、24 课及面试题的版本补充、适用条件和相关课程入口。
+- `content/verified-updates.mjs`：各期课程与面试题的版本补充、适用条件和相关课程入口。
 - `research/verified-updates.json`：新增来源、固定提交、核验日期和结论边界。
+- [2026-12-07 验证报告](research/validation/2026-12-07/report.md)：十个案例、稳定 SDK 和 LangGraph 的本地回执，以及仍待实践的范围。
 - [2026-11-25 验证报告](research/validation/2026-11-25/report.md)：SDK 82 项定向测试及原生 wheel 集成验证、LangGraph 四项版本对照、Langfuse 11 项 TS 用例和 7 项 Rust 单元测试。
 - [复现入口](examples/contracts/README.md)：测试脚本、所需版本、运行命令和验证限制。
 

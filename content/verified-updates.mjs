@@ -1,13 +1,16 @@
-// 原始研究快照保留；此文件只加入有固定版本和验证记录的增量内容。
-export const updateDate='2026-11-25';
-export const validationReport='/downloads/validation-2026-11-25.md';
+import { updateDate, updates } from './updates-2026-12-07.mjs';
+
+export { updateDate };
+export const validationReport = '/downloads/validation-' + updateDate + '.md';
+const previousDate = '2026-11-25';
+const previousReport = '/downloads/validation-' + previousDate + '.md';
 
 const sdkRefs=['codex-preview-release','codex-preview-contract','codex-preview-source'];
 const graphRefs=['graph-reset-release','graph-reset-fix','graph-reset-tests'];
 const budgetRefs=['gateway-budget-release','gateway-budget-runtime','gateway-budget-defaults','gateway-budget-mutations','gateway-budget-modes','gateway-budget-ui','gateway-budget-window','gateway-budget-deploy'];
 
 const provider={
- id:'codex-provider',title:'切换模型后端，也要核对执行与恢复合同',date:updateDate,
+ id:'codex-provider',title:'切换模型后端，也要核对执行与恢复合同',date:previousDate,validationReport:previousReport,
  version:'Agents SDK v1.0.0-alpha.1',status:'预览版',
  applies:'仅限发行提交 87e8f533 的 CodexProvider 合同。它是可选预览能力，不能写成稳定版 1.0 或默认迁移建议。',
  evidence:'本地 82 项定向测试通过；校验 SHA-256 后安装原生 wheel，官方集成验证也通过。后者使用真实 Runner/Codex Core 和本地模拟模型服务，覆盖 SDK 工具审批恢复、流式输出、取消及 provider 复用，未测试真实模型质量或账号额度。',
@@ -22,7 +25,7 @@ const provider={
 };
 
 const reset={
- id:'message-reset',title:'消息清空后，批处理与恢复重放也要成立',date:updateDate,
+ id:'message-reset',title:'消息清空后，批处理与恢复重放也要成立',date:previousDate,validationReport:previousReport,
  version:'LangGraph 1.2.24',status:'已发布修复',
  applies:'针对实验性 _messages_delta_reducer / DeltaChannel 路径。不是所有 LangGraph 消息通道的通用缺陷，也不代表历史数据已被删除。',
  evidence:'本地在真实安装的 1.2.23 与 1.2.24 上运行相同四个用例：旧版全部重现问题，新版全部通过。使用合成消息及本地序列化快照，未连接生产持久化器或模型。',
@@ -36,7 +39,7 @@ const reset={
 };
 
 const budget={
- id:'gateway-budget',title:'预算写了多少，还要看它何时、对谁生效',date:updateDate,
+ id:'gateway-budget',title:'预算写了多少，还要看它何时、对谁生效',date:previousDate,validationReport:previousReport,
  version:'Langfuse v4.83.0',status:'固定版本案例',
  applies:'该标签的 AI Gateway 实现。网关周期预算不替代任务总预算或账单核对；Cloud、自托管及页面开关必须分别判断。',
  evidence:'本地 11 项 TypeScript 函数用例及 7 项 Rust 预算单元测试通过。TS 环境配置和 Decimal 为测试替身，Rust 包含计数服务熔断测试；没有运行完整网关/数据库部署，也没有测量真实并发超额量或账单。',
@@ -66,6 +69,7 @@ export const relatedUpdateLinks={
 
 export const interviewSupplements={
  '28':[{
+  validationReport:previousReport,
   title:'同一个 Agent 只换 provider，为什么原来的审批与重试方案可能失效？',
   version:provider.version,status:provider.status,applies:provider.applies,
   answer:['先核对实际模型对象选择，再区分 SDK 工具、原生工作区工具、各自执行器及审批路线。','此预览版不能回答原生审批；原生动作可能已发生，取消或响应失败后先查回执和状态，按业务幂等条件决定重试。','旧 alpha.8 SessionState 不能直接当 Runner RunState。需按发行迁移说明处理未结束的运行、审批和会话；测试和认证配额分开说明。'],
@@ -73,6 +77,7 @@ export const interviewSupplements={
   rubric:['说清版本与预览状态','区分执行器及审批','用状态与迁移证据回答'],refs:sdkRefs,
  }],
  '15':[{
+  validationReport:previousReport,
   title:'清空聊天后服务恢复又出现旧消息，你会检查哪些状态操作？',
   version:reset.version,status:reset.status,applies:reset.applies,
   answer:['检查 reducer 是否识别清空标记，并比较批次顺序、分批归并和重放结果；不要只检查 UI。','用 old、dropped、RESET、kept 和 null checkpoint 构造对照。此版本实验性通道的修复已经在本地重现，不代表所有通道都有同一问题。','分别列出当前上下文、历史检查点、store、缓存和日志的生命周期。清空当前消息不能作为历史副本已删除的证据。'],
@@ -80,6 +85,7 @@ export const interviewSupplements={
   rubric:['明确适用通道','覆盖批处理与重放','区分清空和历史保留'],refs:reset.refs,
  }],
  '24':[{
+  validationReport:previousReport,
   title:'设置了每人预算，为什么仍可能超额，或换一个 key 后行为不同？',
   version:budget.version,status:budget.status,applies:budget.applies,
   answer:['先核对计数主体是任务、key 还是用户；同范围自身预算可以替代默认值，默认 key 规则不能直接充当个人不可覆盖上限。','核对 UTC 窗口、创建时刻、模式及版本。此网关请求前检查、响应后记账，没有在途预留，因此并发仍可能超额。','逐项验证多 key、近额度并发、缺 usage、Redis 故障和 Cloud/自托管差异。若要求硬约束，另设计预留、结算与对账，并报告测试覆盖范围。'],
@@ -88,4 +94,29 @@ export const interviewSupplements={
  }],
 };
 
-export const updateNotes=`\n\n## 2026-11-25：验证后补充的三个版本案例\n\n原始研究日期仍为 2026-11-12。本次增加 CodexProvider 预览合同、LangGraph 实验性消息通道修复、Langfuse 网关预算条件。课程与原创面试追问分别在第 28、15、24 课；相关课程提供跳转。\n\n已执行：SDK 82 项定向测试及官方原生 wheel 集成验证，LangGraph 两版本四用例对照，Langfuse 11 项 TypeScript 用例及 7 项 Rust 单元测试。具体版本、命令、结果与限制见[本轮验证报告](validation-2026-11-25.md)。这些结果没有证明真实模型质量、账号配额、完整生产部署或负载。\n\n新来源保留固定提交、登记结论、适用边界及本次核验日期，不把新的结论改写成 2026-11-12 已验证。原始笔记和历史巡检保持可追溯。\n`;
+for (const { lesson, interview, ...item } of updates) {
+  const refs = [...new Set(item.sections.flatMap(section => section.refs))];
+  (lessonSupplements[lesson] ??= []).unshift({ ...item, date: updateDate, refs, validationReport });
+  (interviewSupplements[lesson] ??= []).unshift({
+    ...interview, version: item.version, status: item.status, applies: item.applies,
+    refs, validationReport,
+  });
+  for (const id of item.related) {
+    (relatedUpdateLinks[id] ??= []).push({ lesson, text: item.title });
+  }
+}
+
+export const recentUpdates = updates.map(({ lesson, title, version, status }) => ({
+  lesson, title, label: status === '预览版' ? version + ' · 预览版' : version,
+}));
+
+export const updateNotes = `
+
+## 2026-11-25 版本案例
+
+第 28、15、24 课收录 CodexProvider alpha.1、LangGraph 实验性消息通道、Langfuse 网关预算三个案例。各自的定向测试与适用范围见[当期验证记录](validation-2026-11-25.md)。
+
+## 2026-12-07 课程补充
+
+第 04、08、13、16、18、21、23、24、26、28 课新增案例与原创面试追问。各节标明具体版本、核验方式和适用条件。来源、复现命令与局限见[当期验证记录](validation-2026-12-07.md)。
+`;

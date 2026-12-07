@@ -1,18 +1,70 @@
 {
   "date": "2026-11-12",
-  "updatedAt": "2026-11-25",
-  "validationReport": "/downloads/validation-2026-11-25.md",
+  "updatedAt": "2026-12-07",
+  "validationReport": "/downloads/validation-2026-12-07.md",
+  "recentUpdates": [
+    {
+      "lesson": "04",
+      "title": "把 JSON 协议和应用里的类型分开验收",
+      "label": "Agents SDK 0.26.1 · GPT-6.2 接口"
+    },
+    {
+      "lesson": "08",
+      "title": "工具反馈的到达时间与消息 ID 都要测",
+      "label": "LangGraph 1.2.25"
+    },
+    {
+      "lesson": "13",
+      "title": "按内容复制会话时，先确定要复制的状态",
+      "label": "Agents SDK 0.26.1 · AdvancedSQLiteSession"
+    },
+    {
+      "lesson": "16",
+      "title": "审批决定和检查点必须一起验收",
+      "label": "Agents SDK 0.26.2"
+    },
+    {
+      "lesson": "18",
+      "title": "把本次任务能做的事写成服务端限制",
+      "label": "Microsoft Agent Framework Python 1.26.0"
+    },
+    {
+      "lesson": "21",
+      "title": "先固定评测环境，再比较同一批任务",
+      "label": "Promptfoo 0.127.0 · 评测方法"
+    },
+    {
+      "lesson": "23",
+      "title": "检查交付、拒绝和日志里的数据副本",
+      "label": "Langfuse 4.89.0 / 4.91.0"
+    },
+    {
+      "lesson": "24",
+      "title": "先写清告警口径，再决定怎样接管",
+      "label": "OpenAI Health alerts · 2026-12-03"
+    },
+    {
+      "lesson": "26",
+      "title": "把 MCP 连接权限和业务用户权限分别传递",
+      "label": "MCP 2026-07-28 · Dify main 示例"
+    },
+    {
+      "lesson": "28",
+      "title": "预览版升级后，核对实际送出的指令",
+      "label": "Agents SDK v1.0.0-alpha.3 / alpha.4 · 预览版"
+    }
+  ],
   "supplementVerification": {
-    "date": "2026-11-25",
-    "total": 14,
-    "passed": 14,
-    "scope": "New versioned sources only. GET/title/body checks are separate from code reading and runtime tests documented in the validation report."
+    "date": "2026-12-07",
+    "total": 40,
+    "passed": 40,
+    "scope": "本期新来源。包括固定版本源码、官方文档及作者案例。链接、结论核对与本地验证的范围分别记录。"
   },
   "verification": {
-    "total": 111,
-    "passed": 111,
+    "total": 165,
+    "passed": 165,
     "failed": 0,
-    "checkedAt": "2026-11-12T19:07:06+08:00"
+    "checkedAt": "2026-12-07T11:52:47+08:00"
   },
   "stages": [
     {
@@ -337,10 +389,63 @@
         "structured",
         "pydantic",
         "text-api",
-        "production"
+        "production",
+        "sdk-rootmodel",
+        "sdk-strict-schema",
+        "gpt62-api-contract",
+        "function"
       ],
-      "supplements": [],
-      "relatedUpdates": []
+      "supplements": [
+        {
+          "id": "schema-wire-type",
+          "title": "把 JSON 协议和应用里的类型分开验收",
+          "version": "Agents SDK 0.26.1 · GPT-6.2 接口",
+          "status": "固定版本案例",
+          "applies": "SDK 的严格 RootModel 输出，以及课程所列 GPT-6.2 Astra/Sol API 组合。",
+          "evidence": "本地 0.26.1 实测列表根的 schema 与 JSON 解析；GPT-6.2 端点范围核对官方文档。",
+          "sections": [
+            {
+              "title": "验收线上形状与解析结果",
+              "body": "在 SDK 0.26.1，严格 schema 下的列表、标量等非对象根会用 response 字段包装。对 RootModel[list[int]]，模型侧可见的是 {\"response\":[1,2]}，应用得到声明的 Python 模型。对象根和非严格模式有各自的路径。兼容某些自定义 provider 的裸值，不能外推到任意联合类型。",
+              "refs": [
+                "sdk-rootmodel",
+                "sdk-strict-schema"
+              ]
+            },
+            {
+              "title": "把模型与端点作为一个组合",
+              "body": "按 GPT-6.2 Astra/Sol 的官方迁移说明，使用工具调用时选择 Responses API，同时检查推理、采样参数和输出形状。为每项业务记录模型 ID、API、请求参数和预期回执。JSON 合法之后再校验字段语义与对象权限。",
+              "refs": [
+                "gpt62-api-contract",
+                "structured",
+                "function"
+              ]
+            }
+          ],
+          "exercise": "给同一个列表根分别保存生成 schema、原始 JSON 和应用对象。测试合法、无输出与错误形状，再用受控只读工具验证目标模型和端点。",
+          "related": [
+            "05",
+            "06",
+            "22",
+            "28"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "sdk-rootmodel",
+            "sdk-strict-schema",
+            "gpt62-api-contract",
+            "structured",
+            "function"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
+      "relatedUpdates": [
+        {
+          "lesson": "28",
+          "text": "预览版升级后，核对实际送出的指令"
+        }
+      ]
     },
     {
       "id": "05",
@@ -413,6 +518,18 @@
         {
           "lesson": "28",
           "text": "CodexProvider 预览版：SDK 与原生工具执行器"
+        },
+        {
+          "lesson": "04",
+          "text": "把 JSON 协议和应用里的类型分开验收"
+        },
+        {
+          "lesson": "26",
+          "text": "把 MCP 连接权限和业务用户权限分别传递"
+        },
+        {
+          "lesson": "28",
+          "text": "预览版升级后，核对实际送出的指令"
         }
       ]
     },
@@ -481,7 +598,12 @@
         "sdk-trace"
       ],
       "supplements": [],
-      "relatedUpdates": []
+      "relatedUpdates": [
+        {
+          "lesson": "04",
+          "text": "把 JSON 协议和应用里的类型分开验收"
+        }
+      ]
     },
     {
       "id": "07",
@@ -552,6 +674,18 @@
         {
           "lesson": "28",
           "text": "预览 provider 的审批与重放边界"
+        },
+        {
+          "lesson": "13",
+          "text": "按内容复制会话时，先确定要复制的状态"
+        },
+        {
+          "lesson": "16",
+          "text": "审批决定和检查点必须一起验收"
+        },
+        {
+          "lesson": "18",
+          "text": "把本次任务能做的事写成服务端限制"
         }
       ]
     },
@@ -617,13 +751,75 @@
         "sse",
         "idempotent",
         "python-async",
-        "rate"
+        "rate",
+        "graph-125-release",
+        "graph-tools-live",
+        "graph-message-id",
+        "graph-send-state",
+        "graph-wrapper-state"
       ],
-      "supplements": [],
+      "supplements": [
+        {
+          "id": "graph-progress-and-message-ids",
+          "title": "工具反馈的到达时间与消息 ID 都要测",
+          "version": "LangGraph 1.2.25",
+          "status": "固定版本案例",
+          "applies": "Python Pregel 的 stream/astream；消息 ID 案例针对 add_messages 写入与受支持的 StateGraph 输入。",
+          "evidence": "本地 1.2.25 的同步、异步用例均先收到进度；三个内存检查点保存相同示例输入 ID。",
+          "sections": [
+            {
+              "title": "步骤没结束也能交付进度",
+              "body": "1.2.25 为单独的 tools 流模式启动等待队列，工具输出事件可以在步骤完成前交给消费者。分别记录工具发出、服务端交付、用户看到事件三个时点。用户界面仍要用实际完成回执更新终态。",
+              "refs": [
+                "graph-125-release",
+                "graph-tools-live"
+              ]
+            },
+            {
+              "title": "在持久化前确定消息 ID",
+              "body": "1.2.25 将受支持消息的 ID 赋值提前到保存前，便于对照 updates、检查点和重放。该标签的无 ID 输入可获 UUID，后续 main 的按 run ID 派生方案有自己的版本边界。业务幂等键仍独立绑定任务意图。",
+              "refs": [
+                "graph-message-id",
+                "graph-125-release",
+                "idempotent"
+              ]
+            },
+            {
+              "title": "调度路径改变时核对工具拿到的状态",
+              "body": "LangGraph 1.2.23 修复裸 Send 调用的节点状态转换；配套 ToolNode 的 wrapper 在覆盖 state 时也更新 runtime.state。测试普通边、Send 与子图时比较工具实际收到的字段、类型和范围，记录解析后的 prebuilt 版本。",
+              "refs": [
+                "graph-send-state",
+                "graph-wrapper-state"
+              ]
+            }
+          ],
+          "exercise": "让工具先报告进度并等待消费者收到，再返回结果。分别验证同步和异步，以及重连后仍沿用原任务 ID。另存一次消息写入并对照重放后的 ID。",
+          "related": [
+            "15",
+            "22",
+            "23",
+            "31"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "graph-125-release",
+            "graph-tools-live",
+            "graph-message-id",
+            "idempotent",
+            "graph-send-state",
+            "graph-wrapper-state"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "relatedUpdates": [
         {
           "lesson": "28",
           "text": "取消之后，为什么仍要核对已发生动作"
+        },
+        {
+          "lesson": "23",
+          "text": "检查交付、拒绝和日志里的数据副本"
         }
       ]
     },
@@ -961,13 +1157,67 @@
         "memory",
         "durable",
         "sdk-session",
-        "bola"
+        "bola",
+        "sdk-sqlite-copy",
+        "anthropic-memory-process"
       ],
-      "supplements": [],
+      "supplements": [
+        {
+          "id": "sqlite-copy-source",
+          "title": "按内容复制会话时，先确定要复制的状态",
+          "version": "Agents SDK 0.26.1 · AdvancedSQLiteSession",
+          "status": "固定版本案例",
+          "applies": "按用户内容匹配分支点的本地 SQLite API。复制命中轮之前的消息。",
+          "evidence": "本地 0.26.1 测得未命中可重用分支名，命中后保留之前的两条消息。事务并发边界来自固定源码。",
+          "sections": [
+            {
+              "title": "匹配与复制共用同一份状态",
+              "body": "实现先以 BEGIN IMMEDIATE 获得写预留，在同一事务刷新源分支、查找匹配并复制前缀。若在两个独立步骤之间切换分支，同一个轮号可能属于另一段历史。未命中不会占用新分支名。",
+              "refs": [
+                "sdk-sqlite-copy"
+              ]
+            },
+            {
+              "title": "为并发、取消和升级留验收项",
+              "body": "查找占用写预留会增加并发等待。取消后查询分支终态。此路径不再经由两个公开查找、复制方法转发，依赖这些重写点的派生类要单独回归。会话分支仍要由应用核对访问权限。",
+              "refs": [
+                "sdk-sqlite-copy",
+                "bola"
+              ]
+            },
+            {
+              "title": "让派生记忆能追溯、修订和撤回",
+              "body": "Anthropic 的记忆工程文章将会话、记忆笔记和送入模型的上下文分开。自己的练习可以在后台整理笔记，同时保留原记录的版本和有效范围。比较撤回后的召回、错误修订和整理成本；按应用自己的样本判断收益。",
+              "refs": [
+                "anthropic-memory-process",
+                "memory"
+              ]
+            }
+          ],
+          "exercise": "构造两轮合成对话，匹配第二轮，检查回到第一轮的完整前缀。增加未命中后同名重试、两写入者切换分支和取消后的状态核对。",
+          "related": [
+            "07",
+            "15",
+            "16"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "sdk-sqlite-copy",
+            "bola",
+            "anthropic-memory-process",
+            "memory"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "relatedUpdates": [
         {
           "lesson": "15",
           "text": "清空当前消息不等于删除历史检查点"
+        },
+        {
+          "lesson": "28",
+          "text": "预览版升级后，核对实际送出的指令"
         }
       ]
     },
@@ -1116,6 +1366,7 @@
           "id": "message-reset",
           "title": "消息清空后，批处理与恢复重放也要成立",
           "date": "2026-11-25",
+          "validationReport": "/downloads/validation-2026-11-25.md",
           "version": "LangGraph 1.2.24",
           "status": "已发布修复",
           "applies": "针对实验性 _messages_delta_reducer / DeltaChannel 路径。不是所有 LangGraph 消息通道的通用缺陷，也不代表历史数据已被删除。",
@@ -1164,7 +1415,20 @@
           ]
         }
       ],
-      "relatedUpdates": []
+      "relatedUpdates": [
+        {
+          "lesson": "08",
+          "text": "工具反馈的到达时间与消息 ID 都要测"
+        },
+        {
+          "lesson": "13",
+          "text": "按内容复制会话时，先确定要复制的状态"
+        },
+        {
+          "lesson": "16",
+          "text": "审批决定和检查点必须一起验收"
+        }
+      ]
     },
     {
       "id": "16",
@@ -1229,9 +1493,80 @@
         "bola",
         "interrupt",
         "durable",
-        "idempotent"
+        "idempotent",
+        "sdk-0262-release",
+        "sdk-approval-record",
+        "sdk-runstate-126",
+        "sdk-runstate-122",
+        "sdk-handoff-input-config",
+        "sdk-0260-admission",
+        "sdk-guard"
       ],
-      "supplements": [],
+      "supplements": [
+        {
+          "id": "approval-state-rollout",
+          "title": "审批决定和检查点必须一起验收",
+          "version": "Agents SDK 0.26.2",
+          "status": "已发布修复",
+          "applies": "经典 Runner 的工具审批和 RunState。交接后的接收 Agent 输入检查须显式启用。",
+          "evidence": "在本地脚本模型上完成两组审批切换与恢复；0.26.2 写入普通 1.26 快照，0.26.1 拒绝加载。",
+          "sections": [
+            {
+              "title": "先查具体调用，再查默认政策",
+              "body": "长期允许或拒绝会决定当前调用，并设置未决定调用的默认行为。其他调用已作出的决定和理由保存下来。应用审批继续绑定主体、工具、实际参数和意图版本，执行前复查有效期与权限。",
+              "refs": [
+                "sdk-0262-release",
+                "sdk-approval-record"
+              ]
+            },
+            {
+              "title": "先升级读取方，再写新格式",
+              "body": "0.26.2 每次保存 RunState 都写 1.26，嵌套运行也使用当前格式；0.26.1 最高支持 1.22。部署前检查写入后的归属，回滚时给尚需恢复的 1.26 任务保留兼容 worker。",
+              "refs": [
+                "sdk-runstate-126",
+                "sdk-runstate-122"
+              ]
+            },
+            {
+              "title": "交接检查须随恢复配置一起启用",
+              "body": "run_handoff_input_guardrails 默认关闭。开启后检查接收 Agent 首次模型调用前的输入，恢复时继续启用同一选项，跨暂停使用本地历史。源 Agent 的工具与交接回调可能已运行，应用应在真实写动作前单独检查。",
+              "refs": [
+                "sdk-handoff-input-config"
+              ]
+            },
+            {
+              "title": "区分输入拒绝时排队与在途的动作",
+              "body": "0.26.0 的输入检查修复增加了排队和真正调用前的拦截点。并行检查期间第一项工具可能已开始。需要所有工具等待检查时设置 run_in_parallel=False，并在业务端保留实际写入回执用于核对。",
+              "refs": [
+                "sdk-0260-admission",
+                "sdk-guard",
+                "idempotent"
+              ]
+            }
+          ],
+          "exercise": "用只写内存回执的合成工具，验证单次决定、默认策略、序列化后的决定及兼容读取。把执行记录和审批记录逐一对应。",
+          "related": [
+            "07",
+            "15",
+            "19",
+            "22",
+            "28",
+            "31"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "sdk-0262-release",
+            "sdk-approval-record",
+            "sdk-runstate-126",
+            "sdk-runstate-122",
+            "sdk-handoff-input-config",
+            "sdk-0260-admission",
+            "sdk-guard",
+            "idempotent"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "relatedUpdates": [
         {
           "lesson": "28",
@@ -1240,6 +1575,18 @@
         {
           "lesson": "15",
           "text": "恢复后验证消息状态"
+        },
+        {
+          "lesson": "13",
+          "text": "按内容复制会话时，先确定要复制的状态"
+        },
+        {
+          "lesson": "18",
+          "text": "把本次任务能做的事写成服务端限制"
+        },
+        {
+          "lesson": "28",
+          "text": "预览版升级后，核对实际送出的指令"
         }
       ]
     },
@@ -1373,13 +1720,78 @@
         "mcp-auth",
         "retrieval",
         "rls",
-        "production"
+        "production",
+        "maf-scoped-authority",
+        "maf-replay-identity",
+        "idempotent",
+        "lf-sharing-policy",
+        "lf-sharing-entitlements"
       ],
-      "supplements": [],
+      "supplements": [
+        {
+          "id": "task-authority",
+          "title": "把本次任务能做的事写成服务端限制",
+          "version": "Microsoft Agent Framework Python 1.26.0",
+          "status": "源码案例",
+          "applies": "已有用户授权仍需限制本次委派范围的企业任务。引用示例使用 Tenuo，有自己的演示前提。",
+          "evidence": "阅读官方发行中的任务授权示例及历史恢复设计。该集成和真实业务权限待实践。",
+          "sections": [
+            {
+              "title": "同时校验用户权限与任务范围",
+              "body": "用户可操作多个订单，本次委派可以只允许订单 A、指定动作、金额上限和截止时间。服务端确定范围，工具入口校验。官方示例在工具体运行前检查能力与参数，拒绝时跳过工具体；生产仍需保留应用的业务规则与审批。",
+              "refs": [
+                "maf-scoped-authority",
+                "bola"
+              ]
+            },
+            {
+              "title": "恢复时重新建立可信权限",
+              "body": "从应用可信存储读取任务和审批，校验参数、授权版本、有效期和对象条件。模型历史中的消息与调用 ID 可帮助关联，不能授予操作资格。历史和当前权限分开保存，也更方便撤销和审计。",
+              "refs": [
+                "maf-replay-identity",
+                "idempotent"
+              ]
+            },
+            {
+              "title": "停用公开入口后仍核对历史标志",
+              "body": "Langfuse 4.88 的组织分享策略在读取时禁用公开访问，并保留记录上的历史公开标志。符合权限和许可条件时重新启用，旧公开链接可能恢复访问。验收要覆盖匿名链接、成员访问、导出和重开，已下载的副本另行治理。",
+              "refs": [
+                "lf-sharing-policy",
+                "lf-sharing-entitlements"
+              ]
+            }
+          ],
+          "exercise": "给合成订单规定任务范围。用计数器验证合法调用触发一次，过期、对象不符或没有有效审批的调用保持零次。",
+          "related": [
+            "07",
+            "16",
+            "19",
+            "26"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "maf-scoped-authority",
+            "bola",
+            "maf-replay-identity",
+            "idempotent",
+            "lf-sharing-policy",
+            "lf-sharing-entitlements"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "relatedUpdates": [
         {
           "lesson": "24",
           "text": "预算主体、默认规则与权限条件"
+        },
+        {
+          "lesson": "23",
+          "text": "检查交付、拒绝和日志里的数据副本"
+        },
+        {
+          "lesson": "26",
+          "text": "把 MCP 连接权限和业务用户权限分别传递"
         }
       ]
     },
@@ -1448,7 +1860,28 @@
         "eval"
       ],
       "supplements": [],
-      "relatedUpdates": []
+      "relatedUpdates": [
+        {
+          "lesson": "16",
+          "text": "审批决定和检查点必须一起验收"
+        },
+        {
+          "lesson": "18",
+          "text": "把本次任务能做的事写成服务端限制"
+        },
+        {
+          "lesson": "23",
+          "text": "检查交付、拒绝和日志里的数据副本"
+        },
+        {
+          "lesson": "26",
+          "text": "把 MCP 连接权限和业务用户权限分别传递"
+        },
+        {
+          "lesson": "28",
+          "text": "预览版升级后，核对实际送出的指令"
+        }
+      ]
     },
     {
       "id": "20",
@@ -1526,6 +1959,10 @@
         {
           "lesson": "24",
           "text": "任务预算与网关周期预算分别验收"
+        },
+        {
+          "lesson": "24",
+          "text": "先写清告警口径，再决定怎样接管"
         }
       ]
     },
@@ -1591,9 +2028,72 @@
         "eval",
         "promptfoo-doc",
         "production",
-        "ragas-faith"
+        "ragas-faith",
+        "promptfoo-127-engines",
+        "promptfoo-127-release",
+        "promptfoo-metric-formulas",
+        "anthropic-paired-evals",
+        "anthropic-one-inference"
       ],
-      "supplements": [],
+      "supplements": [
+        {
+          "id": "paired-eval-and-runtime",
+          "title": "先固定评测环境，再比较同一批任务",
+          "version": "Promptfoo 0.127.0 · 评测方法",
+          "status": "配置与厂商案例",
+          "applies": "Promptfoo CLI 的固定版本依赖，以及模型、流程或适配器迁移的评测设计。",
+          "evidence": "核对固定 package.json、作者工程文章和官方评测方法。厂商迁移案例按原文范围引用。",
+          "sections": [
+            {
+              "title": "把运行时作为评测输入",
+              "body": "0.127.0 的 Node 范围是 ^22.22.2、^24.15.0 或 >=26。固定 CLI、Node、依赖锁和数据集。记录 CLI 启动、数据读取、评分器错误和真实评测失败，避免把环境故障算进模型质量。",
+              "refs": [
+                "promptfoo-127-engines",
+                "promptfoo-127-release"
+              ]
+            },
+            {
+              "title": "公式能解析，还要核对运行时分数",
+              "body": "Promptfoo 的字符串派生公式支持有限的数值运算、比较和条件表达式。测试非法公式是否报出对应指标，并单独观察通过语法检查后缺少分数、分母为零及统计口径变化。",
+              "refs": [
+                "promptfoo-metric-formulas"
+              ]
+            },
+            {
+              "title": "同一任务配对，先写判分计划",
+              "body": "在同一批保留任务上只改一项因素，预先写主指标和不可接受错误，逐任务比较结果并报告不确定性。Anthropic 的评测文章也建议报告正常请求的误拒和评测限制。",
+              "refs": [
+                "eval",
+                "anthropic-paired-evals"
+              ]
+            },
+            {
+              "title": "迁移协议处理器时可复用同一份模型事件",
+              "body": "Anthropic 的 Messages API 迁移案例把同一次模型运行的输出交给旧、新处理器对照，减少重新采样造成的差异。业务练习可用合成事件比较工具参数、错误、顺序与用量。影子处理器只计算结果，禁止重复写业务。",
+              "refs": [
+                "anthropic-one-inference"
+              ]
+            }
+          ],
+          "exercise": "先用固定 Node 跑一条离线评测。给旧、新适配器回放同一组事件，故意在新路径少记一个事件，确认评测能定位差异。",
+          "related": [
+            "22",
+            "24",
+            "28",
+            "31"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "promptfoo-127-engines",
+            "promptfoo-127-release",
+            "promptfoo-metric-formulas",
+            "eval",
+            "anthropic-paired-evals",
+            "anthropic-one-inference"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "relatedUpdates": []
     },
     {
@@ -1661,7 +2161,28 @@
         "promptfoo-doc"
       ],
       "supplements": [],
-      "relatedUpdates": []
+      "relatedUpdates": [
+        {
+          "lesson": "04",
+          "text": "把 JSON 协议和应用里的类型分开验收"
+        },
+        {
+          "lesson": "08",
+          "text": "工具反馈的到达时间与消息 ID 都要测"
+        },
+        {
+          "lesson": "16",
+          "text": "审批决定和检查点必须一起验收"
+        },
+        {
+          "lesson": "21",
+          "text": "先固定评测环境，再比较同一批任务"
+        },
+        {
+          "lesson": "23",
+          "text": "检查交付、拒绝和日志里的数据副本"
+        }
+      ]
     },
     {
       "id": "23",
@@ -1724,13 +2245,80 @@
         "sdk-trace",
         "langfuse-doc",
         "data-controls",
-        "otel"
+        "otel",
+        "lf-response-buffer",
+        "lf-response-rules",
+        "lf-refusal-path",
+        "lf-refusal-capture",
+        "dify-otlp-pull"
       ],
-      "supplements": [],
+      "supplements": [
+        {
+          "id": "gateway-privacy-delivery",
+          "title": "检查交付、拒绝和日志里的数据副本",
+          "version": "Langfuse 4.89.0 / 4.91.0",
+          "status": "固定源码案例",
+          "applies": "Langfuse AI Gateway 的指定版本和配置。分别看请求采集、响应检查和交付路径。",
+          "evidence": "核对正式标签的 Rust 实现与上游用例。完整网关、外部检测、延迟、真实费用和日志存储待部署验证。",
+          "sections": [
+            {
+              "title": "输出检查会改变首字时间",
+              "body": "4.89 对支持的成功 JSON/SSE 响应且存在生效响应规则时，先有界缓冲，再检查和交付。支持 Responses、Chat Completions、Anthropic Messages 的相关路径；没有规则时走透传。原始 SSE 缓冲上限 32 MiB，还受解析、共享内存与 deadline 限制。即使决定拒绝交付，上游可能已有用量。",
+              "refs": [
+                "lf-response-buffer",
+                "lf-response-rules"
+              ]
+            },
+            {
+              "title": "早退路径也要覆盖采集边界",
+              "body": "4.91 在生效的输入改写规则适用时，拒绝记录中的已采集原始输入会被省略。包括在脱敏前就结束的部分预算拒绝。可以用 guardrail 省略原因、错误与 trace ID 定位。仅 BLOCK、无改写规则的对照和 USAGE 模式有不同路径。另查应用、代理日志及历史数据。",
+              "refs": [
+                "lf-refusal-path",
+                "lf-refusal-capture"
+              ]
+            },
+            {
+              "title": "用读回证明追踪管道可用",
+              "body": "Dify 1.20.0 的 Langfuse 集成改用 OTLP 入口。迁移时写一条带唯一 ID 的合成 trace，从后端读回核对父子关系、数量和用量。部分接收后重试可能重复或缺失，需要按部署核对。",
+              "refs": [
+                "dify-otlp-pull",
+                "otel"
+              ]
+            }
+          ],
+          "exercise": "按无规则、拦截、脱敏、预算拒绝分别检查返回内容、采集副本和用量。用合成字符串跨两个 SSE 片段测试，分别测首段到达和整次完成时间。",
+          "related": [
+            "08",
+            "18",
+            "19",
+            "22",
+            "24",
+            "31"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "lf-response-buffer",
+            "lf-response-rules",
+            "lf-refusal-path",
+            "lf-refusal-capture",
+            "dify-otlp-pull",
+            "otel"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "relatedUpdates": [
         {
           "lesson": "24",
           "text": "计数、缺 usage 与真实账单的区别"
+        },
+        {
+          "lesson": "08",
+          "text": "工具反馈的到达时间与消息 ID 都要测"
+        },
+        {
+          "lesson": "24",
+          "text": "先写清告警口径，再决定怎样接管"
         }
       ]
     },
@@ -1800,8 +2388,10 @@
         "production",
         "data-controls",
         "rate",
-        "gateway-budget-release",
+        "openai-health-alerts",
+        "lf-budget-owner",
         "gateway-budget-runtime",
+        "gateway-budget-release",
         "gateway-budget-defaults",
         "gateway-budget-mutations",
         "gateway-budget-modes",
@@ -1811,9 +2401,61 @@
       ],
       "supplements": [
         {
+          "id": "platform-alerts",
+          "title": "先写清告警口径，再决定怎样接管",
+          "version": "OpenAI Health alerts · 2026-12-03",
+          "status": "官方文档案例",
+          "applies": "具备相应项目或组织权限及配额的 OpenAI API 使用场景。",
+          "evidence": "核对官方指南的指标定义、窗口与权限。账号可用性和实际通知投递待实践。",
+          "sections": [
+            {
+              "title": "分母、流量与窗口决定结果",
+              "body": "错误率按指定状态码的匹配请求计数。提示缓存率以输入 token 为分母，受窗口与最小流量条件约束。接近限额可分别关注 RPM 或 TPM。把项目、模型、服务层与触发窗口写在运行手册里。",
+              "refs": [
+                "openai-health-alerts",
+                "rate",
+                "caching"
+              ]
+            },
+            {
+              "title": "把平台信号与业务结果连起来",
+              "body": "告警用于通知排查人员。费用提醒达到阈值后仍可有新请求，需要预算控制时另选业务和平台方案。Webhook 的额度、读取通知详情的权限以及业务侧重复通知处理需要分别验证。",
+              "refs": [
+                "openai-health-alerts",
+                "production"
+              ]
+            },
+            {
+              "title": "预算的设置、覆盖和重置都要核权",
+              "body": "Langfuse 4.89 已发行的预算服务会检查普通成员重置他人预算、重置默认值及提高自己的额度以覆盖管理员默认政策等路径。给 UI 和服务端请求使用同一套权限矩阵，区分管理员、成员及预算主体。并发费用预留仍需按实际网关设计验证。",
+              "refs": [
+                "lf-budget-owner",
+                "gateway-budget-runtime"
+              ]
+            }
+          ],
+          "exercise": "先用合成告警校验记录字段、重复接收和转交责任人。若测试项目具备条件，再核对真实规则筛出的流量与通知回执。",
+          "related": [
+            "20",
+            "23",
+            "31"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "openai-health-alerts",
+            "rate",
+            "caching",
+            "production",
+            "lf-budget-owner",
+            "gateway-budget-runtime"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        },
+        {
           "id": "gateway-budget",
           "title": "预算写了多少，还要看它何时、对谁生效",
           "date": "2026-11-25",
+          "validationReport": "/downloads/validation-2026-11-25.md",
           "version": "Langfuse v4.83.0",
           "status": "固定版本案例",
           "applies": "该标签的 AI Gateway 实现。网关周期预算不替代任务总预算或账单核对；Cloud、自托管及页面开关必须分别判断。",
@@ -1872,7 +2514,16 @@
           ]
         }
       ],
-      "relatedUpdates": []
+      "relatedUpdates": [
+        {
+          "lesson": "21",
+          "text": "先固定评测环境，再比较同一批任务"
+        },
+        {
+          "lesson": "23",
+          "text": "检查交付、拒绝和日志里的数据副本"
+        }
+      ]
     },
     {
       "id": "25",
@@ -2007,10 +2658,62 @@
         "mcp-tools",
         "mcp-auth",
         "mcp-security",
-        "bola"
+        "bola",
+        "dify-mcp-user",
+        "dify-mcp-fixed",
+        "mcp-deprecated"
       ],
-      "supplements": [],
-      "relatedUpdates": []
+      "supplements": [
+        {
+          "id": "mcp-identity-and-lifecycle",
+          "title": "把 MCP 连接权限和业务用户权限分别传递",
+          "version": "MCP 2026-07-28 · Dify main 示例",
+          "status": "协议与源码案例",
+          "applies": "协议版本用于核对能力和弃用。Dify 示例只对应固定合并提交的企业转发路径。",
+          "evidence": "协议弃用登记已核对；Dify 已读开源调用方。配套企业验证端点和真实 SSO 待联调。",
+          "sections": [
+            {
+              "title": "业务用户需要由可信服务验证",
+              "body": "Dify 固定提交在企业版、有非空身份头且执行 tools/call 时通过配套服务验证用户，再按租户、应用和已验证身份查找用户。验证失败会阻止该次工具调用。无身份头、其他调用和社区版保留原路径。这个请求头是 Dify 的集成约定，对象授权仍在目标应用。",
+              "refs": [
+                "dify-mcp-user",
+                "dify-mcp-fixed",
+                "mcp-auth"
+              ]
+            },
+            {
+              "title": "协议、扩展与 SDK 各自记录版本",
+              "body": "MCP 2026-07-28 的弃用登记仍列出 sampling、roots、logging。标注弃用意味着在相应版本保留并进入移除流程，阅读时还应核对扩展阶段、revision 和 SDK 可用能力。",
+              "refs": [
+                "mcp-deprecated",
+                "mcp-arch"
+              ]
+            }
+          ],
+          "exercise": "用合成身份比较两用户、两个租户、缺少身份、验证服务超时。分别记录连接身份、执行身份、每次工具的对象权限和拒绝回执。",
+          "related": [
+            "05",
+            "18",
+            "19",
+            "28"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "dify-mcp-user",
+            "dify-mcp-fixed",
+            "mcp-auth",
+            "mcp-deprecated",
+            "mcp-arch"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
+      "relatedUpdates": [
+        {
+          "lesson": "18",
+          "text": "把本次任务能做的事写成服务端限制"
+        }
+      ]
     },
     {
       "id": "27",
@@ -2161,15 +2864,74 @@
         "repo-langfuse",
         "repo-ms",
         "repo-promptfoo",
+        "sdk-alpha3-release",
+        "sdk-alpha4-release",
+        "sdk-alpha4-root",
+        "sdk-alpha4-engine",
+        "sdk-alpha4-migration",
         "codex-preview-release",
         "codex-preview-contract",
         "codex-preview-source"
       ],
       "supplements": [
         {
+          "id": "codex-alpha-prompt",
+          "title": "预览版升级后，核对实际送出的指令",
+          "version": "Agents SDK v1.0.0-alpha.3 / alpha.4",
+          "status": "预览版",
+          "applies": "这两个固定 GitHub 预览发行。alpha.1 的可选 CodexProvider 案例另有独立适用条件。",
+          "evidence": "已对照两个发行说明、alpha.4 固定源码和上游测试。原生运行时待本地复测。",
+          "sections": [
+            {
+              "title": "API 入口和 Python loop 各自核对",
+              "body": "alpha.3 的 openai_agents 根入口使用 Codex，经典 Python loop 位于 openai_agents.classic。分发包仍名为 openai-agents，建议隔离环境并保留依赖版本。alpha.4 推荐 agent.run()，经典 Runner 路径有自己的迁移说明。",
+              "refs": [
+                "sdk-alpha3-release",
+                "sdk-alpha4-release",
+                "sdk-alpha4-root"
+              ]
+            },
+            {
+              "title": "省略、空串和非空指令会产生不同输入",
+              "body": "alpha.4 默认 custom。非空 instructions 替换基础提示，None 保留默认，空串清空基础提示。显式 instructions_mode=\"codex\" 时把自定义内容追加在基础提示后。权限和技能消息独立传递。",
+              "refs": [
+                "sdk-alpha4-engine",
+                "sdk-alpha4-release"
+              ]
+            },
+            {
+              "title": "迁移前先核对会话归属和恢复条件",
+              "body": "已有会话按原执行器和状态格式恢复，重新绑定应用工具、审批和执行环境。alpha.4 发行说明要求共用一个 SQLite 会话数据库的 worker 一起升级。迁移试验中把旧会话与新入口分开路由。",
+              "refs": [
+                "sdk-alpha4-release",
+                "sdk-alpha4-migration"
+              ]
+            }
+          ],
+          "exercise": "用本地脚本模型记录默认、None、空串、自定义和追加模式的请求。检查权限消息，并核对会话恢复时 Agent 配置向哪条路径传递。",
+          "related": [
+            "04",
+            "05",
+            "13",
+            "16",
+            "19",
+            "31"
+          ],
+          "date": "2026-12-07",
+          "refs": [
+            "sdk-alpha3-release",
+            "sdk-alpha4-release",
+            "sdk-alpha4-root",
+            "sdk-alpha4-engine",
+            "sdk-alpha4-migration"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        },
+        {
           "id": "codex-provider",
           "title": "切换模型后端，也要核对执行与恢复合同",
           "date": "2026-11-25",
+          "validationReport": "/downloads/validation-2026-11-25.md",
           "version": "Agents SDK v1.0.0-alpha.1",
           "status": "预览版",
           "applies": "仅限发行提交 87e8f533 的 CodexProvider 合同。它是可选预览能力，不能写成稳定版 1.0 或默认迁移建议。",
@@ -2221,7 +2983,24 @@
           ]
         }
       ],
-      "relatedUpdates": []
+      "relatedUpdates": [
+        {
+          "lesson": "04",
+          "text": "把 JSON 协议和应用里的类型分开验收"
+        },
+        {
+          "lesson": "16",
+          "text": "审批决定和检查点必须一起验收"
+        },
+        {
+          "lesson": "21",
+          "text": "先固定评测环境，再比较同一批任务"
+        },
+        {
+          "lesson": "26",
+          "text": "把 MCP 连接权限和业务用户权限分别传递"
+        }
+      ]
     },
     {
       "id": "29",
@@ -2450,6 +3229,30 @@
         {
           "lesson": "24",
           "text": "预算生效条件与故障用例"
+        },
+        {
+          "lesson": "08",
+          "text": "工具反馈的到达时间与消息 ID 都要测"
+        },
+        {
+          "lesson": "16",
+          "text": "审批决定和检查点必须一起验收"
+        },
+        {
+          "lesson": "21",
+          "text": "先固定评测环境，再比较同一批任务"
+        },
+        {
+          "lesson": "23",
+          "text": "检查交付、拒绝和日志里的数据副本"
+        },
+        {
+          "lesson": "24",
+          "text": "先写清告警口径，再决定怎样接管"
+        },
+        {
+          "lesson": "28",
+          "text": "预览版升级后，核对实际送出的指令"
         }
       ]
     },
@@ -2621,14 +3424,44 @@
         "保留业务校验"
       ],
       "stage": 0,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "Python 返回类型没变，自定义 provider 为什么仍会不兼容？",
+          "answer": [
+            "比较生成 schema、线上 JSON 和应用对象。列表根可能在线上经过 response 包装。",
+            "把模型、端点、工具与参数作为组合回归，单独处理拒绝和截断。",
+            "结构正确后仍要检查业务语义、权限和真实回执。"
+          ],
+          "followup": "你的测试只断言 Python 类型。还需要保存哪两份证据？",
+          "rubric": [
+            "区分三层数据合同",
+            "验证实际模型与端点",
+            "覆盖异常输出"
+          ],
+          "version": "Agents SDK 0.26.1 · GPT-6.2 接口",
+          "status": "固定版本案例",
+          "applies": "SDK 的严格 RootModel 输出，以及课程所列 GPT-6.2 Astra/Sol API 组合。",
+          "refs": [
+            "sdk-rootmodel",
+            "sdk-strict-schema",
+            "gpt62-api-contract",
+            "structured",
+            "function"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "refs": [
         "prompt",
         "eval",
         "structured",
         "pydantic",
         "text-api",
-        "production"
+        "production",
+        "sdk-rootmodel",
+        "sdk-strict-schema",
+        "gpt62-api-contract",
+        "function"
       ]
     },
     {
@@ -2723,13 +3556,45 @@
         "核对已发生副作用"
       ],
       "stage": 1,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "连接已经支持流式，为什么工具进度仍可能到步骤结束才显示？",
+          "answer": [
+            "检查工具是否发事件、框架何时交给迭代器、代理何时发出，以及浏览器何时更新。",
+            "在固定版本单独选择 tools 模式，要求消费者先看到进度，工具再完成。",
+            "重连用原任务 ID 和事件顺序定位；完成状态用工具回执确认。"
+          ],
+          "followup": "消息 ID 在重放后不变，对外部工单写入能证明什么？",
+          "rubric": [
+            "定位三段延迟",
+            "区分进度和终态",
+            "解释业务幂等边界"
+          ],
+          "version": "LangGraph 1.2.25",
+          "status": "固定版本案例",
+          "applies": "Python Pregel 的 stream/astream；消息 ID 案例针对 add_messages 写入与受支持的 StateGraph 输入。",
+          "refs": [
+            "graph-125-release",
+            "graph-tools-live",
+            "graph-message-id",
+            "idempotent",
+            "graph-send-state",
+            "graph-wrapper-state"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "refs": [
         "latency",
         "sse",
         "idempotent",
         "python-async",
-        "rate"
+        "rate",
+        "graph-125-release",
+        "graph-tools-live",
+        "graph-message-id",
+        "graph-send-state",
+        "graph-wrapper-state"
       ]
     },
     {
@@ -2849,14 +3714,41 @@
         "解释上下文选择"
       ],
       "stage": 3,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "按关键词找到一轮后单独复制会话，为什么两个步骤各用事务仍可能复制错？",
+          "answer": [
+            "两个事务可能看到不同源分支或不同代次，同一个轮号不足以标识历史。",
+            "先定义复制的是命中轮之前的前缀，再以同一状态完成查找与复制。",
+            "核对并发等待、取消后的回执和分支授权。"
+          ],
+          "followup": "如果取消发生在提交附近，你如何判断分支是否已经创建？",
+          "rubric": [
+            "说清复制边界",
+            "解释并发状态变化",
+            "查询实际回执"
+          ],
+          "version": "Agents SDK 0.26.1 · AdvancedSQLiteSession",
+          "status": "固定版本案例",
+          "applies": "按用户内容匹配分支点的本地 SQLite API。复制命中轮之前的消息。",
+          "refs": [
+            "sdk-sqlite-copy",
+            "bola",
+            "anthropic-memory-process",
+            "memory"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "refs": [
         "conversation",
         "context",
         "memory",
         "durable",
         "sdk-session",
-        "bola"
+        "bola",
+        "sdk-sqlite-copy",
+        "anthropic-memory-process"
       ]
     },
     {
@@ -2902,6 +3794,7 @@
       "stage": 3,
       "supplements": [
         {
+          "validationReport": "/downloads/validation-2026-11-25.md",
           "title": "清空聊天后服务恢复又出现旧消息，你会检查哪些状态操作？",
           "version": "LangGraph 1.2.24",
           "status": "已发布修复",
@@ -2954,13 +3847,49 @@
         "恢复不重复写"
       ],
       "stage": 3,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "为一个工具设了长期允许后，已被明确拒绝的另一个调用应怎样恢复？",
+          "answer": [
+            "保持该调用的具体决定，默认值只用于未决定的调用。",
+            "保存并恢复后，用工具执行回执检查拒绝项未运行，核对理由和审批对象。",
+            "同时验证状态格式、混合 worker 与回滚路由。"
+          ],
+          "followup": "应用已回滚到 0.26.1，谁来恢复升级期间写出的 1.26 快照？",
+          "rubric": [
+            "解释具体决定优先",
+            "提供执行证据",
+            "解释检查点兼容"
+          ],
+          "version": "Agents SDK 0.26.2",
+          "status": "已发布修复",
+          "applies": "经典 Runner 的工具审批和 RunState。交接后的接收 Agent 输入检查须显式启用。",
+          "refs": [
+            "sdk-0262-release",
+            "sdk-approval-record",
+            "sdk-runstate-126",
+            "sdk-runstate-122",
+            "sdk-handoff-input-config",
+            "sdk-0260-admission",
+            "sdk-guard",
+            "idempotent"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "refs": [
         "owasp-agency",
         "bola",
         "interrupt",
         "durable",
-        "idempotent"
+        "idempotent",
+        "sdk-0262-release",
+        "sdk-approval-record",
+        "sdk-runstate-126",
+        "sdk-runstate-122",
+        "sdk-handoff-input-config",
+        "sdk-0260-admission",
+        "sdk-guard"
       ]
     },
     {
@@ -3004,13 +3933,45 @@
         "理解数据库例外"
       ],
       "stage": 4,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "客服能处理多个订单，本次只委派一个订单，工具应该检查哪些权限？",
+          "answer": [
+            "服务端先解析用户和租户，再检查对象授权及本次委派范围。",
+            "将审批绑定实际参数、任务与有效期，恢复时读取可信回执。",
+            "用工具体计数和终态检查限制是否生效。"
+          ],
+          "followup": "重启后同一 call_id 出现在导入历史里，哪些记录可以用来决定是否执行？",
+          "rubric": [
+            "业务授权与任务范围并存",
+            "可信恢复",
+            "可查副作用"
+          ],
+          "version": "Microsoft Agent Framework Python 1.26.0",
+          "status": "源码案例",
+          "applies": "已有用户授权仍需限制本次委派范围的企业任务。引用示例使用 Tenuo，有自己的演示前提。",
+          "refs": [
+            "maf-scoped-authority",
+            "bola",
+            "maf-replay-identity",
+            "idempotent",
+            "lf-sharing-policy",
+            "lf-sharing-entitlements"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "refs": [
         "bola",
         "mcp-auth",
         "retrieval",
         "rls",
-        "production"
+        "production",
+        "maf-scoped-authority",
+        "maf-replay-identity",
+        "idempotent",
+        "lf-sharing-policy",
+        "lf-sharing-entitlements"
       ]
     },
     {
@@ -3082,12 +4043,44 @@
         "独立验证与版本化"
       ],
       "stage": 5,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "改了提示、数据、评委和运行环境后分数上升，如何定位原因？",
+          "answer": [
+            "先排查 CLI 和配置，固定运行时、依赖、数据与评分器版本。",
+            "用相同任务做配对对照，一次改变一个因素，同时记录失败类别与不确定性。",
+            "比较协议处理时可共享同一模型事件，影子路径不执行真实写动作。"
+          ],
+          "followup": "评分失败的任务应该如何计入报告？",
+          "rubric": [
+            "可复现环境",
+            "控制变因",
+            "保留逐例证据"
+          ],
+          "version": "Promptfoo 0.127.0 · 评测方法",
+          "status": "配置与厂商案例",
+          "applies": "Promptfoo CLI 的固定版本依赖，以及模型、流程或适配器迁移的评测设计。",
+          "refs": [
+            "promptfoo-127-engines",
+            "promptfoo-127-release",
+            "promptfoo-metric-formulas",
+            "eval",
+            "anthropic-paired-evals",
+            "anthropic-one-inference"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "refs": [
         "eval",
         "promptfoo-doc",
         "production",
-        "ragas-faith"
+        "ragas-faith",
+        "promptfoo-127-engines",
+        "promptfoo-127-release",
+        "promptfoo-metric-formulas",
+        "anthropic-paired-evals",
+        "anthropic-one-inference"
       ]
     },
     {
@@ -3131,12 +4124,44 @@
         "考虑数据边界"
       ],
       "stage": 5,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "安全策略拒绝了请求，为什么还要去追踪后台检查输入和用量？",
+          "answer": [
+            "找出拒绝发生在脱敏与发送的哪个阶段，逐个检查数据副本。",
+            "响应侧规则可能先完整缓冲；拒绝交付时上游仍可能已有用量。",
+            "用合成标记与 trace 读回检查失败分支、配置生效和业务回执。"
+          ],
+          "followup": "如果开了输出检查后首段变慢，如何区分模型变慢和网关缓冲？",
+          "rubric": [
+            "区分数据路径",
+            "覆盖拒绝与空规则",
+            "分开测用量和交付"
+          ],
+          "version": "Langfuse 4.89.0 / 4.91.0",
+          "status": "固定源码案例",
+          "applies": "Langfuse AI Gateway 的指定版本和配置。分别看请求采集、响应检查和交付路径。",
+          "refs": [
+            "lf-response-buffer",
+            "lf-response-rules",
+            "lf-refusal-path",
+            "lf-refusal-capture",
+            "dify-otlp-pull",
+            "otel"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "refs": [
         "sdk-trace",
         "langfuse-doc",
         "data-controls",
-        "otel"
+        "otel",
+        "lf-response-buffer",
+        "lf-response-rules",
+        "lf-refusal-path",
+        "lf-refusal-capture",
+        "dify-otlp-pull"
       ]
     },
     {
@@ -3157,6 +4182,33 @@
       "stage": 5,
       "supplements": [
         {
+          "title": "缓存命中率掉了，如何判断是业务改动还是告警分组发生变化？",
+          "answer": [
+            "检查指标以 token 计数、流量门槛和窗口。",
+            "按相同项目、模型、服务层对照请求实际用量与部署变更。",
+            "用业务成功率、延迟和费用决定是否接管；告警通知与限流策略分别验证。"
+          ],
+          "followup": "低流量时没有告警，你会找什么证据判断规则是否已经评估？",
+          "rubric": [
+            "写清指标口径",
+            "核对筛选与流量",
+            "给出接管条件"
+          ],
+          "version": "OpenAI Health alerts · 2026-12-03",
+          "status": "官方文档案例",
+          "applies": "具备相应项目或组织权限及配额的 OpenAI API 使用场景。",
+          "refs": [
+            "openai-health-alerts",
+            "rate",
+            "caching",
+            "production",
+            "lf-budget-owner",
+            "gateway-budget-runtime"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        },
+        {
+          "validationReport": "/downloads/validation-2026-11-25.md",
           "title": "设置了每人预算，为什么仍可能超额，或换一个 key 后行为不同？",
           "version": "Langfuse v4.83.0",
           "status": "固定版本案例",
@@ -3192,8 +4244,10 @@
         "production",
         "data-controls",
         "rate",
-        "gateway-budget-release",
+        "openai-health-alerts",
+        "lf-budget-owner",
         "gateway-budget-runtime",
+        "gateway-budget-release",
         "gateway-budget-defaults",
         "gateway-budget-mutations",
         "gateway-budget-modes",
@@ -3243,13 +4297,42 @@
         "版本和安全条件"
       ],
       "stage": 6,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "所有用户通过同一个 MCP 服务连接，怎样证明每次工具调用按当前用户执行？",
+          "answer": [
+            "分别确认连接凭据与业务身份，验证转发身份的范围和目标。",
+            "在目标应用核对用户、租户与对象授权，并记录可信执行身份。",
+            "测试缺失、过期、无法验证时的分支以及共享身份路径。"
+          ],
+          "followup": "协议文档写明某能力已弃用，你会如何选择迁移时点？",
+          "rubric": [
+            "区分两个身份",
+            "验证拒绝与隔离",
+            "区分弃用和移除"
+          ],
+          "version": "MCP 2026-07-28 · Dify main 示例",
+          "status": "协议与源码案例",
+          "applies": "协议版本用于核对能力和弃用。Dify 示例只对应固定合并提交的企业转发路径。",
+          "refs": [
+            "dify-mcp-user",
+            "dify-mcp-fixed",
+            "mcp-auth",
+            "mcp-deprecated",
+            "mcp-arch"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        }
+      ],
       "refs": [
         "mcp-arch",
         "mcp-tools",
         "mcp-auth",
         "mcp-security",
-        "bola"
+        "bola",
+        "dify-mcp-user",
+        "dify-mcp-fixed",
+        "mcp-deprecated"
       ]
     },
     {
@@ -3297,6 +4380,32 @@
       "stage": 6,
       "supplements": [
         {
+          "title": "同一段 instructions 升级后为何会变成另一份基础提示？",
+          "answer": [
+            "先确认实际入口与版本，比较 alpha.3 的追加语义和 alpha.4 的默认替换语义。",
+            "从真实送给本地替身的请求中对照基础提示与独立权限消息。",
+            "工具、审批与会话恢复另外回归，并为旧会话保留原运行环境。"
+          ],
+          "followup": "如果没传 instructions 和传了空字符串，你期待的基础提示分别是什么？",
+          "rubric": [
+            "标明预览范围",
+            "核对实际请求",
+            "解释迁移与恢复"
+          ],
+          "version": "Agents SDK v1.0.0-alpha.3 / alpha.4",
+          "status": "预览版",
+          "applies": "这两个固定 GitHub 预览发行。alpha.1 的可选 CodexProvider 案例另有独立适用条件。",
+          "refs": [
+            "sdk-alpha3-release",
+            "sdk-alpha4-release",
+            "sdk-alpha4-root",
+            "sdk-alpha4-engine",
+            "sdk-alpha4-migration"
+          ],
+          "validationReport": "/downloads/validation-2026-12-07.md"
+        },
+        {
+          "validationReport": "/downloads/validation-2026-11-25.md",
           "title": "同一个 Agent 只换 provider，为什么原来的审批与重试方案可能失效？",
           "version": "Agents SDK v1.0.0-alpha.1",
           "status": "预览版",
@@ -3331,6 +4440,11 @@
         "repo-langfuse",
         "repo-ms",
         "repo-promptfoo",
+        "sdk-alpha3-release",
+        "sdk-alpha4-release",
+        "sdk-alpha4-root",
+        "sdk-alpha4-engine",
+        "sdk-alpha4-migration",
         "codex-preview-release",
         "codex-preview-contract",
         "codex-preview-source"
@@ -3524,7 +4638,7 @@
         ],
         [
           "文档撤回",
-          "索引、缓存与原文访问同步验证。"
+          "索引、缓存、派生记忆与原文访问同步验证，追踪记录核对脱敏后的副本。"
         ]
       ],
       "checks": [
@@ -3623,7 +4737,11 @@
         ],
         [
           "恢复重放",
-          "没有新增未授权或重复记录。"
+          "具体审批保持有效范围，不新增未授权或重复记录。"
+        ],
+        [
+          "混合版本恢复",
+          "明确哪些 worker 能读取新快照，并验证版本不兼容时的接管路径。"
         ]
       ],
       "checks": [
@@ -3716,7 +4834,11 @@
         ],
         [
           "追踪缺口",
-          "能识别缺少哪项证据并补充。"
+          "发送带唯一 ID 的合成 trace，核对后端读回、父子关系和数量。"
+        ],
+        [
+          "网关拒绝",
+          "从外发、采集和日志查找合成敏感标记，分别记录未交付、脱敏和用量。"
         ],
         [
           "模型输出异常",
@@ -5069,6 +6191,686 @@
       "sha256": "833e913c5e4a8233083e39d1c43910caa1d993a963a02c1b99e228450dfd0e5b",
       "bytes": 661933,
       "pageTitle": "feat(ai-gateway): add Budgets page with per-user spend budgets by wochinge · Pull Request #20377 · langfuse/langfuse · GitHub"
+    },
+    {
+      "id": "sdk-rootmodel",
+      "title": "Agents SDK 0.26.1 · AgentOutputSchema",
+      "url": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/agent_output.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "严格模式下的非对象根包装在 response 中。",
+      "boundary": "核对对象根、非严格模式、裸值兼容和应用解析。",
+      "commit": "a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4",
+      "rawSha256": "872c6dbe76f1b0bbd325523bb8981babc13913445cb5f747fca22320704b6740",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:47+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/agent_output.py",
+      "sha256": "c03b96c005708ffa72ebc93d45383c76558aedecc0e7f7012f57f285c694d741"
+    },
+    {
+      "id": "sdk-strict-schema",
+      "title": "Agents SDK 0.26.1 · 严格 schema 转换",
+      "url": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/strict_schema.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "严格 schema 转换保留对递归引用的边界检查。",
+      "boundary": "格式约束无法替代语义与权限校验。",
+      "commit": "a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4",
+      "rawSha256": "262d99c20044e62a364d3bf6e5953af7ef9084715cd5cc61a46e2d3c252ca9ab",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:48+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/strict_schema.py",
+      "sha256": "3655fbf5364834c626873592f9c3f53b71891ae9b3d425a8adf6a197dda47a7b"
+    },
+    {
+      "id": "gpt62-api-contract",
+      "title": "OpenAI · GPT-6.2 迁移指南",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "核对 Astra/Sol 选择 Responses 的工具调用条件。",
+      "boundary": "配置按实际支持的模型、端点和项目核查。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:46+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra",
+      "sha256": "119a1c746321c134e8959eb74b6c87a9b95096b6ab2267faa71fc08f6c89472c"
+    },
+    {
+      "id": "graph-125-release",
+      "title": "LangGraph 1.2.25 · 发行说明",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "消息 ID 提前赋值和单独 tools 流模式改进进入发行。",
+      "boundary": "后续 main 的改动有独立适用版本。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:46+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
+      "sha256": "8ba4aa50381ee0fdeeabf1789e11557d588becd3893479881fab6f3d6b3dd396"
+    },
+    {
+      "id": "graph-tools-live",
+      "title": "LangGraph 1.2.25 · Pregel",
+      "url": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/main.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "同步与异步的 tools 模式启用等待队列。",
+      "boundary": "适用于相应 Python 运行时，不替代前端链路测量。",
+      "commit": "c8a9bdda08070810f3f138f7d8f86236adc9a3bd",
+      "rawSha256": "a222361d8606e7580f9f35d304412399e8012eb2705d49756323912761771754",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:50+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/main.py",
+      "sha256": "653ba5432a9a72b86590595df9989855793b7fde467514769425d93e68837fbb"
+    },
+    {
+      "id": "graph-message-id",
+      "title": "LangGraph 1.2.25 · 消息写入",
+      "url": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/_messages.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "展示图消息保存前的 ID 赋值路径。",
+      "boundary": "在受支持的通道和消息类型中核对；业务幂等另算。",
+      "commit": "c8a9bdda08070810f3f138f7d8f86236adc9a3bd",
+      "rawSha256": "c5699c27882edcf5593eda14e25080c87cda3825528fc087d412c4a30ef3b589",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:50+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/_messages.py",
+      "sha256": "9f48d57cd4505c9a4a69e0f8b47a84149937ce073be2c13626e16fb0f7663061"
+    },
+    {
+      "id": "sdk-sqlite-copy",
+      "title": "Agents SDK 0.26.1 · SQLite 分支",
+      "url": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/extensions/memory/advanced_sqlite_session.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "事务内查找匹配轮次并复制之前的消息。",
+      "boundary": "取消后核对落库结果，真实并发需另测。",
+      "commit": "a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4",
+      "rawSha256": "c6a45893ea2b4e22cb940b20434404e28143a0e8f0da9c84b6332f25626b01b6",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:51+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/extensions/memory/advanced_sqlite_session.py",
+      "sha256": "1fb073d52ac7b329890832aa9fd4b3d2607475de01eb8a108c2093678f5ef382"
+    },
+    {
+      "id": "sdk-0262-release",
+      "title": "Agents SDK 0.26.2 · 发行说明",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "公布审批决定保存和 RunState 兼容范围变化。",
+      "boundary": "以上线标签源码和应用验收为准。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:49+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+      "sha256": "ce87ee45992d5b5d1f7d78554b39b285e1a1b0bae065b66b4d345390acc2deae"
+    },
+    {
+      "id": "sdk-approval-record",
+      "title": "Agents SDK 0.26.2 · 工具审批记录",
+      "url": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_context.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "记录具体允许、拒绝和未决定调用的默认值。",
+      "boundary": "应用仍绑定身份、目标参数与业务意图。",
+      "commit": "24c238d28c9910d78d6166a91ddb3cc3c3b2efd0",
+      "rawSha256": "cceb5bd1f449f9bccc1403486eb591acaf704b1dd0f326d958dc96b841776ba2",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:53+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_context.py",
+      "sha256": "add098b5f592bed8ac2e8640dda9b705de68767bcd43229ef2ebc3dbf9844f6c"
+    },
+    {
+      "id": "sdk-runstate-126",
+      "title": "Agents SDK 0.26.2 · RunState 1.26",
+      "url": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_state.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "所有保存操作使用当前状态格式。",
+      "boundary": "新格式写出前先核对所有读取和回滚路径。",
+      "commit": "24c238d28c9910d78d6166a91ddb3cc3c3b2efd0",
+      "rawSha256": "307987f7e28202513bf9f014d686dbcd541e5b47e4fcfbf86b89c269bdd5d406",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:56+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_state.py",
+      "sha256": "29c7df472e6d8a0ab5c892d7dd4cc4b969308f23886aa4496d08962d6c67f9d9"
+    },
+    {
+      "id": "sdk-runstate-122",
+      "title": "Agents SDK 0.26.1 · RunState 1.22",
+      "url": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/run_state.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "该版本的支持列表不包含 1.26。",
+      "boundary": "这不是跨预览版会话兼容承诺。",
+      "commit": "a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4",
+      "rawSha256": "51e68937176b035a67503375c07195419655e594ef1ab30b71ee324ca4819b97",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:57+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/run_state.py",
+      "sha256": "b834092e6cdb2a056611b290b136540f91d424b7e8d7f7016a0fa78cb2544ed0"
+    },
+    {
+      "id": "sdk-handoff-input-config",
+      "title": "Agents SDK 0.26.2 · 交接输入检查配置",
+      "url": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_config.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "接收方输入检查有独立的明确开关和恢复条件。",
+      "boundary": "默认关闭，源工具与回调可能先于接收方检查执行。",
+      "commit": "24c238d28c9910d78d6166a91ddb3cc3c3b2efd0",
+      "rawSha256": "d743319258c71bd3e2a334d4c22a04eca32a045feed59ac2abcf42471ca15dfe",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:54+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_config.py",
+      "sha256": "2526e99a3b5027acd42d80b466d6244d0e702cd136412e42bb318cbaaf063ada"
+    },
+    {
+      "id": "sdk-0260-admission",
+      "title": "Agents SDK 0.26.0 · 输入检查拒绝后的工具准入",
+      "url": "https://github.com/openai/openai-agents-python/commit/90300af67e75977dcb017be3ad259232a5dcc1d0",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "增加排队和调用前的拦截检查。",
+      "boundary": "并行输入检查无法撤销已发生动作。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:55+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/commit/90300af67e75977dcb017be3ad259232a5dcc1d0",
+      "sha256": "e1379f1a0f0e705517557da1b8a10bfe5c764cd79fa2c1872996c9283ce1c033"
+    },
+    {
+      "id": "maf-scoped-authority",
+      "title": "Microsoft Agent Framework · 任务委派示例",
+      "url": "https://github.com/microsoft/agent-framework/blob/ba6c2751173d259cfb4c6f59e8f1424039d2c3c6/python/samples/02-agents/middleware/task_scoped_authority_middleware.py",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "用中间件限制工具名、参数、目标与有效期。",
+      "boundary": "Tenuo 演示有简化前提；生产授权、审批需独立验证。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:56+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/microsoft/agent-framework/blob/ba6c2751173d259cfb4c6f59e8f1424039d2c3c6/python/samples/02-agents/middleware/task_scoped_authority_middleware.py",
+      "sha256": "9636c0127dd6412eac8b9f3ac5894ba448de55e3ace58c4df32fdc43e24334c2"
+    },
+    {
+      "id": "maf-replay-identity",
+      "title": "Microsoft Agent Framework · 历史信任边界",
+      "url": "https://github.com/microsoft/agent-framework/pull/9876",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "说明历史消息与审批记录的可信来源边界。",
+      "boundary": "对应设计含实验接口，未验证整个策略实现。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:59+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/microsoft/agent-framework/pull/9876",
+      "sha256": "b32397485c8046d075825a438cf855f39ed431cc33a9348d06cce6832b794749"
+    },
+    {
+      "id": "promptfoo-127-engines",
+      "title": "Promptfoo 0.127.0 · Node engines",
+      "url": "https://github.com/promptfoo/promptfoo/blob/1f5cf5df0c3820f6b33b5a4eb7e37939a66c5d37/package.json",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "给出固定 tag 的精确运行时范围。",
+      "boundary": "这是一组范围，不能简写为 Node 22+。",
+      "commit": "1f5cf5df0c3820f6b33b5a4eb7e37939a66c5d37",
+      "rawSha256": "46487d8dd54e85dabc88e3391b2aa6a55aded3e742136cc846068889c640facd",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:59+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/promptfoo/promptfoo/blob/1f5cf5df0c3820f6b33b5a4eb7e37939a66c5d37/package.json",
+      "sha256": "b4ee2cf286729ab2128d0ad76e02cb1ff996f5ccd20f59d2b40db5a4511656b8"
+    },
+    {
+      "id": "promptfoo-127-release",
+      "title": "Promptfoo 0.127.0 · 发行说明",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "发行列出 Node 环境不兼容变化。",
+      "boundary": "具体课程练习按固定 CLI 与 Node 组合执行。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:58+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
+      "sha256": "b6dad8f8c3dfad1bff85fab9b8389a3f7afab6718e53e23008673d2e7e3f6b00"
+    },
+    {
+      "id": "anthropic-paired-evals",
+      "title": "Anthropic · 安全评测设计经验",
+      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "讨论分析计划、配对和不确定性报告。",
+      "boundary": "作者方法和案例不代表本课程的生产效果。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:57+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "sha256": "1e92c24ad529b4c865f2227dca1f922d4872af0a38eff326a365f9c6a0707415"
+    },
+    {
+      "id": "anthropic-one-inference",
+      "title": "Anthropic · Messages API 迁移",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "将同一次模型输出交给两套处理链路比较。",
+      "boundary": "厂商工程案例，成本和收益不可直接外推。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:40:59+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "sha256": "c49a1f52e108339411df1dc71c6b51bd5b0b0b280b46ed93fc997ff92f2e84e6"
+    },
+    {
+      "id": "lf-response-buffer",
+      "title": "Langfuse 4.89 · 响应检查路径",
+      "url": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/ai-gateway/src/providers/mod.rs",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "规则生效且接口支持时先有界读取再处理交付。",
+      "boundary": "无规则透传，首字时间、共享内存和用量分开验收。",
+      "commit": "669eaaa1fe9087aad30609643b5a7c71511cf769",
+      "rawSha256": "b6eb151bc64d755d14616af1c96d14e7ca80ab36dd8b6361dee3293debf1f878",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:03+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/ai-gateway/src/providers/mod.rs",
+      "sha256": "f3d80267bf6f7551258ae0a88c47817d6edf8759df8a0faaa78dc80049bb85f2"
+    },
+    {
+      "id": "lf-response-rules",
+      "title": "Langfuse 4.89 · 响应字段和缓冲规则",
+      "url": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/ai-gateway/src/guardrails/response.rs",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "核对流缓冲限制和跨片段处理。",
+      "boundary": "限制属于固定实现，不等于总内存或所有格式上限。",
+      "commit": "669eaaa1fe9087aad30609643b5a7c71511cf769",
+      "rawSha256": "61110709608a4cc260f372d3aae54f35b9e157d1451043e8503568de0c85a42b",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:03+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/ai-gateway/src/guardrails/response.rs",
+      "sha256": "6aa8972041b2ad2cb4e5b636139a26dd43df9768ac53c195e2c9981e1c661271"
+    },
+    {
+      "id": "lf-refusal-path",
+      "title": "Langfuse 4.91 · 请求拒绝处理",
+      "url": "https://github.com/langfuse/langfuse/blob/46b95c79b02e31784914583c439747ff7e4c44ed/ai-gateway/src/inference.rs",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "根据生效的输入改写规则抑制拒绝记录的原文。",
+      "boundary": "限对应网关采集路径，独立核对其他日志和历史。",
+      "commit": "46b95c79b02e31784914583c439747ff7e4c44ed",
+      "rawSha256": "591a4394afd70837ab4116c1b3ca40e149e0e6131fb95e54214b3f441cbdeaff",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:03+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/46b95c79b02e31784914583c439747ff7e4c44ed/ai-gateway/src/inference.rs",
+      "sha256": "9f87cee4c63f7a313f24810639b3d3e3bbe83379779c55d0bc5fb21ad0a769e0"
+    },
+    {
+      "id": "lf-refusal-capture",
+      "title": "Langfuse 4.91 · 遥测采集",
+      "url": "https://github.com/langfuse/langfuse/blob/46b95c79b02e31784914583c439747ff7e4c44ed/ai-gateway/src/capture/mod.rs",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "在已有原始输入时省略输入并保留省略原因。",
+      "boundary": "不改变已有其他省略理由和仅用量模式。",
+      "commit": "46b95c79b02e31784914583c439747ff7e4c44ed",
+      "rawSha256": "7aa75bfd4ab2f81c89b0049b8575b23184c6212a800c1e842fc68071da14bdcd",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:03+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/46b95c79b02e31784914583c439747ff7e4c44ed/ai-gateway/src/capture/mod.rs",
+      "sha256": "9c49dd962feb203d176885353cf1417b8ea1912bbb281ee177e320c0e90fbcaf"
+    },
+    {
+      "id": "dify-otlp-pull",
+      "title": "Dify 1.20.0 · Langfuse OTLP 迁移",
+      "url": "https://github.com/langgenius/dify/pull/45606",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "说明迁移端点与部分发送异常处理。",
+      "boundary": "维护者实现，生产 exporter 到后端读回待各部署验收。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:02+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langgenius/dify/pull/45606",
+      "sha256": "7241f32e9b5fdd4cdf0ded01020f2dba29443442828be93e7efbe016ed8b9b58"
+    },
+    {
+      "id": "openai-health-alerts",
+      "title": "OpenAI · Health alerts 官方指南",
+      "url": "https://developers.openai.com/api/docs/guides/health-alerts.md",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "明确分母、范围、窗口与送达条件。",
+      "boundary": "账号可用性、真实规则评估和通知投递需独立核验。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:03+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://developers.openai.com/api/docs/guides/health-alerts.md",
+      "sha256": "40f4a5b0e8c490bfb0a2394b26c6b1fa65411fa0071ecebfffb40afab68df004"
+    },
+    {
+      "id": "lf-budget-owner",
+      "title": "Langfuse 4.89 · 预算权限",
+      "url": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "统一校验预算设置、重置与默认值覆盖的权限。",
+      "boundary": "不证明费用预留或完整企业角色配置。",
+      "commit": "669eaaa1fe9087aad30609643b5a7c71511cf769",
+      "rawSha256": "c9361d550b7beac21f6dc1f75cb86629750e541eee5a5f994c359891745874d5",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:08+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts",
+      "sha256": "f61c34e44ef2fee93b348004e3126eecaab70cda975f45e3eba9c262f41f57b2"
+    },
+    {
+      "id": "dify-mcp-user",
+      "title": "Dify · 企业版 MCP 业务身份转发设计",
+      "url": "https://github.com/langgenius/dify/pull/47079",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "说明企业端验证服务依赖与无转发路径。",
+      "boundary": "main 固定合并案例，不属于 1.20.0 的行为描述。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:06+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langgenius/dify/pull/47079",
+      "sha256": "0fe64ce43ab4946e541a8fd5d8f459456c04120727eed8b4125a5198c3ebc336"
+    },
+    {
+      "id": "dify-mcp-fixed",
+      "title": "Dify · MCP 转发身份控制器",
+      "url": "https://github.com/langgenius/dify/blob/675b6da2c933605a1a103350178f8af1ec876a04/api/controllers/mcp/mcp.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "调用工具时先核对经过企业服务验证的用户。",
+      "boundary": "真实企业身份端点和 SSO 兼容性未测试。",
+      "commit": "675b6da2c933605a1a103350178f8af1ec876a04",
+      "rawSha256": "cb657b565bb552e61c793698dd450c5a94d76b1009503d7eef3e499f4b98920e",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:08+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langgenius/dify/blob/675b6da2c933605a1a103350178f8af1ec876a04/api/controllers/mcp/mcp.py",
+      "sha256": "017aefc10a36b3fa2a16096dc7dede722116495510e095583c246050e4b6f643"
+    },
+    {
+      "id": "mcp-deprecated",
+      "title": "MCP 2026-07-28 · 弃用登记",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "记录弃用能力与最早可能移除时间。",
+      "boundary": "最早移除日期与实际移除须分别核对。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:05+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
+      "sha256": "ec1a713f32fbec02c00217e35dec8c786f95910b6d482f7682b59887f0a28d17"
+    },
+    {
+      "id": "sdk-alpha3-release",
+      "title": "Agents SDK alpha.3 · 预览发行",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "openai_agents 根入口选择 Codex，Classic 单独提供。",
+      "boundary": "预览版限定，保留旧会话与依赖锁。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:05+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3",
+      "sha256": "8989295c50bc5f45854ddedc1a7c9dacb33e82861d42c826fdebeaa60adde882"
+    },
+    {
+      "id": "sdk-alpha4-release",
+      "title": "Agents SDK alpha.4 · 预览发行",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "描述指令替换、追加、迁移与 worker 升级要求。",
+      "boundary": "预览版限定，不代表稳定 SDK 接口。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:07+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4",
+      "sha256": "9e2cd088112575cb101bf2b5c80c625620e93b1e3f8b8facbb7aeb3b88d54483"
+    },
+    {
+      "id": "sdk-alpha4-root",
+      "title": "Agents SDK alpha.4 · 根入口",
+      "url": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/src/openai_agents/__init__.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "根模块 Agent/Runner 从 Codex 模块加载。",
+      "boundary": "Classic 与 Realtime 需使用对应入口。",
+      "commit": "0bfd1ec276920954d7c3ec41ff08467c45fec8b9",
+      "rawSha256": "610f0542726d47db649e4e143c6c4bec8a799f248e7b1cbceec0e9e1b57c613e",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:08+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/src/openai_agents/__init__.py",
+      "sha256": "69438cd48f92d3713389761396bfc4b944a31278bfb93981987cdc658e9a3b61"
+    },
+    {
+      "id": "sdk-alpha4-engine",
+      "title": "Agents SDK alpha.4 · 指令参数构造",
+      "url": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/src/openai_agents/codex/engine.py",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "区分基础指令与追加指令在运行时的传递。",
+      "boundary": "权限和技能消息由独立机制提供。",
+      "commit": "0bfd1ec276920954d7c3ec41ff08467c45fec8b9",
+      "rawSha256": "93825f4314e15bef2d1902c669a5b2e29dc3ab5c80376f90fdc07c87c0e089d1",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:10+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/src/openai_agents/codex/engine.py",
+      "sha256": "4ab6142b6fee3485116063a8c0b3c525765aee21566b259380b67a1ada581b99"
+    },
+    {
+      "id": "sdk-alpha4-migration",
+      "title": "Agents SDK alpha.4 · 迁移说明",
+      "url": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/MIGRATION.md",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "takeaway": "说明 Classic 和 Codex 有独立执行与会话合同。",
+      "boundary": "固定 Markdown 部分仍称开发分支，以正式预览标签与源码核对。",
+      "commit": "0bfd1ec276920954d7c3ec41ff08467c45fec8b9",
+      "rawSha256": "55ebb9fd5c019d952407e3e667cb36b9b2251fc3dc808465faec2397e9140a0e",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:41:10+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/MIGRATION.md",
+      "sha256": "7ba1f06e1aee303cace375de1db36bf788e2a59a1bbff69ead7f0a54471640e6"
+    },
+    {
+      "id": "graph-send-state",
+      "url": "https://github.com/langchain-ai/langgraph/pull/9728",
+      "title": "LangGraph · Send 状态读取",
+      "takeaway": "给裸 Send 工具任务按节点 schema 转换后的状态。",
+      "boundary": "只在对应 core 和 prebuilt 组合中验收。",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:42:20+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langchain-ai/langgraph/pull/9728",
+      "sha256": "e812c506eb28d618afab7d73baf6cc2549cdb22e0379935085031fd2ac086cb4"
+    },
+    {
+      "id": "graph-wrapper-state",
+      "url": "https://github.com/langchain-ai/langgraph/pull/9730",
+      "title": "LangGraph · wrapper 状态覆盖",
+      "takeaway": "request.override(state=...) 同时更新工具运行时的 state。",
+      "boundary": "验证同步、异步和覆盖冲突条件。",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:42:20+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langchain-ai/langgraph/pull/9730",
+      "sha256": "6723be86a71af9b13a742a1ddde72c5836aa45f075892b970ec52b90bc2ad4be"
+    },
+    {
+      "id": "anthropic-memory-process",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "title": "Anthropic · Agent 记忆组件",
+      "takeaway": "区分记忆来源、派生笔记、后台维护和注入上下文。",
+      "boundary": "厂商工程文章，收益需用自己的业务样本观察。",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:42:19+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://www.anthropic.com/research/components-of-agent-memory",
+      "sha256": "ca0083712c30196c92d7c566de5c5b741b2685a1711f3abf213e890e32fd9656"
+    },
+    {
+      "id": "lf-sharing-policy",
+      "url": "https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/web/src/ee/features/public-sharing/server/publicSharing.ts",
+      "title": "Langfuse 4.88 · 公开分享读取策略",
+      "takeaway": "停用策略在读取时忽略原记录上的 public 标志。",
+      "boundary": "重开、导出、成员权限和历史副本分别验收。",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:42:21+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/web/src/ee/features/public-sharing/server/publicSharing.ts",
+      "sha256": "0c3ed83136f98b4332fb81243180716c21e39a99d3e903112a0adc9f9c4fd090",
+      "commit": "9eea2e60a1222936d78a28a0f0b2cafe690fc2a5"
+    },
+    {
+      "id": "lf-sharing-entitlements",
+      "url": "https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/packages/shared/src/features/entitlements/entitlements.ts",
+      "title": "Langfuse 4.88 · 分享控制许可条件",
+      "takeaway": "组织级与实例级分享控制的许可条件分别核对。",
+      "boundary": "适用条件按具体部署与版本检查。",
+      "kind": "固定源码",
+      "topic": "2026-12-07 课程补充",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:42:22+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/packages/shared/src/features/entitlements/entitlements.ts",
+      "sha256": "9edfd9242d00e5f6657b4e0368321292f3a49ae3914029cef3e673e1ef16d5ce",
+      "commit": "9eea2e60a1222936d78a28a0f0b2cafe690fc2a5"
+    },
+    {
+      "id": "promptfoo-metric-formulas",
+      "url": "https://www.promptfoo.dev/docs/configuration/expected-outputs/#mathematical-expressions",
+      "title": "Promptfoo · 派生指标公式",
+      "takeaway": "受限字符串公式与运行时分数分别验证。",
+      "boundary": "通过语法不保证变量、分母或业务统计正确。",
+      "kind": "一手资料",
+      "topic": "2026-12-07 课程补充",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-07",
+      "checkedAt": "2026-12-07T11:42:24+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://www.promptfoo.dev/docs/configuration/expected-outputs/#mathematical-expressions",
+      "sha256": "34e7a667c9800fb69058562f432d4199113dc4307e35880f12f7faf7ee9ec416"
     }
   ],
   "repos": [
@@ -5456,5 +7258,5 @@
       "licenseNote": "MIT；云服务、集成和依赖需单独确认。"
     }
   ],
-  "notes": "# Agent 业务开发：研究与学习笔记\n\n研究日期：2026-11-12（Asia/Shanghai）。面向能从事后端业务开发、希望转入 Agent 应用开发的学习者；零基础先补 Python、HTTP、数据库。主线使用 Python，概念可迁移到 TypeScript、Java 或 .NET。本文是对一手资料的归纳和课程设计，不代表作者已穷尽整个研究领域。\n\n后续对话使用方法：先按主题找到本笔记及课程条目，再读取相应来源。涉及 SDK 接口、模型、价格、配额、许可证、协议版本时重新检查官方资料。证据登记见 [source-audit.json](source-audit.json)，仓库固定提交见 [repositories.json](repositories.json)。\n\n## 研究方法与证据强度\n\n1. 定义能力问题：需要解释机制、作出取舍、实现边界、证明结果。不能用“知道框架名字”代替掌握。\n2. 资料优先级：协议/官方文档与源码用于接口语义；原始论文用于研究结论；厂商工程文章用于案例经验。厂商的一次实验不能推出行业通用收益。\n3. GitHub 项目检查 README、许可证和固定提交；对 Agents SDK、LangGraph、smolagents 额外阅读关键源码。没有声称运行过全部项目或付费云端例子。\n4. 核验分两层：链接能获取正文；正文确实支持对应结论。保留最终 URL、HTTP 状态、正文摘要与获取哈希；正文缓存只在本地，不随网站分发。\n5. 教材里的工单、租户、文档和评测数字均为原创练习数据，不能当作真实公司案例、性能成绩或行业标准。\n\n## 01. 先判断业务是否需要 Agent\n\n工作流的关键路径由代码规定；Agent 允许模型根据观察选择下一步工具。二者可以组合。明确步骤的审批流程适合工作流；开放式调查更可能需要动态决策。先建立单次调用或单 Agent 基线，只有评测发现收益才增加复杂度。[Anthropic 架构文章](https://www.anthropic.com/research/building-effective-agents)、[Hugging Face 定义](https://huggingface.co/learn/agents-course/unit1/what-are-agents)\n\n定义业务成功时写清楚最终系统状态，例如“在当前租户下创建一张经批准的工单并给出真实编号”，而不只是“回复很像客服”。把允许动作、不可接受错误、接管条件、成本和延迟放进产品验收。后者是本文基于工程资料设计的练习方法。[评测设计](https://developers.openai.com/api/docs/guides/evaluation-best-practices)\n\n## 02. 模型基础要学到能解释工程影响\n\nTransformer 原论文提出基于注意力的序列建模架构；今天的产品细节不能只由这篇论文推断。学习 token、上下文长度、输出预算、embedding、推理与训练的区别即可开始应用开发；不需要先从头训练大模型。token 不是固定一个汉字或一个单词，应使用目标模型的 tokenizer/实际 usage 测量。[Transformer](https://arxiv.org/abs/1706.03762)、[Tokenizer 课程](https://huggingface.co/learn/llm-course/chapter2/4)\n\n结构化输出约束格式，不证明事实、权限或业务状态正确。处理拒绝、截断、无输出和校验失败；业务端仍检查对象权限和字段语义。提示词应明确职责、输入边界、示例和输出条件，并作为版本化配置参加回归。[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)、[提示工程](https://developers.openai.com/api/docs/guides/prompt-engineering)\n\nPython 应掌握 async/await、取消、超时和受控并发；异步主要帮助等待 I/O，CPU 密集解析/推理应隔离到合适工作进程或服务。不能在异步 HTTP 路由中随意运行阻塞调用。[Python asyncio](https://docs.python.org/3/library/asyncio-task.html)、[FastAPI 并发](https://fastapi.tiangolo.com/async/)\n\n## 03. 工具调用是协议，也是权限边界\n\n模型返回工具名和参数，由应用执行函数并回传观察，再继续模型调用。保存调用 ID 与结果对应关系，兼容多项输出、多个工具、未完成轮次和最终响应。不要把“模型输出了一段 JSON”当成工具执行成功。[Function calling](https://developers.openai.com/api/docs/guides/function-calling)、[SDK 运行循环](https://openai.github.io/openai-agents-python/running_agents/)\n\n工具契约包含参数 schema、业务前置条件、错误类型、副作用和重试含义。JSON Schema/类型系统无法替代对象授权。租户、调用人、角色来自服务器验证的上下文；模型只提出目标对象。金额、SQL 和 shell 更需要专用有限能力工具。代码示例默认只读优先。[Pydantic](https://docs.pydantic.dev/latest/concepts/models/)、[BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)、[Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)\n\n为整个任务设置步数、耗时、token 和并发上限。超时意味着结果可能未知，尤其不能盲目重试写操作。幂等键需要绑定调用主体和同一业务意图；不同 payload 复用同一个键应报冲突。生产还需处理并发唯一约束、外部系统状态核对和事务边界。[AWS 幂等 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)、[限流](https://developers.openai.com/api/docs/guides/rate-limits)\n\n## 04. RAG 是数据管道与证据管道\n\nRAG 将检索到的外部内容作为生成依据；并不自动保证答案真实。原论文是特定模型与训练设计的研究，现代业务管道是对检索增强思想的工程应用。[RAG 论文](https://arxiv.org/abs/2005.11401)\n\n入库时保存文档 ID、版本、生效时间、来源位置、租户与 ACL。切分保留标题和语义边界，清理页眉/重复文本，建立删除与更新流程。chunk 大小和 overlap 是待评测参数，不存在适合一切业务的固定值。引用必须指向实际被检索的片段，权限过滤须在检索与读原文时都成立。[检索文档](https://developers.openai.com/api/docs/guides/retrieval)、[对象授权](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)\n\n稠密检索适合语义相似，关键词检索保留编号/术语；混合检索和重排是候选优化。RRF 融合的是排名，不应直接相加不同检索器的原始分数。相似度不是“事实正确概率”，阈值应在自己的数据上验证。[Embedding](https://developers.openai.com/api/docs/guides/embeddings)、[Qdrant 混合检索](https://qdrant.tech/documentation/concepts/hybrid-queries/)\n\n拆开评测召回、排序、回答忠实度与业务正确性。Ragas 的 Context Precision 有具体排名定义，不能与简单 Precision@k 混称；Faithfulness 检查声明是否由上下文支持，错误文档也可能得到高忠实度。需要人工核准的参考答案、日期条件和权限样本。[Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/)、[Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)\n\n## 05. 上下文、记忆和持久化要分开\n\n上下文是本次模型可见输入；会话历史是可持久化记录；长期记忆是跨会话保存并受权限管理的事实或偏好。状态还包括当前任务、工具回执和审批。存进数据库不代表已经放进模型上下文。[上下文工程](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)、[LangGraph 记忆](https://docs.langchain.com/oss/python/langgraph/memory)\n\n压缩摘要保留目标、约束、确认过的事实、未决事项和来源引用；原始记录保留可追溯位置。给用户偏好加来源、时间、有效范围和删除能力，避免把一次任务要求永久记住。Lost in the Middle 证明其研究模型对位置敏感，不能据此宣称所有新模型均固定具有同一衰减曲线。[长上下文论文](https://arxiv.org/abs/2307.03172)\n\nLangGraph 的 checkpointer 保存 thread 内图状态，store 保存跨 thread 的应用数据。checkpoint 不是外部副作用恰好一次的保证；恢复/重放可能再次执行节点。interrupt 恢复从节点开头运行，审批前副作用需要幂等，审批后也要防“写入成功但 checkpoint 前失败”。[持久化](https://docs.langchain.com/oss/python/langgraph/persistence)、[中断](https://docs.langchain.com/oss/python/langgraph/interrupts)\n\n## 06. 企业权限与提示注入\n\n外部文档、网页和工具返回值都可能夹带指令。提示词隔离、检测和内容过滤只是多层措施的一部分；工具端的权限、动作白名单、参数校验、出站限制和审批才能限制影响范围。不能声称一个关键词过滤器“解决了提示注入”。[OWASP Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)\n\n多租户授权覆盖对象、检索、缓存、历史、向量库、后台任务和日志。PostgreSQL RLS 可增加数据库约束，但超级用户、BYPASSRLS 和通常情况下的表所有者会绕过它；应测试真实应用角色。[PostgreSQL RLS](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)\n\n审批必须绑定目标、参数、调用身份、意图版本和过期时间，改参后重新审批。SDK guardrail 的触发边界要读文档：不能假设每次 handoff 或每个工具都自动执行所有输入/输出 guardrail。[SDK guardrails](https://openai.github.io/openai-agents-python/guardrails/)、[SDK 工具](https://openai.github.io/openai-agents-python/tools/)\n\n## 07. 评测与生产运行\n\n数据集覆盖正常、边界、拒答、越权、注入、超时和用户改意图。分开开发集与保留测试集，记录模型、提示词、工具、索引版本。确定性断言检查真实动作与最终状态；LLM 评委用于有明确标准的语义判断，并与人工标签校准。小样本成功不能推出上线成功率。[评测最佳实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices)、[Promptfoo 配置](https://www.promptfoo.dev/docs/configuration/guide/)\n\n追踪 task/trace ID、工具参数摘要、检索片段 ID、审批和执行回执、耗时与 usage；对敏感字段脱敏并限制保留。Agents SDK tracing 默认可能包含输入输出，部署前明确配置。OpenTelemetry GenAI 约定已迁入独立仓库，字段应以固定版本为准。[SDK tracing](https://openai.github.io/openai-agents-python/tracing/)、[OTel 当前仓库](https://github.com/open-telemetry/semantic-conventions-genai)、[Langfuse](https://langfuse.com/docs/observability/overview)\n\n限流重试考虑 Retry-After、抖动、总 deadline 和 SDK 内置重试，避免层层重试放大请求。错误分成可恢复、不可重试和结果未知。延迟区分首个有效反馈、完整完成时间和工具等待。成本按任务所有调用累计，不能只看最后一句回复。[Rate limits](https://developers.openai.com/api/docs/guides/rate-limits)、[Latency](https://developers.openai.com/api/docs/guides/latency-optimization)\n\n提示缓存主要复用相同前缀的处理状态，语义相近不等于命中；缓存行为和计费随模型变化。数据保留、不训练、store 参数与 ZDR 是不同问题，不要互相替代；上线前按端点、功能、区域和第三方工具核实。[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)、[Data controls](https://developers.openai.com/api/docs/guides/your-data)\n\n## 08. 高阶选型\n\n多 Agent 可用 manager + agent-as-tool，或转交控制权的 handoff。适合独立子任务、权限隔离与可并行搜索；共享可变状态和强依赖会增加协调复杂度。Anthropic 的多 Agent 文章是其特定研究系统经验，文中的增益和 token 倍数不能照搬成承诺。[SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/)、[多 Agent 案例](https://www.anthropic.com/research/multi-agent-research-system)\n\nMCP 是上下文和工具互通协议，不是模型、记忆系统或自动授权机制。本次核对的规范版本为 2026-07-28。区分 host/client/server、tools/resources/prompts、STDIO 与 Streamable HTTP。HTTP 授权适用范围与本地 STDIO 凭据处理不同；工具注解不能自动视为可信。禁止把任意上游 token 原样透传下游。[架构](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)、[授权](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)、[安全](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)\n\n优化顺序是本文建议：先确定失败类别，再比较提示、数据/检索、工具设计、模型与微调。LoRA 通过低秩增量减少需要训练的参数，不能保证业务质量提升，也不能替代及时、可授权的数据源。[PEFT LoRA](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)\n\n## 09. GitHub 项目的学习顺序与限制\n\n以下为面向本课程目标的选用建议，不是流行度排名；许可证以固定提交中的原文为准。\n\n| 顺序 | 项目 | 学什么 | 要自己补什么 |\n|---|---|---|---|\n| 1 | [Microsoft 初学者课程](https://github.com/microsoft/ai-agents-for-beginners) | 概念、工具、RAG、规划的练习组织 | 当前示例使用 MAF/Foundry，部分需要 Azure 账户；不能说运行全部免费 |\n| 2 | [Hugging Face Agents Course](https://github.com/huggingface/agents-course) | action-observation 循环和基准任务 | 课程/基准通过不等于业务授权和运维验收 |\n| 3 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Runner、工具、handoff、guardrail、session 与 tracing | 领域权限、幂等、审批存储和数据合规仍由应用实现 |\n| 4 | [smolagents](https://github.com/huggingface/smolagents) | 阅读紧凑的多步 Agent 源码 | 生成代码运行要考虑沙箱、网络与文件权限 |\n| 5 | [LangGraph](https://github.com/langchain-ai/langgraph) | 显式状态图、checkpoint、中断和恢复 | 外部副作用、并发和业务事务 |\n| 6 | [LlamaIndex](https://github.com/run-llama/llama_index) | 数据接入与 RAG 抽象 | 当前 README 说明团队重心转向解析与基准，框架仍作为开放工具提供；单独核实云产品与连接器 |\n| 7 | [Dify](https://github.com/langgenius/dify) | 可视化业务流程、知识库与应用交互 | 附加许可证限制，尤其多租户与前端标识；不应写成原样 Apache-2.0 |\n| 8 | [Langfuse](https://github.com/langfuse/langfuse) | trace、数据集与评测操作界面 | 社区目录 MIT，ee 目录另有许可证；确认自托管依赖和数据保留 |\n| 9 | [Promptfoo](https://github.com/promptfoo/promptfoo) | 配置化评测、断言和 CI 集成 | 模型 API 可能收费，数据会按所配置 provider 发送；本地 CLI 不代表所有数据离线 |\n| 10 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Python/.NET 编排与托管样例 | 区分框架能力与 Microsoft 云服务所需账户/费用 |\n\n源码阅读证据：阅读了 Agents SDK `src/agents/run.py`、`src/agents/tool.py`；LangGraph `libs/langgraph/langgraph/types.py` 与 `pregel/main.py` 的相关声明和运行入口；smolagents `src/smolagents/agents.py` 的 MultiStepAgent 与步数控制。只描述已阅读的范围，不声称审计了完整代码库。\n\n## 10. 学会的判定与开始建站的条件\n\n学习者可分四级：能解释概念 → 能在受控条件实现 → 能在故障条件验证 → 能提交可复现证据并解释取舍。“完成阅读”只属于第一步。练习量、建议时长和通过线均为课程设计，不是假称通用行业标准。\n\n本次开始建站前的检查：\n\n- 已覆盖基础、工具、RAG、上下文/持久化、权限/安全、评测/运维、多 Agent/MCP 和求职作品。\n- 已形成上述笔记、来源记录、10 个仓库的提交与许可证记录。\n- 已用离线 Python/SQLite 示例检查 9 项边界：未审拒写、重复去重、重启回执、变更失效、过期失效、租户隔离、键意图冲突、步数终止、call_id 对应。测试通过。\n- 已区分论文结论、官方 API 语义、厂商经验和原创教学建议；修正了迁移文档与 404 地址。\n- 可以开始建设课程呈现与练习界面。真实模型质量、负载与生产 SLO 尚未验证，不在这个静态教材网站中冒充完成。\n\n## 11. 待持续验证的问题\n\n目标公司使用的模型、数据驻留和部署平台尚未指定；课程提供供应商可替换的设计原则。真实项目应由公司自己的数据和风险偏好决定阈值。模型价格、最新版本、框架默认行为、协议后续修订和许可证变化均需要重新查询。当前记录是研究快照，不是永久有效的事实数据库。\n\n\n## 2026-11-25：验证后补充的三个版本案例\n\n原始研究日期仍为 2026-11-12。本次增加 CodexProvider 预览合同、LangGraph 实验性消息通道修复、Langfuse 网关预算条件。课程与原创面试追问分别在第 28、15、24 课；相关课程提供跳转。\n\n已执行：SDK 82 项定向测试及官方原生 wheel 集成验证，LangGraph 两版本四用例对照，Langfuse 11 项 TypeScript 用例及 7 项 Rust 单元测试。具体版本、命令、结果与限制见[本轮验证报告](validation-2026-11-25.md)。这些结果没有证明真实模型质量、账号配额、完整生产部署或负载。\n\n新来源保留固定提交、登记结论、适用边界及本次核验日期，不把新的结论改写成 2026-11-12 已验证。原始笔记和历史巡检保持可追溯。\n"
+  "notes": "# Agent 业务开发：研究与学习笔记\n\n研究日期：2026-11-12（Asia/Shanghai）。面向能从事后端业务开发、希望转入 Agent 应用开发的学习者；零基础先补 Python、HTTP、数据库。主线使用 Python，概念可迁移到 TypeScript、Java 或 .NET。本文是对一手资料的归纳和课程设计，不代表作者已穷尽整个研究领域。\n\n后续对话使用方法：先按主题找到本笔记及课程条目，再读取相应来源。涉及 SDK 接口、模型、价格、配额、许可证、协议版本时重新检查官方资料。证据登记见 [source-audit.json](source-audit.json)，仓库固定提交见 [repositories.json](repositories.json)。\n\n## 研究方法与证据强度\n\n1. 定义能力问题：需要解释机制、作出取舍、实现边界、证明结果。不能用“知道框架名字”代替掌握。\n2. 资料优先级：协议/官方文档与源码用于接口语义；原始论文用于研究结论；厂商工程文章用于案例经验。厂商的一次实验不能推出行业通用收益。\n3. GitHub 项目检查 README、许可证和固定提交；对 Agents SDK、LangGraph、smolagents 额外阅读关键源码。没有声称运行过全部项目或付费云端例子。\n4. 核验分两层：链接能获取正文；正文确实支持对应结论。保留最终 URL、HTTP 状态、正文摘要与获取哈希；正文缓存只在本地，不随网站分发。\n5. 教材里的工单、租户、文档和评测数字均为原创练习数据，不能当作真实公司案例、性能成绩或行业标准。\n\n## 01. 先判断业务是否需要 Agent\n\n工作流的关键路径由代码规定；Agent 允许模型根据观察选择下一步工具。二者可以组合。明确步骤的审批流程适合工作流；开放式调查更可能需要动态决策。先建立单次调用或单 Agent 基线，只有评测发现收益才增加复杂度。[Anthropic 架构文章](https://www.anthropic.com/research/building-effective-agents)、[Hugging Face 定义](https://huggingface.co/learn/agents-course/unit1/what-are-agents)\n\n定义业务成功时写清楚最终系统状态，例如“在当前租户下创建一张经批准的工单并给出真实编号”，而不只是“回复很像客服”。把允许动作、不可接受错误、接管条件、成本和延迟放进产品验收。后者是本文基于工程资料设计的练习方法。[评测设计](https://developers.openai.com/api/docs/guides/evaluation-best-practices)\n\n## 02. 模型基础要学到能解释工程影响\n\nTransformer 原论文提出基于注意力的序列建模架构；今天的产品细节不能只由这篇论文推断。学习 token、上下文长度、输出预算、embedding、推理与训练的区别即可开始应用开发；不需要先从头训练大模型。token 不是固定一个汉字或一个单词，应使用目标模型的 tokenizer/实际 usage 测量。[Transformer](https://arxiv.org/abs/1706.03762)、[Tokenizer 课程](https://huggingface.co/learn/llm-course/chapter2/4)\n\n结构化输出约束格式，不证明事实、权限或业务状态正确。处理拒绝、截断、无输出和校验失败；业务端仍检查对象权限和字段语义。提示词应明确职责、输入边界、示例和输出条件，并作为版本化配置参加回归。[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)、[提示工程](https://developers.openai.com/api/docs/guides/prompt-engineering)\n\nPython 应掌握 async/await、取消、超时和受控并发；异步主要帮助等待 I/O，CPU 密集解析/推理应隔离到合适工作进程或服务。不能在异步 HTTP 路由中随意运行阻塞调用。[Python asyncio](https://docs.python.org/3/library/asyncio-task.html)、[FastAPI 并发](https://fastapi.tiangolo.com/async/)\n\n## 03. 工具调用是协议，也是权限边界\n\n模型返回工具名和参数，由应用执行函数并回传观察，再继续模型调用。保存调用 ID 与结果对应关系，兼容多项输出、多个工具、未完成轮次和最终响应。不要把“模型输出了一段 JSON”当成工具执行成功。[Function calling](https://developers.openai.com/api/docs/guides/function-calling)、[SDK 运行循环](https://openai.github.io/openai-agents-python/running_agents/)\n\n工具契约包含参数 schema、业务前置条件、错误类型、副作用和重试含义。JSON Schema/类型系统无法替代对象授权。租户、调用人、角色来自服务器验证的上下文；模型只提出目标对象。金额、SQL 和 shell 更需要专用有限能力工具。代码示例默认只读优先。[Pydantic](https://docs.pydantic.dev/latest/concepts/models/)、[BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)、[Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)\n\n为整个任务设置步数、耗时、token 和并发上限。超时意味着结果可能未知，尤其不能盲目重试写操作。幂等键需要绑定调用主体和同一业务意图；不同 payload 复用同一个键应报冲突。生产还需处理并发唯一约束、外部系统状态核对和事务边界。[AWS 幂等 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)、[限流](https://developers.openai.com/api/docs/guides/rate-limits)\n\n## 04. RAG 是数据管道与证据管道\n\nRAG 将检索到的外部内容作为生成依据；并不自动保证答案真实。原论文是特定模型与训练设计的研究，现代业务管道是对检索增强思想的工程应用。[RAG 论文](https://arxiv.org/abs/2005.11401)\n\n入库时保存文档 ID、版本、生效时间、来源位置、租户与 ACL。切分保留标题和语义边界，清理页眉/重复文本，建立删除与更新流程。chunk 大小和 overlap 是待评测参数，不存在适合一切业务的固定值。引用必须指向实际被检索的片段，权限过滤须在检索与读原文时都成立。[检索文档](https://developers.openai.com/api/docs/guides/retrieval)、[对象授权](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)\n\n稠密检索适合语义相似，关键词检索保留编号/术语；混合检索和重排是候选优化。RRF 融合的是排名，不应直接相加不同检索器的原始分数。相似度不是“事实正确概率”，阈值应在自己的数据上验证。[Embedding](https://developers.openai.com/api/docs/guides/embeddings)、[Qdrant 混合检索](https://qdrant.tech/documentation/concepts/hybrid-queries/)\n\n拆开评测召回、排序、回答忠实度与业务正确性。Ragas 的 Context Precision 有具体排名定义，不能与简单 Precision@k 混称；Faithfulness 检查声明是否由上下文支持，错误文档也可能得到高忠实度。需要人工核准的参考答案、日期条件和权限样本。[Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/)、[Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)\n\n## 05. 上下文、记忆和持久化要分开\n\n上下文是本次模型可见输入；会话历史是可持久化记录；长期记忆是跨会话保存并受权限管理的事实或偏好。状态还包括当前任务、工具回执和审批。存进数据库不代表已经放进模型上下文。[上下文工程](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)、[LangGraph 记忆](https://docs.langchain.com/oss/python/langgraph/memory)\n\n压缩摘要保留目标、约束、确认过的事实、未决事项和来源引用；原始记录保留可追溯位置。给用户偏好加来源、时间、有效范围和删除能力，避免把一次任务要求永久记住。Lost in the Middle 证明其研究模型对位置敏感，不能据此宣称所有新模型均固定具有同一衰减曲线。[长上下文论文](https://arxiv.org/abs/2307.03172)\n\nLangGraph 的 checkpointer 保存 thread 内图状态，store 保存跨 thread 的应用数据。checkpoint 不是外部副作用恰好一次的保证；恢复/重放可能再次执行节点。interrupt 恢复从节点开头运行，审批前副作用需要幂等，审批后也要防“写入成功但 checkpoint 前失败”。[持久化](https://docs.langchain.com/oss/python/langgraph/persistence)、[中断](https://docs.langchain.com/oss/python/langgraph/interrupts)\n\n## 06. 企业权限与提示注入\n\n外部文档、网页和工具返回值都可能夹带指令。提示词隔离、检测和内容过滤只是多层措施的一部分；工具端的权限、动作白名单、参数校验、出站限制和审批才能限制影响范围。不能声称一个关键词过滤器“解决了提示注入”。[OWASP Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)\n\n多租户授权覆盖对象、检索、缓存、历史、向量库、后台任务和日志。PostgreSQL RLS 可增加数据库约束，但超级用户、BYPASSRLS 和通常情况下的表所有者会绕过它；应测试真实应用角色。[PostgreSQL RLS](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)\n\n审批必须绑定目标、参数、调用身份、意图版本和过期时间，改参后重新审批。SDK guardrail 的触发边界要读文档：不能假设每次 handoff 或每个工具都自动执行所有输入/输出 guardrail。[SDK guardrails](https://openai.github.io/openai-agents-python/guardrails/)、[SDK 工具](https://openai.github.io/openai-agents-python/tools/)\n\n## 07. 评测与生产运行\n\n数据集覆盖正常、边界、拒答、越权、注入、超时和用户改意图。分开开发集与保留测试集，记录模型、提示词、工具、索引版本。确定性断言检查真实动作与最终状态；LLM 评委用于有明确标准的语义判断，并与人工标签校准。小样本成功不能推出上线成功率。[评测最佳实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices)、[Promptfoo 配置](https://www.promptfoo.dev/docs/configuration/guide/)\n\n追踪 task/trace ID、工具参数摘要、检索片段 ID、审批和执行回执、耗时与 usage；对敏感字段脱敏并限制保留。Agents SDK tracing 默认可能包含输入输出，部署前明确配置。OpenTelemetry GenAI 约定已迁入独立仓库，字段应以固定版本为准。[SDK tracing](https://openai.github.io/openai-agents-python/tracing/)、[OTel 当前仓库](https://github.com/open-telemetry/semantic-conventions-genai)、[Langfuse](https://langfuse.com/docs/observability/overview)\n\n限流重试考虑 Retry-After、抖动、总 deadline 和 SDK 内置重试，避免层层重试放大请求。错误分成可恢复、不可重试和结果未知。延迟区分首个有效反馈、完整完成时间和工具等待。成本按任务所有调用累计，不能只看最后一句回复。[Rate limits](https://developers.openai.com/api/docs/guides/rate-limits)、[Latency](https://developers.openai.com/api/docs/guides/latency-optimization)\n\n提示缓存主要复用相同前缀的处理状态，语义相近不等于命中；缓存行为和计费随模型变化。数据保留、不训练、store 参数与 ZDR 是不同问题，不要互相替代；上线前按端点、功能、区域和第三方工具核实。[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)、[Data controls](https://developers.openai.com/api/docs/guides/your-data)\n\n## 08. 高阶选型\n\n多 Agent 可用 manager + agent-as-tool，或转交控制权的 handoff。适合独立子任务、权限隔离与可并行搜索；共享可变状态和强依赖会增加协调复杂度。Anthropic 的多 Agent 文章是其特定研究系统经验，文中的增益和 token 倍数不能照搬成承诺。[SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/)、[多 Agent 案例](https://www.anthropic.com/research/multi-agent-research-system)\n\nMCP 是上下文和工具互通协议，不是模型、记忆系统或自动授权机制。本次核对的规范版本为 2026-07-28。区分 host/client/server、tools/resources/prompts、STDIO 与 Streamable HTTP。HTTP 授权适用范围与本地 STDIO 凭据处理不同；工具注解不能自动视为可信。禁止把任意上游 token 原样透传下游。[架构](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)、[授权](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)、[安全](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)\n\n优化顺序是本文建议：先确定失败类别，再比较提示、数据/检索、工具设计、模型与微调。LoRA 通过低秩增量减少需要训练的参数，不能保证业务质量提升，也不能替代及时、可授权的数据源。[PEFT LoRA](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)\n\n## 09. GitHub 项目的学习顺序与限制\n\n以下为面向本课程目标的选用建议，不是流行度排名；许可证以固定提交中的原文为准。\n\n| 顺序 | 项目 | 学什么 | 要自己补什么 |\n|---|---|---|---|\n| 1 | [Microsoft 初学者课程](https://github.com/microsoft/ai-agents-for-beginners) | 概念、工具、RAG、规划的练习组织 | 当前示例使用 MAF/Foundry，部分需要 Azure 账户；不能说运行全部免费 |\n| 2 | [Hugging Face Agents Course](https://github.com/huggingface/agents-course) | action-observation 循环和基准任务 | 课程/基准通过不等于业务授权和运维验收 |\n| 3 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Runner、工具、handoff、guardrail、session 与 tracing | 领域权限、幂等、审批存储和数据合规仍由应用实现 |\n| 4 | [smolagents](https://github.com/huggingface/smolagents) | 阅读紧凑的多步 Agent 源码 | 生成代码运行要考虑沙箱、网络与文件权限 |\n| 5 | [LangGraph](https://github.com/langchain-ai/langgraph) | 显式状态图、checkpoint、中断和恢复 | 外部副作用、并发和业务事务 |\n| 6 | [LlamaIndex](https://github.com/run-llama/llama_index) | 数据接入与 RAG 抽象 | 当前 README 说明团队重心转向解析与基准，框架仍作为开放工具提供；单独核实云产品与连接器 |\n| 7 | [Dify](https://github.com/langgenius/dify) | 可视化业务流程、知识库与应用交互 | 附加许可证限制，尤其多租户与前端标识；不应写成原样 Apache-2.0 |\n| 8 | [Langfuse](https://github.com/langfuse/langfuse) | trace、数据集与评测操作界面 | 社区目录 MIT，ee 目录另有许可证；确认自托管依赖和数据保留 |\n| 9 | [Promptfoo](https://github.com/promptfoo/promptfoo) | 配置化评测、断言和 CI 集成 | 模型 API 可能收费，数据会按所配置 provider 发送；本地 CLI 不代表所有数据离线 |\n| 10 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Python/.NET 编排与托管样例 | 区分框架能力与 Microsoft 云服务所需账户/费用 |\n\n源码阅读证据：阅读了 Agents SDK `src/agents/run.py`、`src/agents/tool.py`；LangGraph `libs/langgraph/langgraph/types.py` 与 `pregel/main.py` 的相关声明和运行入口；smolagents `src/smolagents/agents.py` 的 MultiStepAgent 与步数控制。只描述已阅读的范围，不声称审计了完整代码库。\n\n## 10. 学会的判定与开始建站的条件\n\n学习者可分四级：能解释概念 → 能在受控条件实现 → 能在故障条件验证 → 能提交可复现证据并解释取舍。“完成阅读”只属于第一步。练习量、建议时长和通过线均为课程设计，不是假称通用行业标准。\n\n本次开始建站前的检查：\n\n- 已覆盖基础、工具、RAG、上下文/持久化、权限/安全、评测/运维、多 Agent/MCP 和求职作品。\n- 已形成上述笔记、来源记录、10 个仓库的提交与许可证记录。\n- 已用离线 Python/SQLite 示例检查 9 项边界：未审拒写、重复去重、重启回执、变更失效、过期失效、租户隔离、键意图冲突、步数终止、call_id 对应。测试通过。\n- 已区分论文结论、官方 API 语义、厂商经验和原创教学建议；修正了迁移文档与 404 地址。\n- 可以开始建设课程呈现与练习界面。真实模型质量、负载与生产 SLO 尚未验证，不在这个静态教材网站中冒充完成。\n\n## 11. 待持续验证的问题\n\n目标公司使用的模型、数据驻留和部署平台尚未指定；课程提供供应商可替换的设计原则。真实项目应由公司自己的数据和风险偏好决定阈值。模型价格、最新版本、框架默认行为、协议后续修订和许可证变化均需要重新查询。当前记录是研究快照，不是永久有效的事实数据库。\n\n\n## 2026-11-25 版本案例\n\n第 28、15、24 课收录 CodexProvider alpha.1、LangGraph 实验性消息通道、Langfuse 网关预算三个案例。各自的定向测试与适用范围见[当期验证记录](validation-2026-11-25.md)。\n\n## 2026-12-07 课程补充\n\n第 04、08、13、16、18、21、23、24、26、28 课新增案例与原创面试追问。各节标明具体版本、核验方式和适用条件。来源、复现命令与局限见[当期验证记录](validation-2026-12-07.md)。\n"
 }

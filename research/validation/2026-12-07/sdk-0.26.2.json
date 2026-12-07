@@ -1,0 +1,27 @@
+{
+  "sdk": "0.26.2",
+  "checkpoint": {
+    "ordinary_checkpoint_schema": "1.26"
+  },
+  "approval_allow_default": {
+    "executed": [
+      "c"
+    ],
+    "tool_outputs": [
+      "Skip A",
+      "Skip B",
+      "c"
+    ]
+  },
+  "approval_deny_default": {
+    "executed": [
+      "a",
+      "b"
+    ],
+    "tool_outputs": [
+      "a",
+      "b",
+      "Skip C"
+    ]
+  }
+}

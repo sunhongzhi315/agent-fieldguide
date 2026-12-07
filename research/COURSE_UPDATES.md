@@ -13,3 +13,9 @@
 证据与复现：[验证报告](validation/2026-11-25/report.md)、[回执汇总](validation/2026-11-25/results.json)、[固定来源登记](verified-updates.json)、[测试入口](../examples/contracts/README.md)。
 
 已运行的是受控合同验证。真实模型、账号额度、生产数据、完整基础设施和真实并发账单均不在本次证明范围。具体边界以各用例和报告为准。
+
+## 2026-12-07
+
+第 04、08、13、16、18、21、23、24、26、28 课及对应面试题补充十个工程案例。前三个项目增加对来源撤回、审批恢复、追踪读回和拒绝路径的检查。
+
+[验证记录](validation/2026-12-07/report.md)区分本地 SDK、LangGraph 用例与源码、官方文档、厂商案例。Agents SDK alpha.3/alpha.4 标为预览版，Dify 的企业 MCP 转发示例限定在固定合并提交。版本、条件和引用见[本期来源登记](verified-updates-2026-12-07.json)。

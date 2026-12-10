@@ -1,0 +1,17 @@
+{
+  "sdk": "0.27.0",
+  "scope": "In-process processor and synthetic function tool",
+  "enabled_redacted": {
+    "events": [
+      "start",
+      "call",
+      "end"
+    ],
+    "same_span": true,
+    "call_id_in_callback": true,
+    "call_id_or_tool_payload_in_span_export": false
+  },
+  "disabled": {
+    "events": 0
+  }
+}

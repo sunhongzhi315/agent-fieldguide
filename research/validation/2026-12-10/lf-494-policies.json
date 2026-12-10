@@ -1,0 +1,35 @@
+{
+  "tag": "v4.94.0",
+  "commit": "bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9",
+  "scope": "Exact tagged resolver method and matcher helpers. Synthetic matched rows and already normalized patterns; no DB, entitlement, HTTP, or Redis test.",
+  "cases": {
+    "default_requires_priced_model": true,
+    "union": [
+      "small",
+      "fast",
+      "report"
+    ],
+    "key_pattern_intersection": [
+      "small"
+    ],
+    "unmatched_policy_denies": true
+  },
+  "evidence": [
+    {
+      "name": "matchesGatewayGlob",
+      "sha256": "3d645d1a33b680e31af4d2173e8a7db12f26b451d0bca94b05e111b862877ab3"
+    },
+    {
+      "name": "gatewayModelPatterns",
+      "sha256": "04d8efa5966925b817e29ed744b51f7ee1a354b8a5ffb1139821b292b6a55742"
+    },
+    {
+      "name": "compileGatewayModelAccessPolicies",
+      "sha256": "39773e77fb2a5467adc79ab55604878bbcff2da9cbd2ce64566a7cfe9b15a142"
+    },
+    {
+      "name": "lf-494-policy-service",
+      "sha256": "037d43cb5bd8a69b93d78303103d18ade7416d0a06a42c2d6959b879ca4cc323"
+    }
+  ]
+}

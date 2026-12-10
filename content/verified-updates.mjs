@@ -1,4 +1,5 @@
-import { updateDate, updates } from './updates-2026-12-07.mjs';
+import { updateDate as december7, updates as december7Updates } from './updates-2026-12-07.mjs';
+import { updateDate, updates } from './updates-2026-12-10.mjs';
 
 export { updateDate };
 export const validationReport = '/downloads/validation-' + updateDate + '.md';
@@ -94,15 +95,18 @@ export const interviewSupplements={
  }],
 };
 
-for (const { lesson, interview, ...item } of updates) {
-  const refs = [...new Set(item.sections.flatMap(section => section.refs))];
-  (lessonSupplements[lesson] ??= []).unshift({ ...item, date: updateDate, refs, validationReport });
-  (interviewSupplements[lesson] ??= []).unshift({
-    ...interview, version: item.version, status: item.status, applies: item.applies,
-    refs, validationReport,
-  });
-  for (const id of item.related) {
-    (relatedUpdateLinks[id] ??= []).push({ lesson, text: item.title });
+for (const [date, batch] of [[december7, december7Updates], [updateDate, updates]]) {
+  const report = '/downloads/validation-' + date + '.md';
+  for (const { lesson, interview, ...item } of batch) {
+    const refs = [...new Set(item.sections.flatMap(section => section.refs))];
+    (lessonSupplements[lesson] ??= []).unshift({ ...item, date, refs, validationReport: report });
+    (interviewSupplements[lesson] ??= []).unshift({
+      ...interview, version: item.version, status: item.status, applies: item.applies,
+      refs, validationReport: report,
+    });
+    for (const id of item.related) {
+      (relatedUpdateLinks[id] ??= []).push({ lesson, text: item.title });
+    }
   }
 }
 
@@ -119,4 +123,8 @@ export const updateNotes = `
 ## 2026-12-07 课程补充
 
 第 04、08、13、16、18、21、23、24、26、28、31 课新增案例与原创面试追问。各节标明具体版本、核验方式和适用条件。来源、复现命令与局限见[当期验证记录](validation-2026-12-07.md)。
+
+## 2026-12-10 课程补充
+
+第 13、14、18、23 课新增完整会话轮次、文件记忆迁移、网关模型访问策略、工具调用追踪及对应的原创面试题。[当期验证记录](validation-2026-12-10.md)包含适用版本和复现命令。
 `;

@@ -1,0 +1,8 @@
+{
+  "version": "1.26.0",
+  "legacy_store_deprecation_warning": true,
+  "default_sessions_isolated": true,
+  "explicit_scope_shared": true,
+  "different_tenant_scopes_isolated": true,
+  "scope": "public hooks and injected tools, temporary local files, no model or legacy data migration"
+}

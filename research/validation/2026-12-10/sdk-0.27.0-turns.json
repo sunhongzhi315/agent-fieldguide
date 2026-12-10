@@ -1,0 +1,32 @@
+{
+  "sdk": "0.27.0",
+  "scope": "ScriptedModel, temporary SQLite, no API or tracing transport",
+  "cases": {
+    "default_slice": {
+      "model_calls": 1,
+      "first_sent_kind": "assistant",
+      "sent_count": 7,
+      "stored_before": 10,
+      "stored_after": 12
+    },
+    "drop_initial_fragment": {
+      "model_calls": 1,
+      "first_sent_kind": "user",
+      "sent_count": 6,
+      "stored_before": 10,
+      "stored_after": 12
+    },
+    "reject_without_user": {
+      "model_calls": 0,
+      "stored_items": 10,
+      "error": "The retrieved history does not contain a user turn."
+    },
+    "empty_history": {
+      "model_calls": 1,
+      "first_sent_kind": "user",
+      "sent_count": 1,
+      "stored_before": 0,
+      "stored_after": 2
+    }
+  }
+}

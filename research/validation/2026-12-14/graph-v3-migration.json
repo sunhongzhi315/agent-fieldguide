@@ -1,0 +1,25 @@
+{
+  "langgraph": "1.3.3",
+  "langgraph_sdk": "0.4.17",
+  "graph_v3_warnings": 2,
+  "sdk_threads_stream_warnings": 2,
+  "equal_sync_and_async_v2_events": [
+    {
+      "type": "custom",
+      "ns": [],
+      "data": {
+        "progress": "counting"
+      }
+    },
+    {
+      "type": "updates",
+      "ns": [],
+      "data": {
+        "calculate": {
+          "total": 7
+        }
+      }
+    }
+  ],
+  "scope": "local StateGraph, synthetic data, SDK stream objects created but no remote connection"
+}

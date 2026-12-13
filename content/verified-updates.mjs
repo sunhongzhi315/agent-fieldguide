@@ -1,5 +1,6 @@
 import { updateDate as december7, updates as december7Updates } from './updates-2026-12-07.mjs';
-import { updateDate, updates } from './updates-2026-12-10.mjs';
+import { updateDate as december10, updates as december10Updates } from './updates-2026-12-10.mjs';
+import { updateDate, updates } from './updates-2026-12-14.mjs';
 
 export { updateDate };
 export const validationReport = '/downloads/validation-' + updateDate + '.md';
@@ -95,7 +96,7 @@ export const interviewSupplements={
  }],
 };
 
-for (const [date, batch] of [[december7, december7Updates], [updateDate, updates]]) {
+for (const [date, batch] of [[december7, december7Updates], [december10, december10Updates], [updateDate, updates]]) {
   const report = '/downloads/validation-' + date + '.md';
   for (const { lesson, interview, ...item } of batch) {
     const refs = [...new Set(item.sections.flatMap(section => section.refs))];
@@ -127,4 +128,8 @@ export const updateNotes = `
 ## 2026-12-10 课程补充
 
 第 13、14、18、23 课新增完整会话轮次、文件记忆迁移、网关模型访问策略、工具调用追踪及对应的原创面试题。[当期验证记录](validation-2026-12-10.md)包含适用版本和复现命令。
+
+## 2026-12-14 课程补充
+
+第 08、15、21、31 课新增事件流迁移、长任务持续推理预览、评委解析时序和 Dify 升级验收，以及对应的原创面试题。[当期验证记录](validation-2026-12-14.md)包含版本条件和测试步骤。
 `;

@@ -1,0 +1,22 @@
+{
+  "version": "0.128.0",
+  "commit": "b6605ddad940b7768fcfae9a18258ca550fbaf2a",
+  "changed_test_level_grader": "fixture:new",
+  "nested_unmodified_grader": "fixture:old",
+  "appended_typed_grader": "fixture:new",
+  "scope": "Tagged evaluator method and grader resolution in isolation. Python JSON hook fixture; downstream evaluation, model call and persisted resume are not exercised.",
+  "evidence": [
+    {
+      "name": "promptfoo-0128-types",
+      "sha256": "d7b5655de46f033c0ee917afc733bbe921f9377ab61d9ad0e9815b7033239e7c"
+    },
+    {
+      "name": "promptfoo-0128-grading",
+      "sha256": "db4bfa5af926ac4be313df14bf0fd81d1ef39b7f2fd79b7da7987e9b763f75eb"
+    },
+    {
+      "name": "promptfoo-0128-engine",
+      "sha256": "6289764985ce30f28d0ee198bd203ce84d842e309e3a28d697d50c853b01f0d0"
+    }
+  ]
+}

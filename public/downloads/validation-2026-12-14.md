@@ -42,3 +42,19 @@ node examples/contracts/verify_promptfoo_grader_hook.mjs /tmp/fieldguide-promptf
 ## Dify 官方升级说明
 
 Dify 1.21.0 于北京时间 12 月 11 日 15:49:12 正式发行。升级清单列出 agent_backend、api 和 worker 的凭据对应关系。先在隔离测试部署使用合成工作流，核对配置引用、服务生效状态、端到端回执与回滚。这里仅核对发表的一手资料。[官方发行及升级说明](https://github.com/langgenius/dify/releases/tag/1.21.0)
+
+## 同日补充：异步检查点失败后哪些节点已经执行
+
+第 07 课和对应的原创面试题增加 LangGraph 1.3.2/1.3.3 的对照。使用三个合成节点和 InMemorySaver，在第一步完成后的保存中注入错误。异步运行时，1.3.2 仍执行第三步，1.3.3 让已启动的第二步结束后阻止第三步。同步运行的两版均在第一步后停止。四个运行中最近成功保存的状态都是初始状态。这个测试未使用真实业务接口和生产数据库，也未覆盖 `put_writes` 失败。真实恢复时需要用外部回执确认已启动操作的结果。[发行说明](https://github.com/langchain-ai/langgraph/releases/tag/1.3.3) · [上游改动](https://github.com/langchain-ai/langgraph/pull/10139)
+
+用仓库中的脚本运行四个本地场景。固定 Python、checkpoint 及 langchain-core 版本进行比对。
+
+```sh
+uv venv --python 3.13 /tmp/fieldguide-graph-132
+uv pip install --python /tmp/fieldguide-graph-132/bin/python langgraph==1.3.2 langgraph-checkpoint==4.3.2 langgraph-sdk==0.4.17 langchain-core==1.9.4
+/tmp/fieldguide-graph-132/bin/python examples/contracts/verify_graph_async_save.py
+
+uv venv --python 3.13 /tmp/fieldguide-graph-133
+uv pip install --python /tmp/fieldguide-graph-133/bin/python langgraph==1.3.3 langgraph-checkpoint==4.3.2 langgraph-sdk==0.4.17 langchain-core==1.9.4
+/tmp/fieldguide-graph-133/bin/python examples/contracts/verify_graph_async_save.py
+```

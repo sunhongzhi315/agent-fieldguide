@@ -2,6 +2,24 @@ export const updateDate = '2026-12-14';
 
 export const updates = [
   {
+    id: 'langgraph-async-checkpoint-failure', lesson: '07', title: '异步检查点保存失败后，先核对已发生的写操作',
+    version: 'LangGraph 1.3.2 / 1.3.3', status: '固定版本案例',
+    applies: 'Python StateGraph 使用 checkpointer 且以 durability="async" 运行。验证针对检查点保存失败，单个任务的 put_writes 失败有不同语义。',
+    evidence: '用合成节点和 InMemorySaver 注入一次保存错误。1.3.2 异步组执行到第三步。1.3.3 异步组让已开始的第二步完成，第三步未启动。两个版本的同步组在第一步后的保存失败时停止。',
+    sections: [
+      { title: '把报错时点和运行进度分开看', body: '异步模式会在保存未返回时继续工作。1.3.3 发现检查点保存失败后，在下一次调度前停止；失败被发现前已启动的节点仍可能将操作做完。本地实验两版都只保存了较早状态，已经执行的节点数与可恢复的步骤数有差异。', refs: ['graph-133-release', 'graph-async-save-pr', 'graph-133-loop'] },
+      { title: '恢复前先查业务回执', body: '检查点记录图的状态，外部订单、消息与支付分别由目标系统确认。用同一业务幂等键查询执行状态，再决定续跑、补偿或人工处理。把同步与异步保存的等待成本、可接受的在途操作和告警触发点列入上线验收。', refs: ['graph-async-save-pr', 'durable', 'idempotent'] },
+    ],
+    exercise: '给三个合成节点分别记录是否执行，以及最近一次成功保存进度。让第一步后的 checkpoint 保存失败，用 1.3.2 和 1.3.3 对照同步及异步模式。再用自己的测试存储核对重启恢复和业务回执。',
+    related: ['08', '15', '20', '31'],
+    interview: {
+      title: '第三个节点未启动，为什么恢复前还要查询第二步的业务回执？',
+      answer: ['异步保存的失败可能在第二步已开始后才被发现。停止后续调度仍允许已开始的工作留下副作用。', '对照最近一次成功的 checkpoint 和外部系统回执，确认每一步是否已执行、是否已保存。', '按同一业务幂等键恢复，结果未知时先查证或人工处理。用测试存储复现保存失败和进程重启。'],
+      followup: '怎样证明升级后少执行了后续节点，同时已发生的业务操作也不会重做？',
+      rubric: ['区分调度与存储', '考虑已启动的节点', '用真实回执确认恢复行为'],
+    },
+  },
+  {
     id: 'langgraph-event-stream-migration', lesson: '08', title: 'LangGraph v3 事件流弃用后，按业务需要迁移',
     version: 'LangGraph 1.3.3 · langgraph-sdk 0.4.17', status: '固定版本案例',
     applies: '使用 Python StateGraph v3 事件流，或通过 Python SDK 的 threads.stream 订阅部署端的应用。原课程 1.2.25 的固定版本练习按原版本运行。',

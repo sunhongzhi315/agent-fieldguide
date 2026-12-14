@@ -1,0 +1,23 @@
+{
+  "langgraph": "1.3.3",
+  "langgraph_checkpoint": "4.3.2",
+  "langchain_core": "1.9.4",
+  "runs": [
+    {
+      "durability": "async",
+      "node_calls": [
+        "reserve_slot",
+        "prepare_notice"
+      ],
+      "last_stored_phase": "initial"
+    },
+    {
+      "durability": "sync",
+      "node_calls": [
+        "reserve_slot"
+      ],
+      "last_stored_phase": "initial"
+    }
+  ],
+  "scope": "isolated synthetic nodes, in-memory saver, one injected checkpoint failure, no real side effects"
+}

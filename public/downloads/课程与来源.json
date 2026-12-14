@@ -4,6 +4,11 @@
   "validationReport": "/downloads/validation-2026-12-14.md",
   "recentUpdates": [
     {
+      "lesson": "07",
+      "title": "异步检查点保存失败后，先核对已发生的写操作",
+      "label": "LangGraph 1.3.2 / 1.3.3"
+    },
+    {
       "lesson": "08",
       "title": "LangGraph v3 事件流弃用后，按业务需要迁移",
       "label": "LangGraph 1.3.3 · langgraph-sdk 0.4.17"
@@ -26,15 +31,15 @@
   ],
   "supplementVerification": {
     "date": "2026-12-14",
-    "total": 14,
-    "passed": 14,
+    "total": 16,
+    "passed": 16,
     "scope": "本期新增的一手来源。固定文件另核对原文与 SHA-256。预览版说明和离线运行验证各自标明范围。"
   },
   "verification": {
-    "total": 191,
-    "passed": 191,
+    "total": 193,
+    "passed": 193,
     "failed": 0,
-    "checkedAt": "2026-12-14T01:10:19+08:00"
+    "checkedAt": "2026-12-14T09:59:52+08:00"
   },
   "stages": [
     {
@@ -645,9 +650,57 @@
         "owasp-agency",
         "idempotent",
         "durable",
-        "interrupt"
+        "interrupt",
+        "graph-133-release",
+        "graph-async-save-pr",
+        "graph-133-loop"
       ],
-      "supplements": [],
+      "supplements": [
+        {
+          "id": "langgraph-async-checkpoint-failure",
+          "title": "异步检查点保存失败后，先核对已发生的写操作",
+          "version": "LangGraph 1.3.2 / 1.3.3",
+          "status": "固定版本案例",
+          "applies": "Python StateGraph 使用 checkpointer 且以 durability=\"async\" 运行。验证针对检查点保存失败，单个任务的 put_writes 失败有不同语义。",
+          "evidence": "用合成节点和 InMemorySaver 注入一次保存错误。1.3.2 异步组执行到第三步。1.3.3 异步组让已开始的第二步完成，第三步未启动。两个版本的同步组在第一步后的保存失败时停止。",
+          "sections": [
+            {
+              "title": "把报错时点和运行进度分开看",
+              "body": "异步模式会在保存未返回时继续工作。1.3.3 发现检查点保存失败后，在下一次调度前停止；失败被发现前已启动的节点仍可能将操作做完。本地实验两版都只保存了较早状态，已经执行的节点数与可恢复的步骤数有差异。",
+              "refs": [
+                "graph-133-release",
+                "graph-async-save-pr",
+                "graph-133-loop"
+              ]
+            },
+            {
+              "title": "恢复前先查业务回执",
+              "body": "检查点记录图的状态，外部订单、消息与支付分别由目标系统确认。用同一业务幂等键查询执行状态，再决定续跑、补偿或人工处理。把同步与异步保存的等待成本、可接受的在途操作和告警触发点列入上线验收。",
+              "refs": [
+                "graph-async-save-pr",
+                "durable",
+                "idempotent"
+              ]
+            }
+          ],
+          "exercise": "给三个合成节点分别记录是否执行，以及最近一次成功保存进度。让第一步后的 checkpoint 保存失败，用 1.3.2 和 1.3.3 对照同步及异步模式。再用自己的测试存储核对重启恢复和业务回执。",
+          "related": [
+            "08",
+            "15",
+            "20",
+            "31"
+          ],
+          "date": "2026-12-14",
+          "refs": [
+            "graph-133-release",
+            "graph-async-save-pr",
+            "graph-133-loop",
+            "durable",
+            "idempotent"
+          ],
+          "validationReport": "/downloads/validation-2026-12-14.md"
+        }
+      ],
       "relatedUpdates": [
         {
           "lesson": "28",
@@ -854,6 +907,10 @@
         {
           "lesson": "23",
           "text": "追踪工具调用时，用 span 和业务回执交叉核对"
+        },
+        {
+          "lesson": "07",
+          "text": "异步检查点保存失败后，先核对已发生的写操作"
         },
         {
           "lesson": "15",
@@ -1614,6 +1671,10 @@
           "text": "迁移文件记忆前，先核对存储范围和旧数据"
         },
         {
+          "lesson": "07",
+          "text": "异步检查点保存失败后，先核对已发生的写操作"
+        },
+        {
           "lesson": "08",
           "text": "LangGraph v3 事件流弃用后，按业务需要迁移"
         }
@@ -2220,6 +2281,10 @@
         {
           "lesson": "18",
           "text": "同时命中组、用户和密钥策略时，计算实际可用模型"
+        },
+        {
+          "lesson": "07",
+          "text": "异步检查点保存失败后，先核对已发生的写操作"
         },
         {
           "lesson": "15",
@@ -3728,6 +3793,10 @@
           "text": "同时命中组、用户和密钥策略时，计算实际可用模型"
         },
         {
+          "lesson": "07",
+          "text": "异步检查点保存失败后，先核对已发生的写操作"
+        },
+        {
           "lesson": "21",
           "text": "Promptfoo 评委配置应在 beforeEach 返回后核对"
         }
@@ -4008,13 +4077,42 @@
         "区分失败与未知"
       ],
       "stage": 1,
-      "supplements": [],
+      "supplements": [
+        {
+          "title": "第三个节点未启动，为什么恢复前还要查询第二步的业务回执？",
+          "answer": [
+            "异步保存的失败可能在第二步已开始后才被发现。停止后续调度仍允许已开始的工作留下副作用。",
+            "对照最近一次成功的 checkpoint 和外部系统回执，确认每一步是否已执行、是否已保存。",
+            "按同一业务幂等键恢复，结果未知时先查证或人工处理。用测试存储复现保存失败和进程重启。"
+          ],
+          "followup": "怎样证明升级后少执行了后续节点，同时已发生的业务操作也不会重做？",
+          "rubric": [
+            "区分调度与存储",
+            "考虑已启动的节点",
+            "用真实回执确认恢复行为"
+          ],
+          "version": "LangGraph 1.3.2 / 1.3.3",
+          "status": "固定版本案例",
+          "applies": "Python StateGraph 使用 checkpointer 且以 durability=\"async\" 运行。验证针对检查点保存失败，单个任务的 put_writes 失败有不同语义。",
+          "refs": [
+            "graph-133-release",
+            "graph-async-save-pr",
+            "graph-133-loop",
+            "durable",
+            "idempotent"
+          ],
+          "validationReport": "/downloads/validation-2026-12-14.md"
+        }
+      ],
       "refs": [
         "sdk-tools",
         "owasp-agency",
         "idempotent",
         "durable",
-        "interrupt"
+        "interrupt",
+        "graph-133-release",
+        "graph-async-save-pr",
+        "graph-133-loop"
       ]
     },
     {
@@ -8027,6 +8125,40 @@
       "sha256": "90fbfd9e85729e96729e698c3e016dddbefd95fd81eaa8c422d0211e57d9a81b",
       "commit": "b6605ddad940b7768fcfae9a18258ca550fbaf2a",
       "rawSha256": "d7b5655de46f033c0ee917afc733bbe921f9377ab61d9ad0e9815b7033239e7c"
+    },
+    {
+      "id": "graph-async-save-pr",
+      "title": "LangGraph · 异步 checkpoint 写入失败 #10139",
+      "url": "https://github.com/langchain-ai/langgraph/pull/10139",
+      "kind": "上游合并",
+      "topic": "2026-12-14 课程补充",
+      "takeaway": "保存错误一旦被记录，下一次调度前终止。",
+      "boundary": "在错误确定前已启动的节点仍可运行。put_writes 不是同一分支。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "checkedAt": "2026-12-14T09:58:20+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langchain-ai/langgraph/pull/10139",
+      "sha256": "2e8d2fd688e64fe1b330ac8e94e0545cdfc7d499439dbda34356e4e4c528ad0c"
+    },
+    {
+      "id": "graph-133-loop",
+      "title": "LangGraph 1.3.3 · 调度前核对保存异常",
+      "url": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/pregel/_loop.py",
+      "kind": "固定源码",
+      "topic": "2026-12-14 课程补充",
+      "takeaway": "Pregel loop 捕获异步保存异常并在 tick 时检查。",
+      "boundary": "本课用内存 saver 复现。实际数据库及故障后恢复需另验。",
+      "status": "fetched",
+      "reviewed": true,
+      "reviewedAt": "2026-12-14",
+      "checkedAt": "2026-12-14T09:58:20+08:00",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/pregel/_loop.py",
+      "sha256": "15cd45de8916457233859db765e56e81e0b30ed921f802bfe2d3b98940639b9f",
+      "commit": "288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db",
+      "rawSha256": "f82b4d8bd4c9c44c433f674996ddd30f5fe8ab8db76e12b575aa7d921e96f357"
     }
   ],
   "repos": [
@@ -8414,5 +8546,5 @@
       "licenseNote": "MIT；云服务、集成和依赖需单独确认。"
     }
   ],
-  "notes": "# Agent 业务开发：研究与学习笔记\n\n研究日期：2026-11-12（Asia/Shanghai）。面向能从事后端业务开发、希望转入 Agent 应用开发的学习者；零基础先补 Python、HTTP、数据库。主线使用 Python，概念可迁移到 TypeScript、Java 或 .NET。本文是对一手资料的归纳和课程设计，不代表作者已穷尽整个研究领域。\n\n后续对话使用方法：先按主题找到本笔记及课程条目，再读取相应来源。涉及 SDK 接口、模型、价格、配额、许可证、协议版本时重新检查官方资料。证据登记见 [source-audit.json](source-audit.json)，仓库固定提交见 [repositories.json](repositories.json)。\n\n## 研究方法与证据强度\n\n1. 定义能力问题：需要解释机制、作出取舍、实现边界、证明结果。不能用“知道框架名字”代替掌握。\n2. 资料优先级：协议/官方文档与源码用于接口语义；原始论文用于研究结论；厂商工程文章用于案例经验。厂商的一次实验不能推出行业通用收益。\n3. GitHub 项目检查 README、许可证和固定提交；对 Agents SDK、LangGraph、smolagents 额外阅读关键源码。没有声称运行过全部项目或付费云端例子。\n4. 核验分两层：链接能获取正文；正文确实支持对应结论。保留最终 URL、HTTP 状态、正文摘要与获取哈希；正文缓存只在本地，不随网站分发。\n5. 教材里的工单、租户、文档和评测数字均为原创练习数据，不能当作真实公司案例、性能成绩或行业标准。\n\n## 01. 先判断业务是否需要 Agent\n\n工作流的关键路径由代码规定；Agent 允许模型根据观察选择下一步工具。二者可以组合。明确步骤的审批流程适合工作流；开放式调查更可能需要动态决策。先建立单次调用或单 Agent 基线，只有评测发现收益才增加复杂度。[Anthropic 架构文章](https://www.anthropic.com/research/building-effective-agents)、[Hugging Face 定义](https://huggingface.co/learn/agents-course/unit1/what-are-agents)\n\n定义业务成功时写清楚最终系统状态，例如“在当前租户下创建一张经批准的工单并给出真实编号”，而不只是“回复很像客服”。把允许动作、不可接受错误、接管条件、成本和延迟放进产品验收。后者是本文基于工程资料设计的练习方法。[评测设计](https://developers.openai.com/api/docs/guides/evaluation-best-practices)\n\n## 02. 模型基础要学到能解释工程影响\n\nTransformer 原论文提出基于注意力的序列建模架构；今天的产品细节不能只由这篇论文推断。学习 token、上下文长度、输出预算、embedding、推理与训练的区别即可开始应用开发；不需要先从头训练大模型。token 不是固定一个汉字或一个单词，应使用目标模型的 tokenizer/实际 usage 测量。[Transformer](https://arxiv.org/abs/1706.03762)、[Tokenizer 课程](https://huggingface.co/learn/llm-course/chapter2/4)\n\n结构化输出约束格式，不证明事实、权限或业务状态正确。处理拒绝、截断、无输出和校验失败；业务端仍检查对象权限和字段语义。提示词应明确职责、输入边界、示例和输出条件，并作为版本化配置参加回归。[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)、[提示工程](https://developers.openai.com/api/docs/guides/prompt-engineering)\n\nPython 应掌握 async/await、取消、超时和受控并发；异步主要帮助等待 I/O，CPU 密集解析/推理应隔离到合适工作进程或服务。不能在异步 HTTP 路由中随意运行阻塞调用。[Python asyncio](https://docs.python.org/3/library/asyncio-task.html)、[FastAPI 并发](https://fastapi.tiangolo.com/async/)\n\n## 03. 工具调用是协议，也是权限边界\n\n模型返回工具名和参数，由应用执行函数并回传观察，再继续模型调用。保存调用 ID 与结果对应关系，兼容多项输出、多个工具、未完成轮次和最终响应。不要把“模型输出了一段 JSON”当成工具执行成功。[Function calling](https://developers.openai.com/api/docs/guides/function-calling)、[SDK 运行循环](https://openai.github.io/openai-agents-python/running_agents/)\n\n工具契约包含参数 schema、业务前置条件、错误类型、副作用和重试含义。JSON Schema/类型系统无法替代对象授权。租户、调用人、角色来自服务器验证的上下文；模型只提出目标对象。金额、SQL 和 shell 更需要专用有限能力工具。代码示例默认只读优先。[Pydantic](https://docs.pydantic.dev/latest/concepts/models/)、[BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)、[Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)\n\n为整个任务设置步数、耗时、token 和并发上限。超时意味着结果可能未知，尤其不能盲目重试写操作。幂等键需要绑定调用主体和同一业务意图；不同 payload 复用同一个键应报冲突。生产还需处理并发唯一约束、外部系统状态核对和事务边界。[AWS 幂等 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)、[限流](https://developers.openai.com/api/docs/guides/rate-limits)\n\n## 04. RAG 是数据管道与证据管道\n\nRAG 将检索到的外部内容作为生成依据；并不自动保证答案真实。原论文是特定模型与训练设计的研究，现代业务管道是对检索增强思想的工程应用。[RAG 论文](https://arxiv.org/abs/2005.11401)\n\n入库时保存文档 ID、版本、生效时间、来源位置、租户与 ACL。切分保留标题和语义边界，清理页眉/重复文本，建立删除与更新流程。chunk 大小和 overlap 是待评测参数，不存在适合一切业务的固定值。引用必须指向实际被检索的片段，权限过滤须在检索与读原文时都成立。[检索文档](https://developers.openai.com/api/docs/guides/retrieval)、[对象授权](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)\n\n稠密检索适合语义相似，关键词检索保留编号/术语；混合检索和重排是候选优化。RRF 融合的是排名，不应直接相加不同检索器的原始分数。相似度不是“事实正确概率”，阈值应在自己的数据上验证。[Embedding](https://developers.openai.com/api/docs/guides/embeddings)、[Qdrant 混合检索](https://qdrant.tech/documentation/concepts/hybrid-queries/)\n\n拆开评测召回、排序、回答忠实度与业务正确性。Ragas 的 Context Precision 有具体排名定义，不能与简单 Precision@k 混称；Faithfulness 检查声明是否由上下文支持，错误文档也可能得到高忠实度。需要人工核准的参考答案、日期条件和权限样本。[Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/)、[Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)\n\n## 05. 上下文、记忆和持久化要分开\n\n上下文是本次模型可见输入；会话历史是可持久化记录；长期记忆是跨会话保存并受权限管理的事实或偏好。状态还包括当前任务、工具回执和审批。存进数据库不代表已经放进模型上下文。[上下文工程](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)、[LangGraph 记忆](https://docs.langchain.com/oss/python/langgraph/memory)\n\n压缩摘要保留目标、约束、确认过的事实、未决事项和来源引用；原始记录保留可追溯位置。给用户偏好加来源、时间、有效范围和删除能力，避免把一次任务要求永久记住。Lost in the Middle 证明其研究模型对位置敏感，不能据此宣称所有新模型均固定具有同一衰减曲线。[长上下文论文](https://arxiv.org/abs/2307.03172)\n\nLangGraph 的 checkpointer 保存 thread 内图状态，store 保存跨 thread 的应用数据。checkpoint 不是外部副作用恰好一次的保证；恢复/重放可能再次执行节点。interrupt 恢复从节点开头运行，审批前副作用需要幂等，审批后也要防“写入成功但 checkpoint 前失败”。[持久化](https://docs.langchain.com/oss/python/langgraph/persistence)、[中断](https://docs.langchain.com/oss/python/langgraph/interrupts)\n\n## 06. 企业权限与提示注入\n\n外部文档、网页和工具返回值都可能夹带指令。提示词隔离、检测和内容过滤只是多层措施的一部分；工具端的权限、动作白名单、参数校验、出站限制和审批才能限制影响范围。不能声称一个关键词过滤器“解决了提示注入”。[OWASP Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)\n\n多租户授权覆盖对象、检索、缓存、历史、向量库、后台任务和日志。PostgreSQL RLS 可增加数据库约束，但超级用户、BYPASSRLS 和通常情况下的表所有者会绕过它；应测试真实应用角色。[PostgreSQL RLS](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)\n\n审批必须绑定目标、参数、调用身份、意图版本和过期时间，改参后重新审批。SDK guardrail 的触发边界要读文档：不能假设每次 handoff 或每个工具都自动执行所有输入/输出 guardrail。[SDK guardrails](https://openai.github.io/openai-agents-python/guardrails/)、[SDK 工具](https://openai.github.io/openai-agents-python/tools/)\n\n## 07. 评测与生产运行\n\n数据集覆盖正常、边界、拒答、越权、注入、超时和用户改意图。分开开发集与保留测试集，记录模型、提示词、工具、索引版本。确定性断言检查真实动作与最终状态；LLM 评委用于有明确标准的语义判断，并与人工标签校准。小样本成功不能推出上线成功率。[评测最佳实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices)、[Promptfoo 配置](https://www.promptfoo.dev/docs/configuration/guide/)\n\n追踪 task/trace ID、工具参数摘要、检索片段 ID、审批和执行回执、耗时与 usage；对敏感字段脱敏并限制保留。Agents SDK tracing 默认可能包含输入输出，部署前明确配置。OpenTelemetry GenAI 约定已迁入独立仓库，字段应以固定版本为准。[SDK tracing](https://openai.github.io/openai-agents-python/tracing/)、[OTel 当前仓库](https://github.com/open-telemetry/semantic-conventions-genai)、[Langfuse](https://langfuse.com/docs/observability/overview)\n\n限流重试考虑 Retry-After、抖动、总 deadline 和 SDK 内置重试，避免层层重试放大请求。错误分成可恢复、不可重试和结果未知。延迟区分首个有效反馈、完整完成时间和工具等待。成本按任务所有调用累计，不能只看最后一句回复。[Rate limits](https://developers.openai.com/api/docs/guides/rate-limits)、[Latency](https://developers.openai.com/api/docs/guides/latency-optimization)\n\n提示缓存主要复用相同前缀的处理状态，语义相近不等于命中；缓存行为和计费随模型变化。数据保留、不训练、store 参数与 ZDR 是不同问题，不要互相替代；上线前按端点、功能、区域和第三方工具核实。[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)、[Data controls](https://developers.openai.com/api/docs/guides/your-data)\n\n## 08. 高阶选型\n\n多 Agent 可用 manager + agent-as-tool，或转交控制权的 handoff。适合独立子任务、权限隔离与可并行搜索；共享可变状态和强依赖会增加协调复杂度。Anthropic 的多 Agent 文章是其特定研究系统经验，文中的增益和 token 倍数不能照搬成承诺。[SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/)、[多 Agent 案例](https://www.anthropic.com/research/multi-agent-research-system)\n\nMCP 是上下文和工具互通协议，不是模型、记忆系统或自动授权机制。本次核对的规范版本为 2026-07-28。区分 host/client/server、tools/resources/prompts、STDIO 与 Streamable HTTP。HTTP 授权适用范围与本地 STDIO 凭据处理不同；工具注解不能自动视为可信。禁止把任意上游 token 原样透传下游。[架构](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)、[授权](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)、[安全](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)\n\n优化顺序是本文建议：先确定失败类别，再比较提示、数据/检索、工具设计、模型与微调。LoRA 通过低秩增量减少需要训练的参数，不能保证业务质量提升，也不能替代及时、可授权的数据源。[PEFT LoRA](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)\n\n## 09. GitHub 项目的学习顺序与限制\n\n以下为面向本课程目标的选用建议，不是流行度排名；许可证以固定提交中的原文为准。\n\n| 顺序 | 项目 | 学什么 | 要自己补什么 |\n|---|---|---|---|\n| 1 | [Microsoft 初学者课程](https://github.com/microsoft/ai-agents-for-beginners) | 概念、工具、RAG、规划的练习组织 | 当前示例使用 MAF/Foundry，部分需要 Azure 账户；不能说运行全部免费 |\n| 2 | [Hugging Face Agents Course](https://github.com/huggingface/agents-course) | action-observation 循环和基准任务 | 课程/基准通过不等于业务授权和运维验收 |\n| 3 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Runner、工具、handoff、guardrail、session 与 tracing | 领域权限、幂等、审批存储和数据合规仍由应用实现 |\n| 4 | [smolagents](https://github.com/huggingface/smolagents) | 阅读紧凑的多步 Agent 源码 | 生成代码运行要考虑沙箱、网络与文件权限 |\n| 5 | [LangGraph](https://github.com/langchain-ai/langgraph) | 显式状态图、checkpoint、中断和恢复 | 外部副作用、并发和业务事务 |\n| 6 | [LlamaIndex](https://github.com/run-llama/llama_index) | 数据接入与 RAG 抽象 | 当前 README 说明团队重心转向解析与基准，框架仍作为开放工具提供；单独核实云产品与连接器 |\n| 7 | [Dify](https://github.com/langgenius/dify) | 可视化业务流程、知识库与应用交互 | 附加许可证限制，尤其多租户与前端标识；不应写成原样 Apache-2.0 |\n| 8 | [Langfuse](https://github.com/langfuse/langfuse) | trace、数据集与评测操作界面 | 社区目录 MIT，ee 目录另有许可证；确认自托管依赖和数据保留 |\n| 9 | [Promptfoo](https://github.com/promptfoo/promptfoo) | 配置化评测、断言和 CI 集成 | 模型 API 可能收费，数据会按所配置 provider 发送；本地 CLI 不代表所有数据离线 |\n| 10 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Python/.NET 编排与托管样例 | 区分框架能力与 Microsoft 云服务所需账户/费用 |\n\n源码阅读证据：阅读了 Agents SDK `src/agents/run.py`、`src/agents/tool.py`；LangGraph `libs/langgraph/langgraph/types.py` 与 `pregel/main.py` 的相关声明和运行入口；smolagents `src/smolagents/agents.py` 的 MultiStepAgent 与步数控制。只描述已阅读的范围，不声称审计了完整代码库。\n\n## 10. 学会的判定与开始建站的条件\n\n学习者可分四级：能解释概念 → 能在受控条件实现 → 能在故障条件验证 → 能提交可复现证据并解释取舍。“完成阅读”只属于第一步。练习量、建议时长和通过线均为课程设计，不是假称通用行业标准。\n\n本次开始建站前的检查：\n\n- 已覆盖基础、工具、RAG、上下文/持久化、权限/安全、评测/运维、多 Agent/MCP 和求职作品。\n- 已形成上述笔记、来源记录、10 个仓库的提交与许可证记录。\n- 已用离线 Python/SQLite 示例检查 9 项边界：未审拒写、重复去重、重启回执、变更失效、过期失效、租户隔离、键意图冲突、步数终止、call_id 对应。测试通过。\n- 已区分论文结论、官方 API 语义、厂商经验和原创教学建议；修正了迁移文档与 404 地址。\n- 可以开始建设课程呈现与练习界面。真实模型质量、负载与生产 SLO 尚未验证，不在这个静态教材网站中冒充完成。\n\n## 11. 待持续验证的问题\n\n目标公司使用的模型、数据驻留和部署平台尚未指定；课程提供供应商可替换的设计原则。真实项目应由公司自己的数据和风险偏好决定阈值。模型价格、最新版本、框架默认行为、协议后续修订和许可证变化均需要重新查询。当前记录是研究快照，不是永久有效的事实数据库。\n\n\n## 2026-11-25 版本案例\n\n第 28、15、24 课收录 CodexProvider alpha.1、LangGraph 实验性消息通道、Langfuse 网关预算三个案例。各自的定向测试与适用范围见[当期验证记录](validation-2026-11-25.md)。\n\n## 2026-12-07 课程补充\n\n第 04、08、13、16、18、21、23、24、26、28、31 课新增案例与原创面试追问。各节标明具体版本、核验方式和适用条件。来源、复现命令与局限见[当期验证记录](validation-2026-12-07.md)。\n\n## 2026-12-10 课程补充\n\n第 13、14、18、23 课新增完整会话轮次、文件记忆迁移、网关模型访问策略、工具调用追踪及对应的原创面试题。[当期验证记录](validation-2026-12-10.md)包含适用版本和复现命令。\n\n## 2026-12-14 课程补充\n\n第 08、15、21、31 课新增事件流迁移、长任务持续推理预览、评委解析时序和 Dify 升级验收，以及对应的原创面试题。[当期验证记录](validation-2026-12-14.md)包含版本条件和测试步骤。\n"
+  "notes": "# Agent 业务开发：研究与学习笔记\n\n研究日期：2026-11-12（Asia/Shanghai）。面向能从事后端业务开发、希望转入 Agent 应用开发的学习者；零基础先补 Python、HTTP、数据库。主线使用 Python，概念可迁移到 TypeScript、Java 或 .NET。本文是对一手资料的归纳和课程设计，不代表作者已穷尽整个研究领域。\n\n后续对话使用方法：先按主题找到本笔记及课程条目，再读取相应来源。涉及 SDK 接口、模型、价格、配额、许可证、协议版本时重新检查官方资料。证据登记见 [source-audit.json](source-audit.json)，仓库固定提交见 [repositories.json](repositories.json)。\n\n## 研究方法与证据强度\n\n1. 定义能力问题：需要解释机制、作出取舍、实现边界、证明结果。不能用“知道框架名字”代替掌握。\n2. 资料优先级：协议/官方文档与源码用于接口语义；原始论文用于研究结论；厂商工程文章用于案例经验。厂商的一次实验不能推出行业通用收益。\n3. GitHub 项目检查 README、许可证和固定提交；对 Agents SDK、LangGraph、smolagents 额外阅读关键源码。没有声称运行过全部项目或付费云端例子。\n4. 核验分两层：链接能获取正文；正文确实支持对应结论。保留最终 URL、HTTP 状态、正文摘要与获取哈希；正文缓存只在本地，不随网站分发。\n5. 教材里的工单、租户、文档和评测数字均为原创练习数据，不能当作真实公司案例、性能成绩或行业标准。\n\n## 01. 先判断业务是否需要 Agent\n\n工作流的关键路径由代码规定；Agent 允许模型根据观察选择下一步工具。二者可以组合。明确步骤的审批流程适合工作流；开放式调查更可能需要动态决策。先建立单次调用或单 Agent 基线，只有评测发现收益才增加复杂度。[Anthropic 架构文章](https://www.anthropic.com/research/building-effective-agents)、[Hugging Face 定义](https://huggingface.co/learn/agents-course/unit1/what-are-agents)\n\n定义业务成功时写清楚最终系统状态，例如“在当前租户下创建一张经批准的工单并给出真实编号”，而不只是“回复很像客服”。把允许动作、不可接受错误、接管条件、成本和延迟放进产品验收。后者是本文基于工程资料设计的练习方法。[评测设计](https://developers.openai.com/api/docs/guides/evaluation-best-practices)\n\n## 02. 模型基础要学到能解释工程影响\n\nTransformer 原论文提出基于注意力的序列建模架构；今天的产品细节不能只由这篇论文推断。学习 token、上下文长度、输出预算、embedding、推理与训练的区别即可开始应用开发；不需要先从头训练大模型。token 不是固定一个汉字或一个单词，应使用目标模型的 tokenizer/实际 usage 测量。[Transformer](https://arxiv.org/abs/1706.03762)、[Tokenizer 课程](https://huggingface.co/learn/llm-course/chapter2/4)\n\n结构化输出约束格式，不证明事实、权限或业务状态正确。处理拒绝、截断、无输出和校验失败；业务端仍检查对象权限和字段语义。提示词应明确职责、输入边界、示例和输出条件，并作为版本化配置参加回归。[结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)、[提示工程](https://developers.openai.com/api/docs/guides/prompt-engineering)\n\nPython 应掌握 async/await、取消、超时和受控并发；异步主要帮助等待 I/O，CPU 密集解析/推理应隔离到合适工作进程或服务。不能在异步 HTTP 路由中随意运行阻塞调用。[Python asyncio](https://docs.python.org/3/library/asyncio-task.html)、[FastAPI 并发](https://fastapi.tiangolo.com/async/)\n\n## 03. 工具调用是协议，也是权限边界\n\n模型返回工具名和参数，由应用执行函数并回传观察，再继续模型调用。保存调用 ID 与结果对应关系，兼容多项输出、多个工具、未完成轮次和最终响应。不要把“模型输出了一段 JSON”当成工具执行成功。[Function calling](https://developers.openai.com/api/docs/guides/function-calling)、[SDK 运行循环](https://openai.github.io/openai-agents-python/running_agents/)\n\n工具契约包含参数 schema、业务前置条件、错误类型、副作用和重试含义。JSON Schema/类型系统无法替代对象授权。租户、调用人、角色来自服务器验证的上下文；模型只提出目标对象。金额、SQL 和 shell 更需要专用有限能力工具。代码示例默认只读优先。[Pydantic](https://docs.pydantic.dev/latest/concepts/models/)、[BOLA](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)、[Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)\n\n为整个任务设置步数、耗时、token 和并发上限。超时意味着结果可能未知，尤其不能盲目重试写操作。幂等键需要绑定调用主体和同一业务意图；不同 payload 复用同一个键应报冲突。生产还需处理并发唯一约束、外部系统状态核对和事务边界。[AWS 幂等 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)、[限流](https://developers.openai.com/api/docs/guides/rate-limits)\n\n## 04. RAG 是数据管道与证据管道\n\nRAG 将检索到的外部内容作为生成依据；并不自动保证答案真实。原论文是特定模型与训练设计的研究，现代业务管道是对检索增强思想的工程应用。[RAG 论文](https://arxiv.org/abs/2005.11401)\n\n入库时保存文档 ID、版本、生效时间、来源位置、租户与 ACL。切分保留标题和语义边界，清理页眉/重复文本，建立删除与更新流程。chunk 大小和 overlap 是待评测参数，不存在适合一切业务的固定值。引用必须指向实际被检索的片段，权限过滤须在检索与读原文时都成立。[检索文档](https://developers.openai.com/api/docs/guides/retrieval)、[对象授权](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)\n\n稠密检索适合语义相似，关键词检索保留编号/术语；混合检索和重排是候选优化。RRF 融合的是排名，不应直接相加不同检索器的原始分数。相似度不是“事实正确概率”，阈值应在自己的数据上验证。[Embedding](https://developers.openai.com/api/docs/guides/embeddings)、[Qdrant 混合检索](https://qdrant.tech/documentation/concepts/hybrid-queries/)\n\n拆开评测召回、排序、回答忠实度与业务正确性。Ragas 的 Context Precision 有具体排名定义，不能与简单 Precision@k 混称；Faithfulness 检查声明是否由上下文支持，错误文档也可能得到高忠实度。需要人工核准的参考答案、日期条件和权限样本。[Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/)、[Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)\n\n## 05. 上下文、记忆和持久化要分开\n\n上下文是本次模型可见输入；会话历史是可持久化记录；长期记忆是跨会话保存并受权限管理的事实或偏好。状态还包括当前任务、工具回执和审批。存进数据库不代表已经放进模型上下文。[上下文工程](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)、[LangGraph 记忆](https://docs.langchain.com/oss/python/langgraph/memory)\n\n压缩摘要保留目标、约束、确认过的事实、未决事项和来源引用；原始记录保留可追溯位置。给用户偏好加来源、时间、有效范围和删除能力，避免把一次任务要求永久记住。Lost in the Middle 证明其研究模型对位置敏感，不能据此宣称所有新模型均固定具有同一衰减曲线。[长上下文论文](https://arxiv.org/abs/2307.03172)\n\nLangGraph 的 checkpointer 保存 thread 内图状态，store 保存跨 thread 的应用数据。checkpoint 不是外部副作用恰好一次的保证；恢复/重放可能再次执行节点。interrupt 恢复从节点开头运行，审批前副作用需要幂等，审批后也要防“写入成功但 checkpoint 前失败”。[持久化](https://docs.langchain.com/oss/python/langgraph/persistence)、[中断](https://docs.langchain.com/oss/python/langgraph/interrupts)\n\n## 06. 企业权限与提示注入\n\n外部文档、网页和工具返回值都可能夹带指令。提示词隔离、检测和内容过滤只是多层措施的一部分；工具端的权限、动作白名单、参数校验、出站限制和审批才能限制影响范围。不能声称一个关键词过滤器“解决了提示注入”。[OWASP Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)\n\n多租户授权覆盖对象、检索、缓存、历史、向量库、后台任务和日志。PostgreSQL RLS 可增加数据库约束，但超级用户、BYPASSRLS 和通常情况下的表所有者会绕过它；应测试真实应用角色。[PostgreSQL RLS](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)\n\n审批必须绑定目标、参数、调用身份、意图版本和过期时间，改参后重新审批。SDK guardrail 的触发边界要读文档：不能假设每次 handoff 或每个工具都自动执行所有输入/输出 guardrail。[SDK guardrails](https://openai.github.io/openai-agents-python/guardrails/)、[SDK 工具](https://openai.github.io/openai-agents-python/tools/)\n\n## 07. 评测与生产运行\n\n数据集覆盖正常、边界、拒答、越权、注入、超时和用户改意图。分开开发集与保留测试集，记录模型、提示词、工具、索引版本。确定性断言检查真实动作与最终状态；LLM 评委用于有明确标准的语义判断，并与人工标签校准。小样本成功不能推出上线成功率。[评测最佳实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices)、[Promptfoo 配置](https://www.promptfoo.dev/docs/configuration/guide/)\n\n追踪 task/trace ID、工具参数摘要、检索片段 ID、审批和执行回执、耗时与 usage；对敏感字段脱敏并限制保留。Agents SDK tracing 默认可能包含输入输出，部署前明确配置。OpenTelemetry GenAI 约定已迁入独立仓库，字段应以固定版本为准。[SDK tracing](https://openai.github.io/openai-agents-python/tracing/)、[OTel 当前仓库](https://github.com/open-telemetry/semantic-conventions-genai)、[Langfuse](https://langfuse.com/docs/observability/overview)\n\n限流重试考虑 Retry-After、抖动、总 deadline 和 SDK 内置重试，避免层层重试放大请求。错误分成可恢复、不可重试和结果未知。延迟区分首个有效反馈、完整完成时间和工具等待。成本按任务所有调用累计，不能只看最后一句回复。[Rate limits](https://developers.openai.com/api/docs/guides/rate-limits)、[Latency](https://developers.openai.com/api/docs/guides/latency-optimization)\n\n提示缓存主要复用相同前缀的处理状态，语义相近不等于命中；缓存行为和计费随模型变化。数据保留、不训练、store 参数与 ZDR 是不同问题，不要互相替代；上线前按端点、功能、区域和第三方工具核实。[Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)、[Data controls](https://developers.openai.com/api/docs/guides/your-data)\n\n## 08. 高阶选型\n\n多 Agent 可用 manager + agent-as-tool，或转交控制权的 handoff。适合独立子任务、权限隔离与可并行搜索；共享可变状态和强依赖会增加协调复杂度。Anthropic 的多 Agent 文章是其特定研究系统经验，文中的增益和 token 倍数不能照搬成承诺。[SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/)、[多 Agent 案例](https://www.anthropic.com/research/multi-agent-research-system)\n\nMCP 是上下文和工具互通协议，不是模型、记忆系统或自动授权机制。本次核对的规范版本为 2026-07-28。区分 host/client/server、tools/resources/prompts、STDIO 与 Streamable HTTP。HTTP 授权适用范围与本地 STDIO 凭据处理不同；工具注解不能自动视为可信。禁止把任意上游 token 原样透传下游。[架构](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture)、[授权](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)、[安全](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices)\n\n优化顺序是本文建议：先确定失败类别，再比较提示、数据/检索、工具设计、模型与微调。LoRA 通过低秩增量减少需要训练的参数，不能保证业务质量提升，也不能替代及时、可授权的数据源。[PEFT LoRA](https://huggingface.co/docs/peft/main/en/conceptual_guides/lora)\n\n## 09. GitHub 项目的学习顺序与限制\n\n以下为面向本课程目标的选用建议，不是流行度排名；许可证以固定提交中的原文为准。\n\n| 顺序 | 项目 | 学什么 | 要自己补什么 |\n|---|---|---|---|\n| 1 | [Microsoft 初学者课程](https://github.com/microsoft/ai-agents-for-beginners) | 概念、工具、RAG、规划的练习组织 | 当前示例使用 MAF/Foundry，部分需要 Azure 账户；不能说运行全部免费 |\n| 2 | [Hugging Face Agents Course](https://github.com/huggingface/agents-course) | action-observation 循环和基准任务 | 课程/基准通过不等于业务授权和运维验收 |\n| 3 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Runner、工具、handoff、guardrail、session 与 tracing | 领域权限、幂等、审批存储和数据合规仍由应用实现 |\n| 4 | [smolagents](https://github.com/huggingface/smolagents) | 阅读紧凑的多步 Agent 源码 | 生成代码运行要考虑沙箱、网络与文件权限 |\n| 5 | [LangGraph](https://github.com/langchain-ai/langgraph) | 显式状态图、checkpoint、中断和恢复 | 外部副作用、并发和业务事务 |\n| 6 | [LlamaIndex](https://github.com/run-llama/llama_index) | 数据接入与 RAG 抽象 | 当前 README 说明团队重心转向解析与基准，框架仍作为开放工具提供；单独核实云产品与连接器 |\n| 7 | [Dify](https://github.com/langgenius/dify) | 可视化业务流程、知识库与应用交互 | 附加许可证限制，尤其多租户与前端标识；不应写成原样 Apache-2.0 |\n| 8 | [Langfuse](https://github.com/langfuse/langfuse) | trace、数据集与评测操作界面 | 社区目录 MIT，ee 目录另有许可证；确认自托管依赖和数据保留 |\n| 9 | [Promptfoo](https://github.com/promptfoo/promptfoo) | 配置化评测、断言和 CI 集成 | 模型 API 可能收费，数据会按所配置 provider 发送；本地 CLI 不代表所有数据离线 |\n| 10 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Python/.NET 编排与托管样例 | 区分框架能力与 Microsoft 云服务所需账户/费用 |\n\n源码阅读证据：阅读了 Agents SDK `src/agents/run.py`、`src/agents/tool.py`；LangGraph `libs/langgraph/langgraph/types.py` 与 `pregel/main.py` 的相关声明和运行入口；smolagents `src/smolagents/agents.py` 的 MultiStepAgent 与步数控制。只描述已阅读的范围，不声称审计了完整代码库。\n\n## 10. 学会的判定与开始建站的条件\n\n学习者可分四级：能解释概念 → 能在受控条件实现 → 能在故障条件验证 → 能提交可复现证据并解释取舍。“完成阅读”只属于第一步。练习量、建议时长和通过线均为课程设计，不是假称通用行业标准。\n\n本次开始建站前的检查：\n\n- 已覆盖基础、工具、RAG、上下文/持久化、权限/安全、评测/运维、多 Agent/MCP 和求职作品。\n- 已形成上述笔记、来源记录、10 个仓库的提交与许可证记录。\n- 已用离线 Python/SQLite 示例检查 9 项边界：未审拒写、重复去重、重启回执、变更失效、过期失效、租户隔离、键意图冲突、步数终止、call_id 对应。测试通过。\n- 已区分论文结论、官方 API 语义、厂商经验和原创教学建议；修正了迁移文档与 404 地址。\n- 可以开始建设课程呈现与练习界面。真实模型质量、负载与生产 SLO 尚未验证，不在这个静态教材网站中冒充完成。\n\n## 11. 待持续验证的问题\n\n目标公司使用的模型、数据驻留和部署平台尚未指定；课程提供供应商可替换的设计原则。真实项目应由公司自己的数据和风险偏好决定阈值。模型价格、最新版本、框架默认行为、协议后续修订和许可证变化均需要重新查询。当前记录是研究快照，不是永久有效的事实数据库。\n\n\n## 2026-11-25 版本案例\n\n第 28、15、24 课收录 CodexProvider alpha.1、LangGraph 实验性消息通道、Langfuse 网关预算三个案例。各自的定向测试与适用范围见[当期验证记录](validation-2026-11-25.md)。\n\n## 2026-12-07 课程补充\n\n第 04、08、13、16、18、21、23、24、26、28、31 课新增案例与原创面试追问。各节标明具体版本、核验方式和适用条件。来源、复现命令与局限见[当期验证记录](validation-2026-12-07.md)。\n\n## 2026-12-10 课程补充\n\n第 13、14、18、23 课新增完整会话轮次、文件记忆迁移、网关模型访问策略、工具调用追踪及对应的原创面试题。[当期验证记录](validation-2026-12-10.md)包含适用版本和复现命令。\n\n## 2026-12-14 课程补充\n\n第 07、08、15、21、31 课新增检查点失败、事件流迁移、长任务持续推理预览、评委解析时序和 Dify 升级验收，以及对应的原创面试题。[当期验证记录](validation-2026-12-14.md)包含版本条件和测试步骤。\n"
 }

@@ -1,0 +1,36 @@
+{
+  "agent_framework_core": "1.28.0",
+  "cases": [
+    {
+      "stream": false,
+      "tool_executions": 1,
+      "retry_tool_pair": [
+        [
+          "function_call",
+          "ticket-count-1"
+        ],
+        [
+          "function_result",
+          "ticket-count-1"
+        ]
+      ],
+      "final_answer": "Three synthetic tickets"
+    },
+    {
+      "stream": true,
+      "tool_executions": 1,
+      "retry_tool_pair": [
+        [
+          "function_call",
+          "ticket-count-1"
+        ],
+        [
+          "function_result",
+          "ticket-count-1"
+        ]
+      ],
+      "final_answer": "Three synthetic tickets"
+    }
+  ],
+  "scope": "synthetic tool and local provider double, serialized session, no real backend or network"
+}

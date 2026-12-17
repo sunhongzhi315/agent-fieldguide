@@ -1,6 +1,7 @@
 import { updateDate as december7, updates as december7Updates } from './updates-2026-12-07.mjs';
 import { updateDate as december10, updates as december10Updates } from './updates-2026-12-10.mjs';
-import { updateDate, updates } from './updates-2026-12-14.mjs';
+import { updateDate as december14, updates as december14Updates } from './updates-2026-12-14.mjs';
+import { updateDate, updates } from './updates-2026-12-17.mjs';
 
 export { updateDate };
 export const validationReport = '/downloads/validation-' + updateDate + '.md';
@@ -96,7 +97,7 @@ export const interviewSupplements={
  }],
 };
 
-for (const [date, batch] of [[december7, december7Updates], [december10, december10Updates], [updateDate, updates]]) {
+for (const [date, batch] of [[december7, december7Updates], [december10, december10Updates], [december14, december14Updates], [updateDate, updates]]) {
   const report = '/downloads/validation-' + date + '.md';
   for (const { lesson, interview, ...item } of batch) {
     const refs = [...new Set(item.sections.flatMap(section => section.refs))];
@@ -132,4 +133,8 @@ export const updateNotes = `
 ## 2026-12-14 课程补充
 
 第 07、08、15、21、31 课新增检查点失败、事件流迁移、长任务持续推理预览、评委解析时序和 Dify 升级验收，以及对应的原创面试题。[当期验证记录](validation-2026-12-14.md)包含版本条件和测试步骤。
+
+## 2026-12-17 课程补充
+
+第 16、20、22、27、31 课新增工具结果恢复、超时、托管评估预览、自助微调停用及 Webhook 回执案例。[本期验证记录](validation-2026-12-17.md)列出适用版本和实测边界。
 `;

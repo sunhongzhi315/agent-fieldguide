@@ -1,7 +1,8 @@
 import { updateDate as december7, updates as december7Updates } from './updates-2026-12-07.mjs';
 import { updateDate as december10, updates as december10Updates } from './updates-2026-12-10.mjs';
 import { updateDate as december14, updates as december14Updates } from './updates-2026-12-14.mjs';
-import { updateDate, updates } from './updates-2026-12-17.mjs';
+import { updateDate as december17, updates as december17Updates } from './updates-2026-12-17.mjs';
+import { updateDate, updates } from './updates-2026-12-20.mjs';
 
 export { updateDate };
 export const validationReport = '/downloads/validation-' + updateDate + '.md';
@@ -97,7 +98,7 @@ export const interviewSupplements={
  }],
 };
 
-for (const [date, batch] of [[december7, december7Updates], [december10, december10Updates], [december14, december14Updates], [updateDate, updates]]) {
+for (const [date, batch] of [[december7, december7Updates], [december10, december10Updates], [december14, december14Updates], [december17, december17Updates], [updateDate, updates]]) {
   const report = '/downloads/validation-' + date + '.md';
   for (const { lesson, interview, ...item } of batch) {
     const refs = [...new Set(item.sections.flatMap(section => section.refs))];
@@ -137,4 +138,8 @@ export const updateNotes = `
 ## 2026-12-17 课程补充
 
 第 16、20、22、27、31 课新增工具结果恢复、超时、托管评估预览、自助微调停用及 Webhook 回执案例。[本期验证记录](validation-2026-12-17.md)列出适用版本和实测边界。
+
+## 2026-12-20 课程补充
+
+第 08、26、28 课补充 GPT-Live 摄像头与委托、MCP 续连和 Codex 预览版工具输出校验，并新增对应原创面试题。[本期验证记录](validation-2026-12-20.md)列出适用条件与实测范围。
 `;

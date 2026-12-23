@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-20T10:02:49+08:00",
+  "checkedAt": "2026-12-23T10:04:03+08:00",
   "method": "GET with redirects and TLS verification; body size/title checks; source support and scope reviewed in source registry, not inferred from status code.",
-  "total": 211,
-  "passed": 211,
+  "total": 217,
+  "passed": 217,
   "failed": 0,
   "records": [
     {
@@ -14,8 +14,8 @@
       "finalUrl": "https://docs.python.org/3/library/asyncio-task.html",
       "title": "Coroutines and tasks — Python 3.15.3 documentation",
       "contentType": "text/html",
-      "bytes": 178489,
-      "sha256": "288af6f2d372a10403ea694f9f8877d6b7dfc01d03641033eaebe12951eeffe9",
+      "bytes": 196593,
+      "sha256": "89f200b7418d441c21a9c7c6bb9ae5c225cec548bcbd0f02842db672a891ca97",
       "ok": true
     },
     {
@@ -41,7 +41,7 @@
       "title": "Models | Pydantic Docs",
       "contentType": "text/html; charset=utf-8",
       "bytes": 217819,
-      "sha256": "de708896b701bd282306b9eca9fce8647a122440982f1c08b656e7ae1ac6b3d6",
+      "sha256": "bd653cb50a19fa2e45522f1694c0de1c91372aa0b1b6843b7bd4cd58da95e1cb",
       "ok": true
     },
     {
@@ -67,7 +67,7 @@
       "title": "Tokenizers · Hugging Face",
       "contentType": "text/html; charset=utf-8",
       "bytes": 163849,
-      "sha256": "c338f1334cac3f966f2803c88002534f541ed66ff4561b320ccb19f34d4420da",
+      "sha256": "a27f59622e4416b0f62c4eb03011b8f45421ed485e33a5ff5869523a58d93e3f",
       "ok": true
     },
     {
@@ -80,7 +80,7 @@
       "title": "What is an Agent? · Hugging Face",
       "contentType": "text/html; charset=utf-8",
       "bytes": 136113,
-      "sha256": "8aa75a0c4febe32f817da0c59ac4eee0b2f330f9e7ff715c64ad5e80250726cb",
+      "sha256": "91bbd391ffa07162f20664e9a9f7132a6816239bd37ecc6113fc827fb9fe460e",
       "ok": true
     },
     {
@@ -92,8 +92,8 @@
       "finalUrl": "https://www.anthropic.com/research/building-effective-agents",
       "title": "Building effective AI agents \\ Anthropic",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 226758,
-      "sha256": "5ef8689851d1236d9c81cbb065a646541897f35dee4ae0f84d36b13f591957d4",
+      "bytes": 226951,
+      "sha256": "d57cb8b2970463d81576587246c4dae3034b5160b45c8918a6c38e6970bd5b11",
       "ok": true
     },
     {
@@ -105,8 +105,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/text",
       "title": "Text generation | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 531909,
-      "sha256": "da31bde727421252c5339d680431b8aa38d46f2d1b95a21bd3b79dee1fb8a325",
+      "bytes": 534298,
+      "sha256": "e149d186db9fa2108b9aa0a77323acb007ba92210b6a48a7b31b0b04bc7a2f75",
       "ok": true
     },
     {
@@ -118,8 +118,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/prompt-engineering",
       "title": "Prompt engineering | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 745630,
-      "sha256": "35ccd4a4bd7cfd722e96a2a0cdfa48898a1c0c6604e485750b3b3bbff0ae83ee",
+      "bytes": 750062,
+      "sha256": "f329eb624ea32f785e1cf1c8d13f23773049b773491769bec7e01dca011bf53c",
       "ok": true
     },
     {
@@ -131,8 +131,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/structured-outputs",
       "title": "Structured model outputs | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 3531265,
-      "sha256": "75a823e4517b52a78906053f81815704ee53451aee3d4c35ae315680a27b2869",
+      "bytes": 3500615,
+      "sha256": "155c6c22c905d4152168fb2d060f15e6b322423b961ff8c31678788eb8d9ec47",
       "ok": true
     },
     {
@@ -144,8 +144,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/function-calling",
       "title": "Function calling | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1580539,
-      "sha256": "8ad61fcb01b41b2d4d6abe64dbc2f953baa949faf67aaef01a50ccbcadbbcf54",
+      "bytes": 1585670,
+      "sha256": "50269f2f454a9ed93cffdf931328e687615fab276a0ad0fa467237fbd60ce578",
       "ok": true
     },
     {
@@ -157,8 +157,8 @@
       "finalUrl": "https://openai.github.io/openai-agents-python/running_agents/",
       "title": "Running agents - OpenAI Agents SDK",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 209232,
-      "sha256": "d7ff25b41f1b68ba870d83c19bb4c71c11bb4da9bd510ad771c557e46a75ac4a",
+      "bytes": 212539,
+      "sha256": "a30fdf5f4b3e9f59f218c52b57057af930fb688e95bd8bf2339cc7ea7fb3671a",
       "ok": true
     },
     {
@@ -170,8 +170,8 @@
       "finalUrl": "https://openai.github.io/openai-agents-python/handoffs/",
       "title": "Handoffs - OpenAI Agents SDK",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 101835,
-      "sha256": "584263161fa4f0c7f4fda6991193e73fc5a1ec4be248f87b35469f2107459652",
+      "bytes": 105142,
+      "sha256": "aa08226ae22ed2057e204f83a717c4119079e98a012ab632fe35eef241c034d9",
       "ok": true
     },
     {
@@ -183,8 +183,8 @@
       "finalUrl": "https://openai.github.io/openai-agents-python/tools/",
       "title": "Tools - OpenAI Agents SDK",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 269018,
-      "sha256": "b580107f254afe2bede96e9dd018dff8314990323f3c5d845e1a2eaabd226fcf",
+      "bytes": 273759,
+      "sha256": "1841c8c99cfb90ce8c87ef8d7403e9fcb19417e21a831457fed3c28d4894544b",
       "ok": true
     },
     {
@@ -196,8 +196,8 @@
       "finalUrl": "https://openai.github.io/openai-agents-python/guardrails/",
       "title": "Guardrails - OpenAI Agents SDK",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 122873,
-      "sha256": "4b3976fcb23fc14c1bc658b12571e951ffcace82a980e96dae0f548866bfc4c4",
+      "bytes": 126180,
+      "sha256": "d103d2f1648faf13e5f110ec66d1e683cc277cecfc5f237699bb4e2083b2c93d",
       "ok": true
     },
     {
@@ -209,8 +209,8 @@
       "finalUrl": "https://openai.github.io/openai-agents-python/sessions/",
       "title": "Overview - OpenAI Agents SDK",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 211426,
-      "sha256": "64d46cd69bcbcd8458aff48e9d384d984a3ca4d19d429660d172f24228716b77",
+      "bytes": 214733,
+      "sha256": "3da9a1ed70c253db0e18f06a4b9cedb411435b307747de40bdb105cdad091c14",
       "ok": true
     },
     {
@@ -222,8 +222,8 @@
       "finalUrl": "https://openai.github.io/openai-agents-python/tracing/",
       "title": "Tracing - OpenAI Agents SDK",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 112460,
-      "sha256": "15ee4d7368c083528896d5fed0f62b7e823dbb6994828883bbdbd9646d38629a",
+      "bytes": 115776,
+      "sha256": "7dbe3b6939858f54d388e9de8aa7100ed4b6f7dbf3795dc6538bb7d4984202a4",
       "ok": true
     },
     {
@@ -235,8 +235,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/conversation-state",
       "title": "Conversation state | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 744069,
-      "sha256": "2e2ef81c6adf0df26f1ccd463fa49579efcfb63d37faca4883ec45be7d6e65fd",
+      "bytes": 748936,
+      "sha256": "ae7295d23e7f186756cc242881a5740d0d4dd2bd82c7b04afbe99e2071b6ac16",
       "ok": true
     },
     {
@@ -248,8 +248,8 @@
       "finalUrl": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
       "title": "Effective context engineering for AI agents \\ Anthropic",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 208533,
-      "sha256": "abbfd27a1f59234083bf8dc012d1ffebc14a25fe5979dabe653afd2743874eb3",
+      "bytes": 208842,
+      "sha256": "f10177e81e722c8883532837d98b3e08f6c7d7e3d6a71b5b6240ec1164e9a077",
       "ok": true
     },
     {
@@ -261,8 +261,8 @@
       "finalUrl": "https://docs.langchain.com/oss/python/langgraph/overview",
       "title": "LangGraph overview - Docs by LangChain",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 288792,
-      "sha256": "8a6b51de18408809da6a96c88ca122239aaf7f7440bde65d382da53c09a46601",
+      "bytes": 289170,
+      "sha256": "c887b2ad31b82bfffca3cfa0660f1f47b65ee48c75c25fa533ef4224f84eba06",
       "ok": true
     },
     {
@@ -274,8 +274,8 @@
       "finalUrl": "https://docs.langchain.com/oss/python/langgraph/persistence",
       "title": "Persistence - Docs by LangChain",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 282189,
-      "sha256": "791c74bf60d5e9712e4632834f2868af66d20d62b944e84bc7ce733704328ea4",
+      "bytes": 282703,
+      "sha256": "f7993f7b63d3154b627aa680f533936972bce758cce7354432af17d37092293c",
       "ok": true
     },
     {
@@ -287,8 +287,8 @@
       "finalUrl": "https://docs.langchain.com/oss/python/langgraph/interrupts",
       "title": "Interrupts - Docs by LangChain",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1064724,
-      "sha256": "3882ec06d48d9f0672a64c9c5b8691042d5d43f37fc667e88460146ef1a37094",
+      "bytes": 1065102,
+      "sha256": "45294db4b5c13d5cfc1be68952d33843de958800262399e4355b09232c46291c",
       "ok": true
     },
     {
@@ -300,8 +300,8 @@
       "finalUrl": "https://docs.langchain.com/oss/python/concepts/memory",
       "title": "Memory overview - Docs by LangChain",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 366099,
-      "sha256": "d70c046cc380f5724537ccdf857d46715e95ceee4047ecaa3033e1e3721d8a0d",
+      "bytes": 366613,
+      "sha256": "e2261ecc2bbc9da2121171bab838847b04ba99116b2c325a1c162e6db09b430f",
       "ok": true
     },
     {
@@ -326,8 +326,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/embeddings",
       "title": "Vector embeddings | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1723223,
-      "sha256": "172ca42b5442e2b8db56d94c0bcde7f0a407b57672d916e9e320cf19285dc0e8",
+      "bytes": 1727710,
+      "sha256": "00673931b7555b3295dddbb751e74e5638220edf9b7760417035cbd34876fbbc",
       "ok": true
     },
     {
@@ -339,8 +339,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/retrieval",
       "title": "Retrieval | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1117332,
-      "sha256": "503e3a1768b4847a2ca333066a4ee0190e0fc14b369207448d9416e262f271f3",
+      "bytes": 1121281,
+      "sha256": "e7645940b8a3f9cf049085ce3b974853e8cf51c3fccd08ad2e605187649c4fb6",
       "ok": true
     },
     {
@@ -352,8 +352,8 @@
       "finalUrl": "https://qdrant.tech/documentation/search/hybrid-queries/",
       "title": "Hybrid Queries - Qdrant",
       "contentType": "text/html; charset=UTF-8",
-      "bytes": 567823,
-      "sha256": "139c871393b060029676fc455f31588ca5eb642d0640590d5f79a12426b7409c",
+      "bytes": 628776,
+      "sha256": "e8716c3ee8c806b2c8968f24d52cb350ea9cc3afd85145ff5b77818ce6421704",
       "ok": true
     },
     {
@@ -404,8 +404,8 @@
       "finalUrl": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
       "title": "Architecture overview - Model Context Protocol",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 418053,
-      "sha256": "5bab479a52f48c5421f45428d55d871791a532f14e246a56ca885110297b4cc2",
+      "bytes": 418083,
+      "sha256": "da7eea1b38dc7469b8e556da36cbdc262738f18f0f5463a197df1899b03bcf89",
       "ok": true
     },
     {
@@ -418,7 +418,7 @@
       "title": "Tools - Model Context Protocol",
       "contentType": "text/html; charset=utf-8",
       "bytes": 513298,
-      "sha256": "2af5e391b43530b4a5dd5cd23efbedc027cb0e05ec7ac25f9b081fa8d600a58d",
+      "sha256": "21f9ebe4447e39822584a2cd2dea7d15443bbfeccadf7bb28d4ff825ec615efa",
       "ok": true
     },
     {
@@ -430,8 +430,8 @@
       "finalUrl": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
       "title": "Authorization - Model Context Protocol",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 270562,
-      "sha256": "3acdc8454c6207a6f16fdb956730b08dd481ca7260945af3e596b19356abbdb2",
+      "bytes": 270834,
+      "sha256": "15896f23946babff1561e070d5b0ff7aed405c5af5990e7b0c168461795beb84",
       "ok": true
     },
     {
@@ -443,8 +443,8 @@
       "finalUrl": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices",
       "title": "Security Best Practices - Model Context Protocol",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 293355,
-      "sha256": "767066ee1b61fd2a9cb1a367aa4992a632ee1820720e8e79ff92544ba57fb1c8",
+      "bytes": 293385,
+      "sha256": "c978e950dfbb9f6f3d0b62207ad533ec2adf0753ec4ce8005ff9f77fc75b00e1",
       "ok": true
     },
     {
@@ -456,9 +456,14 @@
       "finalUrl": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
       "title": "LLM01:2025 Prompt Injection - OWASP Gen AI Security Project",
       "contentType": "text/html; charset=UTF-8",
-      "bytes": 332577,
-      "sha256": "321c98d5fda1befa94c45396cca22be2ac5b55960fe27d8edebf8bdb242efd74",
-      "ok": true
+      "bytes": 332534,
+      "sha256": "a9151c26076a894aa94717b331f453ad97571e8964633591a814a4d0e95bfe9d",
+      "ok": true,
+      "earlierAttempt": {
+        "httpStatus": 403,
+        "ok": false,
+        "error": null
+      }
     },
     {
       "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
@@ -469,9 +474,14 @@
       "finalUrl": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
       "title": "LLM06:2025 Excessive Agency - OWASP Gen AI Security Project",
       "contentType": "text/html; charset=UTF-8",
-      "bytes": 337654,
-      "sha256": "cf90912e9aecfe6bb1a93b232809c0aba12e07430424f6a7d589ce927a016929",
-      "ok": true
+      "bytes": 337612,
+      "sha256": "91c6199112cfd4c347d0fc4e6f7231e76db5095a0a6e51bdac9f6e9566fc80f4",
+      "ok": true,
+      "earlierAttempt": {
+        "httpStatus": 403,
+        "ok": false,
+        "error": null
+      }
     },
     {
       "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
@@ -496,7 +506,7 @@
       "title": "PostgreSQL: Documentation: 19: 5.10. Row Security Policies",
       "contentType": "text/html; charset=utf-8",
       "bytes": 31266,
-      "sha256": "897da1fc71bb2d6e8cae9ec0340bc6ec1f41efc9a0db1f9fa83113e7958e9002",
+      "sha256": "ef3b928c7921b8fa0acba8506fcbb85564e341941270072d68629373a28437e9",
       "ok": true
     },
     {
@@ -508,8 +518,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
       "title": "Evaluation best practices | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 477870,
-      "sha256": "283cd26dcaaf0886624758b6dbbe7a0e510182efb6869a563cb4f6fc2f8efeec",
+      "bytes": 486067,
+      "sha256": "96a7b67a9e19bc2621362e96546a894953bb8d46c6e984689217625aa30a59fb",
       "ok": true
     },
     {
@@ -521,8 +531,8 @@
       "finalUrl": "https://github.com/open-telemetry/semantic-conventions-genai",
       "title": "GitHub - open-telemetry/semantic-conventions-genai · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 265705,
-      "sha256": "d5eb5e85f7d121e663216fb185256eba9d7cb9d7fc1173d9586a011003544e6f",
+      "bytes": 265283,
+      "sha256": "9c3a62b152add8535771e6646b5973cbd970a5ad6527de1b4699201e55edbed8",
       "ok": true
     },
     {
@@ -534,8 +544,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/rate-limits",
       "title": "Rate limits | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 516002,
-      "sha256": "5e286af54a4a1914329682cb3744ef524c809a5fc4aca8cd407573dad243a5dd",
+      "bytes": 520668,
+      "sha256": "55a2ba4aed71ebce9d098f96e81e20fbb209e6d3f6b724bcaec7a6ddb968dbfd",
       "ok": true
     },
     {
@@ -547,8 +557,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/latency-optimization",
       "title": "Latency optimization | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 427508,
-      "sha256": "fc5b47d0696cb2897505f5cb2359b94f849fc284aa42176162a51b9ad721fbb9",
+      "bytes": 436712,
+      "sha256": "28fcca10b33d42eee1561824c5ad668e16c57dff0ebe2c59514223eaef95e23e",
       "ok": true
     },
     {
@@ -560,8 +570,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/prompt-caching",
       "title": "Prompt caching | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 859146,
-      "sha256": "5177e3a0abb3d07dd5a619685893e3014a23bafbf57f614b9149060914519bcc",
+      "bytes": 865620,
+      "sha256": "adade337c04741c35b741e5eed81bd5443eab9c42000eb4f9428f0d8519408ce",
       "ok": true
     },
     {
@@ -573,8 +583,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/production-best-practices",
       "title": "Production best practices | OpenAI API",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 462783,
-      "sha256": "6dc53352a886d6a11e7cac7dea7f4d57cf5e7559e82cf567d46f172758a8ca75",
+      "bytes": 472064,
+      "sha256": "81074f1fcf19e0bc2088b08265cc6d6765ce149d127eb6934206474bff319233",
       "ok": true
     },
     {
@@ -587,7 +597,7 @@
       "title": "references-details-empty",
       "contentType": "text/html;charset=utf-8",
       "bytes": 461337,
-      "sha256": "fedc4c3ff0540a8a1928ef5f7d663acc265c3e005916fb115a53e0cfc843e4e7",
+      "sha256": "e512ed3943b16ceb396d31aa003dda9e0a6cc3d598829065be34b16884b1dcda",
       "ok": true
     },
     {
@@ -612,8 +622,8 @@
       "finalUrl": "https://www.anthropic.com/research/multi-agent-research-system",
       "title": "How we built our multi-agent research system \\ Anthropic",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 213920,
-      "sha256": "3e9a72abfac5945281d18c9359cebedde95dd0067482eec8be452f0231c8f282",
+      "bytes": 214194,
+      "sha256": "623ce5c94f7c5a4bbf204bddcb71cfbfb8e2a9131fa6fa62f3a7493f8453ce61",
       "ok": true
     },
     {
@@ -625,8 +635,8 @@
       "finalUrl": "https://huggingface.co/docs/peft/main/en/conceptual_guides/lora",
       "title": "LoRA · Hugging Face",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 150629,
-      "sha256": "92bcda30d117504ffed1e5943e93c10bc4d2ab7c717ae125425334b7eb828f3b",
+      "bytes": 151218,
+      "sha256": "0e7745e2abf0cf41fb1c6b4316ff421e0d8095ee4c479b0ccead6993ec83e586",
       "ok": true
     },
     {
@@ -652,7 +662,7 @@
       "title": "Configuration Overview - Getting Started with Promptfoo | Promptfoo",
       "contentType": "text/html; charset=utf-8",
       "bytes": 233789,
-      "sha256": "bcad09eab8a51846effe13308c7af22806d87ae2ce8c3f5f146f50c78cf316c3",
+      "sha256": "ba2d00e45f4ab6c595f76e258fba77b3342d74b7c4b3d99b7c7e32bd70bab045",
       "ok": true
     },
     {
@@ -664,8 +674,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/your-data",
       "title": "Data controls in the OpenAI platform",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 467552,
-      "sha256": "56e2d6709ff83d0fbdb941a74244a521b78b616d2d9ac6d603dbc067f1e049e7",
+      "bytes": 476741,
+      "sha256": "5f7b42bc50f39a1be8f2be23bc6ac783b40b62d09b2997e55a2878cbf9d15cc8",
       "ok": true
     },
     {
@@ -677,8 +687,8 @@
       "finalUrl": "https://langfuse.com/docs/observability/overview",
       "title": "LLM Observability & Application Tracing (Open Source) - Langfuse",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 353944,
-      "sha256": "8f90801358ae0774fc6bbeda243c021d62bb938322eaef75f4a104f7741e5a75",
+      "bytes": 353712,
+      "sha256": "daf2c2eaac1087dbaa3cf8f26b803f1ec83d37553c0fe5214f4b9dd782465112",
       "ok": true
     },
     {
@@ -690,8 +700,8 @@
       "finalUrl": "https://github.com/microsoft/ai-agents-for-beginners",
       "title": "GitHub - microsoft/ai-agents-for-beginners: 18 Lessons to Get Started Building AI Agents · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 440094,
-      "sha256": "65d6139bb6c752a2956e73d9823ab2e0d3fe72286df2f04090b91de840c653ef",
+      "bytes": 439751,
+      "sha256": "1866189daf27c3dee2abcd9e17d4b464df6372ea70add34ef38b90f28d8364fd",
       "ok": true
     },
     {
@@ -703,8 +713,8 @@
       "finalUrl": "https://github.com/huggingface/agents-course",
       "title": "GitHub - huggingface/agents-course: This repository contains the Hugging Face Agents Course. · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 239469,
-      "sha256": "dc61a2900d2ffdb75ec9d8f0bc2f58a723a9db9ee372d63a0e7323cd169b96fe",
+      "bytes": 239131,
+      "sha256": "cd6d78525353768614b1a64bf73602679a3ab4b8c0a02330c36715bca8f69805",
       "ok": true
     },
     {
@@ -716,8 +726,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python",
       "title": "GitHub - openai/openai-agents-python: A lightweight, powerful framework for multi-agent workflows · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 338927,
-      "sha256": "26ba9ad7bcd669dd747df7f7cc636019773ef244af66c9ffce535c65ea09b747",
+      "bytes": 337938,
+      "sha256": "47474b6d53f137bf7851dd121a8be06a2af7634ce14e5364050c802e126d597a",
       "ok": true
     },
     {
@@ -729,8 +739,8 @@
       "finalUrl": "https://github.com/huggingface/smolagents",
       "title": "GitHub - huggingface/smolagents: 🤗 smolagents: a barebones library for agents that think in code. · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 349389,
-      "sha256": "1226880d7ad2c7393f6e771ec8d31a6148037c259b997f32d1603a9cb844c0cf",
+      "bytes": 349014,
+      "sha256": "d9d7562bf7f4db794000f9a069068c7c9daf3ec968f8f4c84832876bc42a3e1e",
       "ok": true
     },
     {
@@ -742,8 +752,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph",
       "title": "GitHub - langchain-ai/langgraph: Build resilient agents. · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 268057,
-      "sha256": "00a5ed3d7787b3e59043346914d64fc53090c976f5da07f5ca5062a36d9af4b3",
+      "bytes": 267680,
+      "sha256": "881fef9f8a7f044af6655840d849f092c32690abe49dbb78accf87f0a92e6ff2",
       "ok": true
     },
     {
@@ -755,8 +765,8 @@
       "finalUrl": "https://github.com/run-llama/llama_index",
       "title": "GitHub - run-llama/llama_index: LlamaIndex is the document processing platform for AI · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 346687,
-      "sha256": "d64488d12f556644c47dd9f04dd7210baa4012bb3318f32c560b294471dde54b",
+      "bytes": 346318,
+      "sha256": "031e46723f26627959ecbbd05df8e296ef2eda5915e772dff8e04130256589da",
       "ok": true
     },
     {
@@ -768,8 +778,8 @@
       "finalUrl": "https://github.com/langgenius/dify",
       "title": "GitHub - langgenius/dify: Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 375753,
-      "sha256": "76f012f7fa23990cd205a699f255991897e06b7c35a29a67e27a03364fca0d32",
+      "bytes": 377087,
+      "sha256": "a210d3e40861132f0df09aef85858f9f11205d90e3238f6a7910f308baa2898b",
       "ok": true
     },
     {
@@ -781,8 +791,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse",
       "title": "GitHub - langfuse/langfuse: 🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud. · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 617418,
-      "sha256": "255fe9376bcbdf4e3aaed1e8c55179ceba04b5fd1c66ac82af0ca9638254edd8",
+      "bytes": 617036,
+      "sha256": "9b279147173bded0005003f5aa37f47605f4c65d94dfc63902e846ded916e8df",
       "ok": true
     },
     {
@@ -794,8 +804,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo",
       "title": "GitHub - promptfoo/promptfoo: Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic. · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 384760,
-      "sha256": "ecf78b1f5fbf8a64a6572911ae79b25c9322c4ca3e6a99933304c2587cd7a75c",
+      "bytes": 384382,
+      "sha256": "b76440807da1e4f5f0f854f13fc8deab43189ecebc6d27e693f9dec944f801e2",
       "ok": true
     },
     {
@@ -807,8 +817,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework",
       "title": "GitHub - microsoft/agent-framework: A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET. · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 366884,
-      "sha256": "4f1535209626b343d6e41489ddee28821ec34b0e60a1176fed07c78eaf0b95b9",
+      "bytes": 366507,
+      "sha256": "00a85894b575b7fb3e3467e3f8016b23b8638fe27c7c0bebd6b760e45f2bb9d3",
       "ok": true
     },
     {
@@ -820,8 +830,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.1",
       "title": "Release Agents SDK v1.0.0-alpha.1 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 158693,
-      "sha256": "71f7d121d637892b62745db4ead8d00680df8e793286845e9980207b8ec138f0",
+      "bytes": 158526,
+      "sha256": "7f9b476f0cc0d0db0aed1ca23fcf9c67a151ec9cdda8333c6401fb2d2e7ff8b0",
       "ok": true
     },
     {
@@ -833,8 +843,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/87e8f533c3b457fe632a5eb38ac42590d7f4d9fc/docs/models/codex.md",
       "title": "openai-agents-python/docs/models/codex.md at 87e8f533c3b457fe632a5eb38ac42590d7f4d9fc · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 280730,
-      "sha256": "5357f946eabce0ad2bb799e757152207630209c1c8ad39f28d15cfd99d06e326",
+      "bytes": 280330,
+      "sha256": "1a6696bc5b7ef8406f2edd0e250b03dffb57980535d44245a6046f0cc12b8aee",
       "ok": true
     },
     {
@@ -846,8 +856,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/87e8f533c3b457fe632a5eb38ac42590d7f4d9fc/src/agents/models/codex.py",
       "title": "openai-agents-python/src/agents/models/codex.py at 87e8f533c3b457fe632a5eb38ac42590d7f4d9fc · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 595392,
-      "sha256": "c6636777c48782c2ed1e5c90ac4d517579cb493f5ec154911d78ac78f7921816",
+      "bytes": 595005,
+      "sha256": "f7506769a14fa0a13fdbdf56dacaf80b83aeb0bacb16c0430a10e72bb9de227e",
       "ok": true
     },
     {
@@ -859,8 +869,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
       "title": "Release langgraph==1.2.24 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 151501,
-      "sha256": "060e082a785406dc19977f47a363759cca2a1924e3e34f56bd18623eef44299b",
+      "bytes": 151381,
+      "sha256": "3d0a8ff95be45f99cbe1ae072809f138225132ac82e2574ddf460e4aa3d1e76d",
       "ok": true
     },
     {
@@ -872,8 +882,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/8aea1fea7fb4d23344b5c3714ab86694f7744a26/libs/langgraph/langgraph/pregel/_messages.py",
       "title": "langgraph/libs/langgraph/langgraph/pregel/_messages.py at 8aea1fea7fb4d23344b5c3714ab86694f7744a26 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 575602,
-      "sha256": "1198365590d8d75d10c4c0a1ead0de5289d1e2c201fa6e43f6b45799ad6fa90b",
+      "bytes": 575213,
+      "sha256": "a913fc6f634d60ea458daa8def9c1ea4cefc98d52da5cdae1405ceebf922dfe8",
       "ok": true
     },
     {
@@ -885,8 +895,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/8aea1fea7fb4d23344b5c3714ab86694f7744a26/libs/langgraph/tests/test_channels.py",
       "title": "langgraph/libs/langgraph/tests/test_channels.py at 8aea1fea7fb4d23344b5c3714ab86694f7744a26 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 736689,
-      "sha256": "554651876bb899bcda4c70dcdb40e1832f543b7947147aa7c24edc659e7d8b7d",
+      "bytes": 736300,
+      "sha256": "4fde4eae4f58e03e6673691ee901c39bffefba5c7bb88b254174fe5045432b70",
       "ok": true
     },
     {
@@ -898,8 +908,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/releases/tag/v4.83.0",
       "title": "Release v4.83.0 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 212578,
-      "sha256": "a419e6002a5af9fee8c1e2f2b755fdfe06db172b692afe8f765302defe5754f6",
+      "bytes": 212458,
+      "sha256": "3fc3b4bfda91d51d40faa4125d7f3e07c0814c815fd092de9c017d4196eec14e",
       "ok": true
     },
     {
@@ -911,8 +921,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/ai-gateway/src/spend/mod.rs",
       "title": "langfuse/ai-gateway/src/spend/mod.rs at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 520920,
-      "sha256": "6e7748118bdcd0ede3c4014d970858950dd72e03586bb30a435e52cf33d63cf6",
+      "bytes": 520536,
+      "sha256": "6ebc8f2da4dfbfce9ba47802439b1343363b2fd207c3b9e517a415973765373b",
       "ok": true
     },
     {
@@ -924,8 +934,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/server/auth/gatewayApiKeyAuthenticator.ts",
       "title": "langfuse/web/src/features/ai-gateway/server/auth/gatewayApiKeyAuthenticator.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 416260,
-      "sha256": "48b892ffc981c9d2bb2f33fa8faacb7211999f8e0141182e75b389123568e476",
+      "bytes": 415872,
+      "sha256": "805fbafbdd7c5ec137d7d00dce022925904af75067727b185a3b5f1fcdf77519",
       "ok": true
     },
     {
@@ -937,8 +947,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts",
       "title": "langfuse/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 704484,
-      "sha256": "c542af95815bb771fa584acf4fc4c642acc6265e0d8eb1d40e8426a1013e7676",
+      "bytes": 704094,
+      "sha256": "831b6a6f74d3703990acc6783370c9d3f3d4c5fc48d259c083928789cabc2b6d",
       "ok": true
     },
     {
@@ -950,8 +960,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/gatewayIngestionModePolicy.ts",
       "title": "langfuse/web/src/features/ai-gateway/fns/gatewayIngestionModePolicy.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 215648,
-      "sha256": "02d14cb15d6f0d2df3ee6d5cdd1e907e26303962ee362681cd275cbbea4c27d1",
+      "bytes": 215260,
+      "sha256": "8254a55f1ce64c7c13daa7c900992243b8e93fcb3b5e25ce923d4ed04225841b",
       "ok": true
     },
     {
@@ -963,8 +973,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/isGatewayBudgetsPageAvailable.ts",
       "title": "langfuse/web/src/features/ai-gateway/fns/isGatewayBudgetsPageAvailable.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 200863,
-      "sha256": "458f87ee4732d12defc559e39b33d0d86efd238fc5e5b8fa8a412a7686fbce72",
+      "bytes": 200478,
+      "sha256": "b7eb267c2da0e4e96dadc3595ff30cc1ba16695bf487474c157af69fc114c4df",
       "ok": true
     },
     {
@@ -976,8 +986,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/fe82bdc24d3bbaac919b20d8fe8708920a9a81a8/web/src/features/ai-gateway/fns/gatewaySpendLimitWindow.ts",
       "title": "langfuse/web/src/features/ai-gateway/fns/gatewaySpendLimitWindow.ts at fe82bdc24d3bbaac919b20d8fe8708920a9a81a8 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 229481,
-      "sha256": "496bc55982ad260efe0bab98e60a367e3cd84b83f58efd73916f42ff72824213",
+      "bytes": 229088,
+      "sha256": "a488d87c4a8c123cf747013b2dabf1e2ea28e8e7fd027864e774c532736e9946",
       "ok": true
     },
     {
@@ -989,8 +999,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/pull/20377",
       "title": "feat(ai-gateway): add Budgets page with per-user spend budgets by wochinge · Pull Request #20377 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 646074,
-      "sha256": "7158a007733687dce706d24256f8d6c4f999b0c80931d422dbe4f11845f86a1e",
+      "bytes": 647346,
+      "sha256": "efe4a860d2ec9bb867cb5cf8c6cff0d40fcb9bfbed36540af1c429d1892f8c41",
       "ok": true
     },
     {
@@ -1002,8 +1012,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/agent_output.py",
       "title": "openai-agents-python/src/agents/agent_output.py at a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 342849,
-      "sha256": "940ef9b437d995d108781adf4770bb99598b75f4b0da482baa1e8e4ded34863a",
+      "bytes": 342458,
+      "sha256": "a2cbdae8b62829b862c0a8683f7e3e5a28ddd697bf4717506982b5b05f1a598d",
       "ok": true
     },
     {
@@ -1015,8 +1025,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/strict_schema.py",
       "title": "openai-agents-python/src/agents/strict_schema.py at a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 554370,
-      "sha256": "556a4d4f1c874fda2d5b3442c487247468bd507fe61073a9f1048c9524c41920",
+      "bytes": 553977,
+      "sha256": "fbe1362220cf677115f0d9c528a7e7ecf348fc1d6e131a79a3b317adae2ea004",
       "ok": true
     },
     {
@@ -1028,8 +1038,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra",
       "title": "Using GPT-6.2 | OpenAI API",
       "contentType": "text/html",
-      "bytes": 435060,
-      "sha256": "23c85f49ac5a040f1437d31a3d92a15ac8fa072eec52cbb7b7d7c90ea7a8d77b",
+      "bytes": 439056,
+      "sha256": "3273e034f432ffbc79e96b04a2c930b83a6e69b2ceac2356705069f8956da997",
       "ok": true
     },
     {
@@ -1041,8 +1051,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
       "title": "Release langgraph==1.2.25 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 153363,
-      "sha256": "0619cce6de2a5dc752668aa87b18f32fb8386a9783cd38e07abff54b22523c75",
+      "bytes": 153243,
+      "sha256": "e8c3e0dcab25427c1187bd2c78c55c73684094094c83584f0c02e16808c8bc09",
       "ok": true
     },
     {
@@ -1054,8 +1064,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/main.py",
       "title": "langgraph/libs/langgraph/langgraph/pregel/main.py at c8a9bdda08070810f3f138f7d8f86236adc9a3bd · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1111049,
-      "sha256": "842a9b9a4b8ede563f15aa79563595bd1b903d3cc958ca45c6008818391970bb",
+      "bytes": 860587,
+      "sha256": "339a644d8fe3794fa1dbf64b1877caf1710f1b6db135447ab9de0ce0fd5d4ba5",
       "ok": true
     },
     {
@@ -1067,8 +1077,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/c8a9bdda08070810f3f138f7d8f86236adc9a3bd/libs/langgraph/langgraph/pregel/_messages.py",
       "title": "langgraph/libs/langgraph/langgraph/pregel/_messages.py at c8a9bdda08070810f3f138f7d8f86236adc9a3bd · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 650868,
-      "sha256": "e27697f56654c49968ddc81042f7f1c4286b56308a796480aa69bdee3d4528b5",
+      "bytes": 650484,
+      "sha256": "629dcf6d7ca3a4cda29c3b064eae49671a0b40e602d78682745d844c64ade6d2",
       "ok": true
     },
     {
@@ -1080,8 +1090,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/extensions/memory/advanced_sqlite_session.py",
       "title": "openai-agents-python/src/agents/extensions/memory/advanced_sqlite_session.py at a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 933108,
-      "sha256": "154d5b7c50fb6a8b69b81eba59d9c19551a581b2b5e4d01146556931bcb5b5fb",
+      "bytes": 932712,
+      "sha256": "046c35bdfc2eca16c51bab6c45c0588e0a2c8d1a892a9896f3f120b9a531ea38",
       "ok": true
     },
     {
@@ -1093,8 +1103,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
       "title": "Release v0.26.2 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 159310,
-      "sha256": "d327af9223e458a3c30d63401779441c8b8a1c333ce186e2571b6af2f133b814",
+      "bytes": 159143,
+      "sha256": "16030e17ddf6984c371d3205dffeb16dd35c96fa292007b49747c54a4da26b68",
       "ok": true
     },
     {
@@ -1106,8 +1116,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_context.py",
       "title": "openai-agents-python/src/agents/run_context.py at 24c238d28c9910d78d6166a91ddb3cc3c3b2efd0 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 930162,
-      "sha256": "f61588002a6caba8b79b20df2f620472dd2ad35b50368039b563f9e16e088619",
+      "bytes": 929774,
+      "sha256": "1f1c48113a10af2fd976c7bf29ce3cf1a5daf2c28ff6da083ed313549d5362bc",
       "ok": true
     },
     {
@@ -1119,8 +1129,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_state.py",
       "title": "openai-agents-python/src/agents/run_state.py at 24c238d28c9910d78d6166a91ddb3cc3c3b2efd0 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1289769,
-      "sha256": "0775c7da1ff5e13c957fefc2d65d8f6324c61ec5cf4d5145a64e3099f272e2f0",
+      "bytes": 1289363,
+      "sha256": "72e4bf9becc61285cb6b6152d7815a95b83ef35146f4fdd5f4713fb7f221ca6e",
       "ok": true
     },
     {
@@ -1132,8 +1142,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4/src/agents/run_state.py",
       "title": "openai-agents-python/src/agents/run_state.py at a1e3ff23802b4bc707b0fc8ed4b3171edd132bc4 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1270536,
-      "sha256": "044f94565b8345a2769ef1906fa35110d6419a58a9c2cc5e1c642e8655e8a1ca",
+      "bytes": 1270139,
+      "sha256": "a2fa81c194f246ea843a7a767aa289f5ffd96f6254b394ae833f38409177d4c4",
       "ok": true
     },
     {
@@ -1145,8 +1155,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/24c238d28c9910d78d6166a91ddb3cc3c3b2efd0/src/agents/run_config.py",
       "title": "openai-agents-python/src/agents/run_config.py at 24c238d28c9910d78d6166a91ddb3cc3c3b2efd0 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 614311,
-      "sha256": "3ee82a86f2bd4e9d563a3235cd6be46689757b19fb8f4a9e1675532ffa03d90a",
+      "bytes": 613922,
+      "sha256": "5dd38de70f2236520669f7e4c65c477b0b4cb8d8d5ab82c48a06c30d78e38ec0",
       "ok": true
     },
     {
@@ -1158,8 +1168,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/commit/90300af67e75977dcb017be3ad259232a5dcc1d0",
       "title": "Stop queued function tools after input guardrail rejection (#6174) · openai/openai-agents-python@90300af · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 733015,
-      "sha256": "8d2b286398c578bfeb1e4f7322f7f179bc76823d83c14bf402c4f1b362bbe1e1",
+      "bytes": 733458,
+      "sha256": "d84a2dc65946209e989139e9f6bc7e4be1e15477566d97ef3acb17dd95396254",
       "ok": true
     },
     {
@@ -1171,8 +1181,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/blob/ba6c2751173d259cfb4c6f59e8f1424039d2c3c6/python/samples/02-agents/middleware/task_scoped_authority_middleware.py",
       "title": "agent-framework/python/samples/02-agents/middleware/task_scoped_authority_middleware.py at ba6c2751173d259cfb4c6f59e8f1424039d2c3c6 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 346968,
-      "sha256": "6607826334fd6fa257b51c5cb741c976df273090e895bc1147cbd9d922e88f86",
+      "bytes": 345221,
+      "sha256": "3dedbac2755b2735b8aa170a4cdefa8a0c679a0a1e99310c2d0b0ad5006223dc",
       "ok": true
     },
     {
@@ -1184,8 +1194,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/pull/9876",
       "title": "Python: Harden FIDES replay and approval authority by eavanvalkenburg · Pull Request #9876 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 535617,
-      "sha256": "fa25404a12c49d3ee9e687a2b58be66c2fbe5d2acfa4ebbe74154d07eb8bc9c0",
+      "bytes": 536938,
+      "sha256": "2d3a6f0a4744c4617affb3bf93d0f8e1cf347c8369ae4e9de0f96ba7c60f5fe9",
       "ok": true
     },
     {
@@ -1197,8 +1207,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/blob/1f5cf5df0c3820f6b33b5a4eb7e37939a66c5d37/package.json",
       "title": "promptfoo/package.json at 1f5cf5df0c3820f6b33b5a4eb7e37939a66c5d37 · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 404126,
-      "sha256": "592843e2159027b522f7690fec76305e9ea0f2044e344c2f8584d9a228f23cb3",
+      "bytes": 403722,
+      "sha256": "9d9c2b5dc32d605b4c5aa8b12ae81be93ed0259c107f1eea1f1d9ebbf05c509c",
       "ok": true
     },
     {
@@ -1210,8 +1220,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.127.0",
       "title": "Release 0.127.0 · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 163495,
-      "sha256": "f1c86a6c91e1d93d6ba12e746101f194a5c2255598a305b68a090761ae1debd0",
+      "bytes": 163365,
+      "sha256": "c674db2eecb2b9de3ed2a6c4cd17b1d7f4ee1596aed326d44d832d442b7cd2ee",
       "ok": true
     },
     {
@@ -1223,8 +1233,8 @@
       "finalUrl": "https://www.anthropic.com/research/building-strong-safety-evaluations",
       "title": "Building strong safety evaluations \\ Anthropic",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 238939,
-      "sha256": "fd7ced48c2271344d019967fd48d0bec48df4aaf413adc17ad29f52c3a1e6a91",
+      "bytes": 239248,
+      "sha256": "a3a29bb032395378114859e34a1ca838b9db27de3b5f0cf2be80dacd8e43dc90",
       "ok": true
     },
     {
@@ -1236,8 +1246,8 @@
       "finalUrl": "https://www.anthropic.com/research/migrating-api-to-rust",
       "title": "Migrating our Messages API to Rust \\ Anthropic",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 254562,
-      "sha256": "fed97c93b3d0569c83e2f343c1da318e95fa9d32e193e3e99abac003c82b8527",
+      "bytes": 254832,
+      "sha256": "7b91be30750fb2ee275466979d2f5d05481d363440d35bd931a754aae40c7cce",
       "ok": true
     },
     {
@@ -1249,8 +1259,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/ai-gateway/src/providers/mod.rs",
       "title": "langfuse/ai-gateway/src/providers/mod.rs at 669eaaa1fe9087aad30609643b5a7c71511cf769 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 931937,
-      "sha256": "6e789a3f86d0518806e717d091414c27c0670e0aef405fd2b0279e72b3db075c",
+      "bytes": 931548,
+      "sha256": "d32a1dc43ef3277677b36741f5770ce58e8f65a455299d1fc0cc883d63690183",
       "ok": true
     },
     {
@@ -1262,8 +1272,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/ai-gateway/src/guardrails/response.rs",
       "title": "langfuse/ai-gateway/src/guardrails/response.rs at 669eaaa1fe9087aad30609643b5a7c71511cf769 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 774487,
-      "sha256": "d8a0d3f0d820144de8b2bc35d893997a40fedfa422787ab49d917997116cf230",
+      "bytes": 774107,
+      "sha256": "91fc32fae4d384a8937f038e5848b85d29787cae109fcce9fd2490992609ee2b",
       "ok": true
     },
     {
@@ -1275,8 +1285,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/46b95c79b02e31784914583c439747ff7e4c44ed/ai-gateway/src/inference.rs",
       "title": "langfuse/ai-gateway/src/inference.rs at 46b95c79b02e31784914583c439747ff7e4c44ed · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 635605,
-      "sha256": "8ec114e787fd6f3a09aa1e61c99e3f3bbb4c7f41ce58ef630cdf5aebe4594820",
+      "bytes": 635216,
+      "sha256": "d357ca03c1dbeeee2a773921246ce23387b3db2b763048ab63886fb866e2fb99",
       "ok": true
     },
     {
@@ -1288,8 +1298,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/46b95c79b02e31784914583c439747ff7e4c44ed/ai-gateway/src/capture/mod.rs",
       "title": "langfuse/ai-gateway/src/capture/mod.rs at 46b95c79b02e31784914583c439747ff7e4c44ed · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 743611,
-      "sha256": "4f0616aa126d1945e5e230d93f29abc4848ddf1930039c80c0c6b008a8585b14",
+      "bytes": 743237,
+      "sha256": "fbdcfe6bf152802140451c1c34f2ea5b0066cc51e3989ed15fa9744d29b0cce1",
       "ok": true
     },
     {
@@ -1301,8 +1311,8 @@
       "finalUrl": "https://github.com/langgenius/dify/pull/45606",
       "title": "fix(trace): send Langfuse traces over OpenTelemetry by GareArc · Pull Request #45606 · langgenius/dify · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 303717,
-      "sha256": "80e008a34edd6b4631bf3b9d9c74b94ea184c4c955e301a83b019b9ab529e315",
+      "bytes": 304989,
+      "sha256": "c1b98e649fb790d02e6805d0e1ceafc6484d69f555efb235ff757adbb8cef365",
       "ok": true
     },
     {
@@ -1327,8 +1337,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/669eaaa1fe9087aad30609643b5a7c71511cf769/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts",
       "title": "langfuse/web/src/features/ai-gateway/server/spendLimits/gatewaySpendLimitService.ts at 669eaaa1fe9087aad30609643b5a7c71511cf769 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 890754,
-      "sha256": "2b16c8dce079ced16bcd1bccaf0f72030c41b0fc9be13fdb7aa0a6573bcf57bc",
+      "bytes": 890364,
+      "sha256": "7eda21b98fdd18b24339071952c43af8ec0dfdd91bc9e7e22aaebd985d9b62bd",
       "ok": true
     },
     {
@@ -1340,8 +1350,8 @@
       "finalUrl": "https://github.com/langgenius/dify/pull/47079",
       "title": "feat(mcp): run built-in MCP tool calls as the forwarded user by zhangx1n · Pull Request #47079 · langgenius/dify · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 431380,
-      "sha256": "d6564ed4f9a9c78f8794412ec5eaed84d9f07cdabf185fe3b2dff400a102c07a",
+      "bytes": 432647,
+      "sha256": "f7289985f05429a789e7adaf48c94915e392c48c70cb3197641bbec5b2cebac5",
       "ok": true
     },
     {
@@ -1353,8 +1363,8 @@
       "finalUrl": "https://github.com/langgenius/dify/blob/675b6da2c933605a1a103350178f8af1ec876a04/api/controllers/mcp/mcp.py",
       "title": "dify/api/controllers/mcp/mcp.py at 675b6da2c933605a1a103350178f8af1ec876a04 · langgenius/dify · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 658144,
-      "sha256": "e84fe1fa100247a13fe7e4753016095f33f01173df0a1ff4c2a8c471f3bcc0f3",
+      "bytes": 657756,
+      "sha256": "8febde362dca07f88dc62842e8b27ce2b0714b3e38edf6d39e06b32d2e7df7a2",
       "ok": true
     },
     {
@@ -1366,8 +1376,8 @@
       "finalUrl": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
       "title": "Deprecated Features - Model Context Protocol",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 151594,
-      "sha256": "70bd9866c2be7d0b369b69faba0ad45e3754adc09a563b9f0b44a11d286689fb",
+      "bytes": 151730,
+      "sha256": "b52b4be78535f271c39aa3ba899a0c9081ede21fb633d0ea0dcde1bb62bfe92b",
       "ok": true
     },
     {
@@ -1379,8 +1389,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.3",
       "title": "Release OpenAI Agents SDK v1.0.0-alpha.3 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 158631,
-      "sha256": "a029e4b69518a239123d22c72dc893c7b247e14cc229302832757447aa0ccea7",
+      "bytes": 158503,
+      "sha256": "7b8023fc0745dcc53d4b3d35d4db41504bfa49be863fa4ee278f6cda1b45aa4a",
       "ok": true
     },
     {
@@ -1392,8 +1402,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.4",
       "title": "Release OpenAI Agents SDK v1.0.0-alpha.4 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 160664,
-      "sha256": "3988819adfb7e6e73c99efbb955e2ca678f748cf1bb0cd7feebcb606790e03fd",
+      "bytes": 160541,
+      "sha256": "cd2d0d70d59bed7d53be9016d8f1a5e7a90a8ae50cb9e82f1d71f902dadad9d2",
       "ok": true
     },
     {
@@ -1405,8 +1415,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/src/openai_agents/__init__.py",
       "title": "openai-agents-python/src/openai_agents/__init__.py at 0bfd1ec276920954d7c3ec41ff08467c45fec8b9 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 184744,
-      "sha256": "b8f783d42bbe7b3f7f2968a6e99faf3686434c761ae92fcc14cf03cc336b4160",
+      "bytes": 184357,
+      "sha256": "49f8e2337fe1dd56e398a6b69f420dd568e8389d2d88ae8bf2bbf857a881922d",
       "ok": true
     },
     {
@@ -1418,8 +1428,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/src/openai_agents/codex/engine.py",
       "title": "openai-agents-python/src/openai_agents/codex/engine.py at 0bfd1ec276920954d7c3ec41ff08467c45fec8b9 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 648202,
-      "sha256": "53e67a6a710f5f42b0bce9420ea0ee4a02a1bbe718a24a5ae085712c26f0f027",
+      "bytes": 647814,
+      "sha256": "cf0fa0bb9a06923e3db23ed0a13c2a37d922cc937bb979bc74469dbd97215668",
       "ok": true
     },
     {
@@ -1431,8 +1441,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/0bfd1ec276920954d7c3ec41ff08467c45fec8b9/MIGRATION.md",
       "title": "openai-agents-python/MIGRATION.md at 0bfd1ec276920954d7c3ec41ff08467c45fec8b9 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 240843,
-      "sha256": "91cffaf9ebbd4998e691953aa276c30d68c9036123b1b07d15fd36c199145376",
+      "bytes": 240465,
+      "sha256": "4008222071482caed063d81df0ef055a41a99d62254f01091b121ebcd9371ec4",
       "ok": true
     },
     {
@@ -1444,8 +1454,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/pull/9728",
       "title": "fix(langgraph,prebuilt): give Send-dispatched tool calls the same state as an edge by eliornl · Pull Request #9728 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 283582,
-      "sha256": "1f56d745b199e593d3c6e95072e6c02414b498743ade0f873835ab3a89a46d6b",
+      "bytes": 284859,
+      "sha256": "e7464a4bb7b59166dbaa6e31e6d8da86458362b9c217aa59bf70b07f792be04f",
       "ok": true
     },
     {
@@ -1457,8 +1467,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/pull/9730",
       "title": "fix(prebuilt): make wrap_tool_call state overrides reach the tool by eliornl · Pull Request #9730 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 227262,
-      "sha256": "d22510793ffe45f0db6c4d757e32ae732368fb1c4dc1b07f73439335d10cbf07",
+      "bytes": 228529,
+      "sha256": "3eabcb5138cf39d084a756c57ee167d0e4c81b3dd69e2e91f8b3f6d445a0010e",
       "ok": true
     },
     {
@@ -1470,8 +1480,8 @@
       "finalUrl": "https://www.anthropic.com/research/components-of-agent-memory",
       "title": "The components of agent memory \\ Anthropic",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 252567,
-      "sha256": "5090bbf7ada46755e330d2f2ca1543e1153f7ed858859cd8f621f43fc899c8f3",
+      "bytes": 252833,
+      "sha256": "46ed90fe7d327a91e5d17016de54813c15491b31f50b0cffbf27ac1ad19c0c06",
       "ok": true
     },
     {
@@ -1483,8 +1493,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/web/src/ee/features/public-sharing/server/publicSharing.ts",
       "title": "langfuse/web/src/ee/features/public-sharing/server/publicSharing.ts at 9eea2e60a1222936d78a28a0f0b2cafe690fc2a5 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 214806,
-      "sha256": "465be5df1154b44e9e9d279dc35d45afe1c076de6ebb640731b254536bddeb87",
+      "bytes": 214425,
+      "sha256": "0c75e0655a06eef94fead294864c3df8544d9bf99d1db503b19fe1236841a9ff",
       "ok": true
     },
     {
@@ -1496,8 +1506,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/9eea2e60a1222936d78a28a0f0b2cafe690fc2a5/packages/shared/src/features/entitlements/entitlements.ts",
       "title": "langfuse/packages/shared/src/features/entitlements/entitlements.ts at 9eea2e60a1222936d78a28a0f0b2cafe690fc2a5 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 303829,
-      "sha256": "f704c6de45c4d086c40bcafedf53d506d53cfd46c9f6b3ecdfcc977bef3a9aaf",
+      "bytes": 303448,
+      "sha256": "66c63695bff3fdfb5dcdb95960a3eaccac2c2c8686d9fc75238314af387937d4",
       "ok": true
     },
     {
@@ -1510,7 +1520,7 @@
       "title": "Assertions and Metrics - LLM Output Validation | Promptfoo",
       "contentType": "text/html; charset=utf-8",
       "bytes": 187665,
-      "sha256": "4e9a026fe600c7c351cce8d2a12c483521932c919708b4365fc26ebb405f86cc",
+      "sha256": "69ebd0b3afd7790093c57acf8bdc26f8d2ce8dc3140385e6194b1633fba8095f",
       "ok": true
     },
     {
@@ -1522,8 +1532,8 @@
       "finalUrl": "https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/api_key_settings/methods/update",
       "title": "Update organization API key settings | OpenAI API Reference",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 594167,
-      "sha256": "6de77fc944a0233917fc909d8ef5b4a235c5c554ce0d6e74156f2554c1cddc9b",
+      "bytes": 594152,
+      "sha256": "163d64b06d8e8de5b0f81ebccbf327fbada7ce5be6737947ee40d81d900c83f5",
       "ok": true
     },
     {
@@ -1536,7 +1546,7 @@
       "title": "Update organization service tier settings | OpenAI API Reference",
       "contentType": "text/html; charset=utf-8",
       "bytes": 591736,
-      "sha256": "24fc50eafd6d92a79718065c23aeeb8e64af0b4d9bc14634a5b47feaaa45c28f",
+      "sha256": "732eaa27b9438533b1660519e628633a8095850ef3f0688dc2f149130ca84589",
       "ok": true
     },
     {
@@ -1561,8 +1571,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
       "title": "Release v0.27.0 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 176178,
-      "sha256": "5307289535fd165b09c97b9da127be3e7f2241ba12748d55389ab81d4260aa46",
+      "bytes": 176050,
+      "sha256": "5387ec88a08f28a99eafa0c6045c2928e7543397b16f97f2470d8e19757af9b4",
       "ok": true
     },
     {
@@ -1574,8 +1584,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f/docs/sessions/index.md",
       "title": "openai-agents-python/docs/sessions/index.md at 3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 545989,
-      "sha256": "11707ff527a92591fa6f6096ecb3b7cdfec74c6f65f1729537c8542f1d2893b9",
+      "bytes": 545590,
+      "sha256": "f073c819496d2277b1cdb240069bda42b199f6c7f262a83eddac52b52c1a1f8c",
       "ok": true
     },
     {
@@ -1587,8 +1597,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f/src/agents/tracing/processor_interface.py",
       "title": "openai-agents-python/src/agents/tracing/processor_interface.py at 3da5edaaaf56f0725f5f7f9eb8a87ccd9b99766f · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 268659,
-      "sha256": "dbdc74849bf29389ab05d9193d22c70b56c15369367eb624b370a26b4e41712a",
+      "bytes": 268267,
+      "sha256": "b18600ffe7ed93bf2d32f0b7692154cd483046bd6431e6bc2f6711c22f9f99e2",
       "ok": true
     },
     {
@@ -1600,8 +1610,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/releases/tag/v4.94.0",
       "title": "Release v4.94.0 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 181763,
-      "sha256": "7aa7eb7effe37c4977fa6a6d7138eb6a7778612b9140bfe4d40cc7b7bdf9931b",
+      "bytes": 181638,
+      "sha256": "750fa5d9a36cecfc699b25ad1ffea58eefc5a872fec7543f1d2a822bb45e75b3",
       "ok": true
     },
     {
@@ -1613,8 +1623,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/ai-gateway/server/modelAccess/gatewayModelAccessPolicyService.ts",
       "title": "langfuse/web/src/features/ai-gateway/server/modelAccess/gatewayModelAccessPolicyService.ts at bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 579199,
-      "sha256": "3dcd268adc9735d6bcd78b8dd92b1c40385a125323bc807604075d9e260480cb",
+      "bytes": 470326,
+      "sha256": "29c0eb0c1318275c5026fa4b53223d37e713e8804a75096162ad2b0531d0fb0c",
       "ok": true
     },
     {
@@ -1626,8 +1636,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/ai-gateway/fns/compileGatewayModelAccessPolicies.ts",
       "title": "langfuse/web/src/features/ai-gateway/fns/compileGatewayModelAccessPolicies.ts at bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 335399,
-      "sha256": "d7985eb59d9e52afc6d4c175ad51ca76d0142e08f41448c45729ca2f278ee96a",
+      "bytes": 335023,
+      "sha256": "e5ad09470d826a3565ad418617f02c37742fa165ab3aa9fe6c0ebb024e16a48d",
       "ok": true
     },
     {
@@ -1639,8 +1649,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/features/ai-gateway/server/auth/gatewayApiKeyAuthenticator.ts",
       "title": "langfuse/web/src/features/ai-gateway/server/auth/gatewayApiKeyAuthenticator.ts at bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 507236,
-      "sha256": "44800a1ee354f5051021d0c1cd95ec9c8b6fc9d31fd7c994d49cdc10b0c6bec0",
+      "bytes": 506847,
+      "sha256": "70b1a464efd491fd97211d2d023b176e94f2574ccbfea540f4e4741133862a7e",
       "ok": true
     },
     {
@@ -1652,8 +1662,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9/web/src/__tests__/server/ai-gateway-model-access-policies.servertest.ts",
       "title": "langfuse/web/src/__tests__/server/ai-gateway-model-access-policies.servertest.ts at bbe595ec7c819710bf4e6430ee839fdfa8eaf3b9 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 646841,
-      "sha256": "19077327ca4a575af75fa465df81ed2b358c0c4ef1148232afc9090365497adc",
+      "bytes": 646450,
+      "sha256": "3bb77dc293a0d6914c39f9753f58a271132a15e940f4799fae07333fec1d017b",
       "ok": true
     },
     {
@@ -1665,8 +1675,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/releases/tag/python-1.26.0",
       "title": "Release python-1.26.0 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 175123,
-      "sha256": "2fa3965058fe8f569d3b39988651b73c4d373366a73a972ee65bed226877bcf1",
+      "bytes": 174998,
+      "sha256": "e0248c5c38bab0d448fb42ef26803b9446763e825968a869c1e293f4f284a122",
       "ok": true
     },
     {
@@ -1678,8 +1688,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/changelog.md",
       "title": "",
       "contentType": "text/markdown; charset=utf-8",
-      "bytes": 96924,
-      "sha256": "056ee4c27315ddba8ef9af282796470d946d7b241beafa5cd3af0d4b4d463f37",
+      "bytes": 112696,
+      "sha256": "24f342030dd0e7a6353b5c9eb0c973e1cf4a280b47ccba3a6025709de250c284",
       "ok": true
     },
     {
@@ -1717,8 +1727,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.3",
       "title": "Release langgraph==1.3.3 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 153728,
-      "sha256": "3473766ad8ff3047e96d8da97271b6e6ad5ed4ed6d29c5a6fbea6a6c2b581358",
+      "bytes": 153602,
+      "sha256": "b28e27458e4653739ebcf18b930165b7fa3ec27157c237e3cc1d345906cb6760",
       "ok": true
     },
     {
@@ -1730,8 +1740,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/pregel/main.py",
       "title": "langgraph/libs/langgraph/langgraph/pregel/main.py at 288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1111553,
-      "sha256": "5a5ab235dd36bfc10415c743d842cb0ae8434d1f2cd795dd4495eed7cdef9f53",
+      "bytes": 1111169,
+      "sha256": "61af05584a5a24f4638eb43e65783be84623e15a62dbc7f5ba58588b137cecec",
       "ok": true
     },
     {
@@ -1743,8 +1753,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.17",
       "title": "Release langgraph-sdk==0.4.17 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 152574,
-      "sha256": "16db1c92d5c0e473a80480f3741b37ea07aa341d868cfa2d9da73db8bef377f8",
+      "bytes": 152410,
+      "sha256": "39fa389a1c11e7e38e61659fd5cf06ddcf29d77d8fd58db207d26bf2f4a6232e",
       "ok": true
     },
     {
@@ -1756,8 +1766,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/sdk-py/langgraph_sdk/_sync/threads.py",
       "title": "langgraph/libs/sdk-py/langgraph_sdk/_sync/threads.py at 288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 673037,
-      "sha256": "6b72c01e171e217eb6e08774c76edf46be6d3f62b1f447a6fbefb77339141912",
+      "bytes": 672653,
+      "sha256": "2692b4d75fb4a9fa3c7b7f2fd3748425701c357b56d0d497eb11f354f9c22cf5",
       "ok": true
     },
     {
@@ -1782,8 +1792,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/releases/tag/0.128.0",
       "title": "Release 0.128.0 · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 252647,
-      "sha256": "4d743ecf11394ee7c9b1be5527ea65d334418713ae4da6008694c79ea4c3d28b",
+      "bytes": 252521,
+      "sha256": "6424320451c753368f19d8a09a15aaaa0dd3ebe2c73cbeb5dd87293a2f046a4a",
       "ok": true
     },
     {
@@ -1795,8 +1805,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/pull/12976/files",
       "title": "fix(eval): resolve configured graders after the beforeEach hook by mldangelo · Pull Request #12976 · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 320112,
-      "sha256": "edcae9b18910a72ff5ae31c64ee33f85094c8bf60d6f87fb9336bcdb440041b2",
+      "bytes": 320157,
+      "sha256": "4b0019800e3d0e4065a08fae50a330317aafbb6b51994c5b680aaf75cc30e4b6",
       "ok": true
     },
     {
@@ -1808,8 +1818,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/blob/b6605ddad940b7768fcfae9a18258ca550fbaf2a/src/evaluator/engine.ts",
       "title": "promptfoo/src/evaluator/engine.ts at b6605ddad940b7768fcfae9a18258ca550fbaf2a · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1284185,
-      "sha256": "32aae144617e5a3616447797114bcab43cb0579a755285a9bc767190d05bc502",
+      "bytes": 1283786,
+      "sha256": "6e06f1934a775148bfeff3af9944d93771abfadcac9b36ef1b9d6d77121d9c9c",
       "ok": true
     },
     {
@@ -1821,8 +1831,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/blob/b6605ddad940b7768fcfae9a18258ca550fbaf2a/src/util/gradingProvider.ts",
       "title": "promptfoo/src/util/gradingProvider.ts at b6605ddad940b7768fcfae9a18258ca550fbaf2a · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 274946,
-      "sha256": "452c0a31eddd1f0a9839c0785423f1c73db5a8ed298fbe97d8243d6e19db2ee9",
+      "bytes": 274556,
+      "sha256": "17195d7263cc4d564dcf0d9ca5cbc7abb8024fcb716306081a55be1c2278864a",
       "ok": true
     },
     {
@@ -1834,8 +1844,8 @@
       "finalUrl": "https://github.com/langgenius/dify/releases/tag/1.21.0",
       "title": "Release v1.21.0 · langgenius/dify · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 202324,
-      "sha256": "a308646175038bebc881f13d62f88e9a55d2626f2c86742bf32574d72d742942",
+      "bytes": 202204,
+      "sha256": "33351b20dac6d7391c1d92da9fd2fbe74c618ab70f1775ccd72a0529b6598738",
       "ok": true
     },
     {
@@ -1847,8 +1857,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/blob/b6605ddad940b7768fcfae9a18258ca550fbaf2a/src/types/providers.ts",
       "title": "promptfoo/src/types/providers.ts at b6605ddad940b7768fcfae9a18258ca550fbaf2a · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 359569,
-      "sha256": "210ac49ced90db82eed3bdf1fd23b9840d42fa31609019231f88ade2c8464f42",
+      "bytes": 359174,
+      "sha256": "14b532a890ffb012721ec067bd623d6c7f972f8c8476d780e042dcb3dec94cac",
       "ok": true
     },
     {
@@ -1860,8 +1870,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/pull/10139",
       "title": "fix(langgraph): stop an async run once one of its saves has failed by eliornl · Pull Request #10139 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 261146,
-      "sha256": "42319959565ff174f2ebb6e51d83948584494019ffdce64fbfac12bb01349c81",
+      "bytes": 267214,
+      "sha256": "5c84fdba9dce74550ae95af5ac846a1d6f3843909dc3701bea28680842c2a490",
       "ok": true
     },
     {
@@ -1873,8 +1883,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/libs/langgraph/langgraph/pregel/_loop.py",
       "title": "langgraph/libs/langgraph/langgraph/pregel/_loop.py at 288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 935459,
-      "sha256": "89f286c5cb6664958d196d1973331fb0b2a66b003e30551864a7cb92a0554ed7",
+      "bytes": 935104,
+      "sha256": "5a962d41f3a1450b0a962a311157d667749defd0009ef881e2c710f9d929b0d1",
       "ok": true
     },
     {
@@ -1886,8 +1896,8 @@
       "finalUrl": "https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events/methods/create",
       "title": "Create agent session input events | OpenAI API Reference",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 700983,
-      "sha256": "99741fa1cb5f587c5d77a0f2542450bf930e8ef33a2d82fb96cbcf95815dc759",
+      "bytes": 700968,
+      "sha256": "dc6b91a48f4d404ccc481568cb7876786e6dad287b83cdcddfa03229503dc604",
       "ok": true
     },
     {
@@ -1900,7 +1910,7 @@
       "title": "Agents streaming events | OpenAI API Reference",
       "contentType": "text/html; charset=utf-8",
       "bytes": 1380814,
-      "sha256": "c3dc62d1137a5de69741763c663f1cb248795aad9929a68e020506929268e2f0",
+      "sha256": "00a356a760112a207236cfe98c51174ac7ec7024feca712b01abec0a3475b958",
       "ok": true
     },
     {
@@ -1912,8 +1922,8 @@
       "finalUrl": "https://developers.openai.com/api/docs/deprecations.md",
       "title": "",
       "contentType": "text/markdown; charset=utf-8",
-      "bytes": 71658,
-      "sha256": "85f76c83180d03ee0c6d2c281556793947a9a1098d6304d71f96415c6649b1a8",
+      "bytes": 72825,
+      "sha256": "d9477b42ab042273cd0858d244334b8bbff9ad12f014c39b851a16bd45346573",
       "ok": true
     },
     {
@@ -1925,8 +1935,8 @@
       "finalUrl": "https://developers.openai.com/api/reference/resources/models/methods/list",
       "title": "List models | OpenAI API Reference",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 582172,
-      "sha256": "2e011c685dba7fec460df2d4aad29f0ffbb3578251e676b685f919700801e8c0",
+      "bytes": 593991,
+      "sha256": "fb546731516f3cb23871537651f4491a5c6a7a0c4121c2cdf31755f717422ee3",
       "ok": true
     },
     {
@@ -1939,7 +1949,7 @@
       "title": "Test Organization Webhook Endpoint | OpenAI API Reference",
       "contentType": "text/html; charset=utf-8",
       "bytes": 585189,
-      "sha256": "34ff321e1c1a7e14fbc89569e23100ead9bc736c13cc4df8ccded6d3d035105a",
+      "sha256": "c0abfbcf68efb81e26526130f41ebdb68d41adedb174e6b8bcd7600450058cd5",
       "ok": true
     },
     {
@@ -1964,8 +1974,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.4",
       "title": "Release langgraph==1.3.4 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 152376,
-      "sha256": "f9e468db6b1820477c0dca62452178c720540df11585ee64d59281f57485f795",
+      "bytes": 152246,
+      "sha256": "9b317efa6773d641b5fbacfde9f904e421e3590e80ac9d48cb710a6fdf7d8f05",
       "ok": true
     },
     {
@@ -1977,8 +1987,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/7e673f6171dc7550f0b357f24ac5dcb645ed4c62/libs/langgraph/langgraph/pregel/main.py",
       "title": "langgraph/libs/langgraph/langgraph/pregel/main.py at 7e673f6171dc7550f0b357f24ac5dcb645ed4c62 · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1114040,
-      "sha256": "2abf154570cd8b49fb252cdbb140d633fe17eb75b7be458585c7c9240662e309",
+      "bytes": 1113651,
+      "sha256": "1f54f9c552d455b0685f65d016fdaf3a2572f8c3004addb97914440fa114b02f",
       "ok": true
     },
     {
@@ -1990,8 +2000,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0",
       "title": "Release python-1.28.0 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 159172,
-      "sha256": "2a0102af21cfb6987d396ae80d6fa1a85e3bb27502642c92245142fb95aba088",
+      "bytes": 159042,
+      "sha256": "9b96a57bf0f7a2d579c5060c68185336f56858f66209cf880bf6dbef8edc4906",
       "ok": true
     },
     {
@@ -2003,8 +2013,112 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/blob/6d73938f84f1e5ad0fee6fa404bee2e3956fdd35/python/packages/core/tests/core/test_function_invocation_recovery.py",
       "title": "agent-framework/python/packages/core/tests/core/test_function_invocation_recovery.py at 6d73938f84f1e5ad0fee6fa404bee2e3956fdd35 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1007512,
-      "sha256": "5802aaf095ab133fdf0a21ba640516d415e357b2b533dceeb259364c49c2df04",
+      "bytes": 1007136,
+      "sha256": "137c598da13f4b7bd74779aab866a822723aabbdece4acb67a298f014c8d273b",
+      "ok": true
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
+      "usedBy": [
+        "openai-live-12-model"
+      ],
+      "httpStatus": 200,
+      "finalUrl": "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
+      "title": "",
+      "contentType": "text/markdown; charset=utf-8",
+      "bytes": 1661,
+      "sha256": "5e97c7865cbabc05abfdb27eac595db243a73bcb771b7c37b083e9478f826de0",
+      "ok": true
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/voice-webrtc?api=live#share-video",
+      "usedBy": [
+        "openai-live-webrtc-video"
+      ],
+      "httpStatus": 200,
+      "finalUrl": "https://developers.openai.com/api/docs/guides/voice-webrtc?api=live#share-video",
+      "title": "WebRTC | OpenAI API",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 1013815,
+      "sha256": "a9c9db997310a60db540cc9f276ed6f9dca04ff23f0f9174f5d27078aa46b7b3",
+      "ok": true
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/live-delegation.md",
+      "usedBy": [
+        "openai-live-delegation-media"
+      ],
+      "httpStatus": 200,
+      "finalUrl": "https://developers.openai.com/api/docs/guides/live-delegation.md",
+      "title": "",
+      "contentType": "text/markdown; charset=utf-8",
+      "bytes": 61228,
+      "sha256": "da14dfe90fe4f006c7f63e0df23fbf4f718b46a6dd80c2921f04b0a4eb1a1318",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+      "usedBy": [
+        "sdk-028-release"
+      ],
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+      "title": "Release v0.28.0 · openai/openai-agents-python · GitHub",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 186031,
+      "sha256": "373683477b37562ea3aee8aa5ada874fddd7954a2490b8260eb0a0def385ff53",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/openai/openai-agents-python/pull/6658",
+      "usedBy": [
+        "sdk-028-mcp-renewal"
+      ],
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/pull/6658",
+      "title": "feat(mcp): add opt-in renewal for expired Streamable HTTP sessions by seratch · Pull Request #6658 · openai/openai-agents-python · GitHub",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 370914,
+      "sha256": "1f3ae8c7ec21faa38177f9d30ff3ef5e5bb705d311df07fed326c3d2804ef2cf",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/openai/openai-agents-python/blob/bc66eb31a815c818e1b5c22a712114dfd0e725a2/tests/mcp/test_streamable_http_session_recovery.py",
+      "usedBy": [
+        "sdk-028-mcp-renewal-tests"
+      ],
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/bc66eb31a815c818e1b5c22a712114dfd0e725a2/tests/mcp/test_streamable_http_session_recovery.py",
+      "title": "openai-agents-python/tests/mcp/test_streamable_http_session_recovery.py at bc66eb31a815c818e1b5c22a712114dfd0e725a2 · openai/openai-agents-python · GitHub",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 927809,
+      "sha256": "b3b68c23eb4ffc43e67df96a98de5351da39668634a3b1fee42219fbbeb7d6c4",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+      "usedBy": [
+        "sdk-alpha7-release"
+      ],
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
+      "title": "Release OpenAI Agents SDK v1.0.0-alpha.7 · openai/openai-agents-python · GitHub",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 185400,
+      "sha256": "cf1bd98712b4816375e2682c5a9693c0e48884953e1fdd1a8612ebbebe98f930",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/openai/openai-agents-python/blob/cd4bbb420976627d2b9a59a1a35636b148581493/src/openai_agents/codex/extensions/mcp.py",
+      "usedBy": [
+        "sdk-alpha7-mcp-output-source"
+      ],
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/cd4bbb420976627d2b9a59a1a35636b148581493/src/openai_agents/codex/extensions/mcp.py",
+      "title": "openai-agents-python/src/openai_agents/codex/extensions/mcp.py at cd4bbb420976627d2b9a59a1a35636b148581493 · openai/openai-agents-python · GitHub",
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 550173,
+      "sha256": "951b626e0a0e3caac3682681fb96bdace2ed6775007ccb9584897feee0758e90",
       "ok": true
     },
     {
@@ -2016,8 +2130,8 @@
       "finalUrl": "https://github.com/microsoft/ai-agents-for-beginners/tree/4bcf574c06d3deb7d93566c0b69d40df1a3d1979",
       "title": "GitHub - microsoft/ai-agents-for-beginners at 4bcf574c06d3deb7d93566c0b69d40df1a3d1979 · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 449550,
-      "sha256": "7a92088080c500d59b93ee03f9f3477781c6c2f74d6a85684ad60f094b2ce246",
+      "bytes": 449174,
+      "sha256": "45c9d4c16de1a1bee9d2dccdbdbbf2d5be84dcb6672f776b8348ea89bb0ff224",
       "ok": true
     },
     {
@@ -2030,8 +2144,8 @@
       "finalUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/4bcf574c06d3deb7d93566c0b69d40df1a3d1979/README.md",
       "title": "ai-agents-for-beginners/README.md at 4bcf574c06d3deb7d93566c0b69d40df1a3d1979 · microsoft/ai-agents-for-beginners · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 353173,
-      "sha256": "4299ba0e1a9178bc9b544d32b6abfaecc66655033242a4c80e3da741eab26f72",
+      "bytes": 352818,
+      "sha256": "0763da822402a921793dec98935e63e6c68ea0b883d967f61d2f4e8ed90ca741",
       "ok": true
     },
     {
@@ -2043,8 +2157,8 @@
       "finalUrl": "https://github.com/microsoft/ai-agents-for-beginners/blob/4bcf574c06d3deb7d93566c0b69d40df1a3d1979/LICENSE",
       "title": "ai-agents-for-beginners/LICENSE at 4bcf574c06d3deb7d93566c0b69d40df1a3d1979 · microsoft/ai-agents-for-beginners · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 182563,
-      "sha256": "b65933c026449c55012e2f161143a083d977da6a2effea4b3ff7bb458d692a57",
+      "bytes": 182179,
+      "sha256": "196c4a71c870edf2f02fc0816a3e88b083880b58172e0bd53722a95940db623a",
       "ok": true
     },
     {
@@ -2056,8 +2170,8 @@
       "finalUrl": "https://github.com/microsoft/ai-agents-for-beginners/tree/4bcf574c06d3deb7d93566c0b69d40df1a3d1979/00-course-setup/",
       "title": "ai-agents-for-beginners/00-course-setup at 4bcf574c06d3deb7d93566c0b69d40df1a3d1979 · microsoft/ai-agents-for-beginners · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 325587,
-      "sha256": "7d3c306a2d5941af492ea45192c1ef0f745a2f4b76a0d264b8a8000c076b304e",
+      "bytes": 325209,
+      "sha256": "c4874cf683ced1c11190e1dbeb2dda02d4f420aff2e3dfa0078cac110080edab",
       "ok": true
     },
     {
@@ -2069,8 +2183,8 @@
       "finalUrl": "https://github.com/microsoft/ai-agents-for-beginners/tree/4bcf574c06d3deb7d93566c0b69d40df1a3d1979/04-tool-use/",
       "title": "ai-agents-for-beginners/04-tool-use at 4bcf574c06d3deb7d93566c0b69d40df1a3d1979 · microsoft/ai-agents-for-beginners · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 313613,
-      "sha256": "bebd0ad2e14c58acaab6812c6c9a0efc43311f090083d49ff16d21df2e9c8fc4",
+      "bytes": 313236,
+      "sha256": "49ac9b6099d337ccb7a100a44a69212b3b111089538a974de9d6853edbe5ded1",
       "ok": true
     },
     {
@@ -2082,8 +2196,8 @@
       "finalUrl": "https://github.com/microsoft/ai-agents-for-beginners/tree/4bcf574c06d3deb7d93566c0b69d40df1a3d1979/05-agentic-rag/",
       "title": "ai-agents-for-beginners/05-agentic-rag at 4bcf574c06d3deb7d93566c0b69d40df1a3d1979 · microsoft/ai-agents-for-beginners · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 254537,
-      "sha256": "726fe7833b329a3eb6de41f141457964707adfc21c5f41e91722c1b7ec2ce46e",
+      "bytes": 254155,
+      "sha256": "02528a65cad34c90353a2065726544d1b979144508c89d84c9738ab9d5511080",
       "ok": true
     },
     {
@@ -2095,8 +2209,8 @@
       "finalUrl": "https://github.com/huggingface/agents-course/tree/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f",
       "title": "GitHub - huggingface/agents-course at 9b3d6b3887bc489510da0239d4c1bc1ee23fd40f · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 241737,
-      "sha256": "b46b11c57cf14836185176655f157c73ba47018dfde92aaa5385399310342a97",
+      "bytes": 241350,
+      "sha256": "e49b4b13f7b0e399bf7bc73f1925a2e7340b53b5f1efd2020a04078fdc7c823a",
       "ok": true
     },
     {
@@ -2109,8 +2223,8 @@
       "finalUrl": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/README.md",
       "title": "agents-course/README.md at 9b3d6b3887bc489510da0239d4c1bc1ee23fd40f · huggingface/agents-course · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 212242,
-      "sha256": "4dde0c3e7e52848e1b626e01fdf28967bdffe8d381b07c215c649e820a792afa",
+      "bytes": 211861,
+      "sha256": "4fe69aefcbce601ec6002e1bd737528d7d7fc745e0647243e93a5234fc63fe91",
       "ok": true
     },
     {
@@ -2122,8 +2236,8 @@
       "finalUrl": "https://github.com/huggingface/agents-course/blob/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/LICENSE",
       "title": "agents-course/LICENSE at 9b3d6b3887bc489510da0239d4c1bc1ee23fd40f · huggingface/agents-course · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 326774,
-      "sha256": "e16881e9fa2afe921ed22190c37f7ad6c1cdb6028320b8b727b6f718e87b8bb7",
+      "bytes": 326387,
+      "sha256": "05f6b2a27fa8dc85440e4882f35dc49f2f4e5c159f11b9a57dfb97f678375778",
       "ok": true
     },
     {
@@ -2135,8 +2249,8 @@
       "finalUrl": "https://github.com/huggingface/agents-course/tree/9b3d6b3887bc489510da0239d4c1bc1ee23fd40f/units/",
       "title": "agents-course/units at 9b3d6b3887bc489510da0239d4c1bc1ee23fd40f · huggingface/agents-course · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 176419,
-      "sha256": "2ee5baf6c02cee21d6cb48b2b8168adecdd3d8aa1097ef5754fe2b6fe06bb4e5",
+      "bytes": 176040,
+      "sha256": "130f49a02a6521558d6692c56087855b516dfee6c66cfedad5b1e8cf1a8fe823",
       "ok": true
     },
     {
@@ -2148,8 +2262,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/tree/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775",
       "title": "GitHub - openai/openai-agents-python at 64fbde5d02b42ae5f9db668eb0184cdb3fc9d775 · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 343972,
-      "sha256": "56b1e983c2f8198a495de5773cfb5e4f0e0fb3fac40447afdaef1541e9480fce",
+      "bytes": 343596,
+      "sha256": "60d6a8a8252de305caca0ef893a916eecfab8eb7e863f530d26c64a7af61e2ac",
       "ok": true
     },
     {
@@ -2161,8 +2275,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/README.md",
       "title": "openai-agents-python/README.md at 64fbde5d02b42ae5f9db668eb0184cdb3fc9d775 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 271137,
-      "sha256": "be975dccd61ccf0c87834427bccf135b2ccb7168521c1c784a1b8c0b954a2ac1",
+      "bytes": 270770,
+      "sha256": "e74cf0641429a3b1f85849c83832ff453ebd4580c51ae79100bcc4c6aba485fd",
       "ok": true
     },
     {
@@ -2174,8 +2288,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/LICENSE",
       "title": "openai-agents-python/LICENSE at 64fbde5d02b42ae5f9db668eb0184cdb3fc9d775 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 179963,
-      "sha256": "0747b6a7e2e8ef4c826bf5f0da8cdb0f66030382b5ac8c3392bbb2033362b388",
+      "bytes": 179571,
+      "sha256": "93ce30ee564b0401feb6d275858808661f789abbec93f0f1e48964d670bd85da",
       "ok": true
     },
     {
@@ -2188,8 +2302,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/src/agents/run.py",
       "title": "openai-agents-python/src/agents/run.py at 64fbde5d02b42ae5f9db668eb0184cdb3fc9d775 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 974439,
-      "sha256": "ef8ef45b1a303b460d548649c6e0f43421b003c2a72043e26f8370e0ca9f6f5f",
+      "bytes": 974060,
+      "sha256": "46ca84da5069c7063ff8603683e8d13767396e21c2dc85450c7be0315bd05170",
       "ok": true
     },
     {
@@ -2202,8 +2316,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/blob/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/src/agents/tool.py",
       "title": "openai-agents-python/src/agents/tool.py at 64fbde5d02b42ae5f9db668eb0184cdb3fc9d775 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1106543,
-      "sha256": "18067c53efed658b241901de07e8612331302b5d8d933f45396ffb72c868731f",
+      "bytes": 1106159,
+      "sha256": "c839ffc58715e79e4940cf4f0727b4eb98b347f59f42c444ea1231556ae2e330",
       "ok": true
     },
     {
@@ -2215,8 +2329,8 @@
       "finalUrl": "https://github.com/openai/openai-agents-python/tree/64fbde5d02b42ae5f9db668eb0184cdb3fc9d775/examples/",
       "title": "openai-agents-python/examples at 64fbde5d02b42ae5f9db668eb0184cdb3fc9d775 · openai/openai-agents-python · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 222289,
-      "sha256": "fed58d28da21e5e2d3d4818576fb9bcecd8269d7ccea2f537c6ce7a160d99fab",
+      "bytes": 221875,
+      "sha256": "d05b4223aff753ceeca9c8ffc069925b9332ec585ec859443b60b1d89a05741a",
       "ok": true
     },
     {
@@ -2228,8 +2342,8 @@
       "finalUrl": "https://github.com/huggingface/smolagents/tree/96f33faaf028479119ec8d34507b47694cf14e34",
       "title": "GitHub - huggingface/smolagents at 96f33faaf028479119ec8d34507b47694cf14e34 · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 346265,
-      "sha256": "6cee00a98a210597b680a2db5b487b0337ced3e5ddd9939bfc43cc02631d32f9",
+      "bytes": 345884,
+      "sha256": "b5e16e971f51d2b2454047ccb1fe0110c963e46f920616fcb9b6232675497099",
       "ok": true
     },
     {
@@ -2242,8 +2356,8 @@
       "finalUrl": "https://github.com/huggingface/smolagents/blob/96f33faaf028479119ec8d34507b47694cf14e34/README.md",
       "title": "smolagents/README.md at 96f33faaf028479119ec8d34507b47694cf14e34 · huggingface/smolagents · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 300952,
-      "sha256": "ba7fd886000e9c6e39a4c058e133851cf2c904a4e869cc191c36704f7bb42e1f",
+      "bytes": 300560,
+      "sha256": "9d324436a168febf36ca3f287872e96ed2569c1c6ab550786c9163ec05c12923",
       "ok": true
     },
     {
@@ -2255,8 +2369,8 @@
       "finalUrl": "https://github.com/huggingface/smolagents/blob/96f33faaf028479119ec8d34507b47694cf14e34/LICENSE",
       "title": "smolagents/LICENSE at 96f33faaf028479119ec8d34507b47694cf14e34 · huggingface/smolagents · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 328927,
-      "sha256": "729bc61394b67b15c5076aba4fd825354ef39f0d3b10ff850bd9759dd3026902",
+      "bytes": 328530,
+      "sha256": "4e71b90f29c2dece43cce5b07530fcfea26eba3f3a13176a50a9957f8f4c6da2",
       "ok": true
     },
     {
@@ -2269,8 +2383,8 @@
       "finalUrl": "https://github.com/huggingface/smolagents/blob/96f33faaf028479119ec8d34507b47694cf14e34/src/smolagents/agents.py",
       "title": "smolagents/src/smolagents/agents.py at 96f33faaf028479119ec8d34507b47694cf14e34 · huggingface/smolagents · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 918949,
-      "sha256": "d4c02460da97da876796a34a46cbe175f1bf7e55f9dd534d54cef0b6d7b9702d",
+      "bytes": 918561,
+      "sha256": "b19362c8ac3d930ae1e0f828fe58bac6b917084b4a004065fe813bf392a07797",
       "ok": true
     },
     {
@@ -2282,8 +2396,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/tree/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab",
       "title": "GitHub - langchain-ai/langgraph at b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 271254,
-      "sha256": "1c6c2cd5e87aa4622247e9326b421eadde6105cb146a612e70445911baa681ef",
+      "bytes": 270867,
+      "sha256": "20aac8c7f0ce45c83b23cb69665df47bed6d959a20573996265940f7e45d3977",
       "ok": true
     },
     {
@@ -2295,8 +2409,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab/README.md",
       "title": "langgraph/README.md at b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 220465,
-      "sha256": "fc496023af3c7edccf008bbc6fca8ada37a374e447be4718895d7898888cb467",
+      "bytes": 220076,
+      "sha256": "b4d7588969de8e4dcb0203a16ad4cdb2f6c21604971b9f8ba976c99100d7c9f0",
       "ok": true
     },
     {
@@ -2308,8 +2422,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab/LICENSE",
       "title": "langgraph/LICENSE at b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 179081,
-      "sha256": "22aab689368720a5d3b5586fc592d81a36c21c8dfc5a4ea70792579ffa8a5038",
+      "bytes": 178691,
+      "sha256": "7828bdc85fe85f93187aafd6f2ec298c558f003b9ba8a0951b0810c7f8a53b9e",
       "ok": true
     },
     {
@@ -2322,8 +2436,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab/libs/langgraph/langgraph/types.py",
       "title": "langgraph/libs/langgraph/langgraph/types.py at b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 803089,
-      "sha256": "4dc7a86ed1987896f03300ae0fa3643e35faf66db95d438174b6f5809e28015a",
+      "bytes": 802700,
+      "sha256": "739c1329cdd1b585efd48e3a535164285c45360796aba4d7fa531d5191940b09",
       "ok": true
     },
     {
@@ -2336,8 +2450,8 @@
       "finalUrl": "https://github.com/langchain-ai/langgraph/blob/b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab/libs/langgraph/langgraph/pregel/main.py",
       "title": "langgraph/libs/langgraph/langgraph/pregel/main.py at b4cb0f19e3d8984e8a57f85667b8d1bec018f0ab · langchain-ai/langgraph · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 1110124,
-      "sha256": "2cf28b3cc29c8bd2d12296a86b70235972f2bfd627164a15c89ba5c001f8d6af",
+      "bytes": 1109735,
+      "sha256": "9354d149088645ac931d5da2aaadb10055a5be5b2ac243f71eb59f0fdc60abd9",
       "ok": true
     },
     {
@@ -2349,8 +2463,8 @@
       "finalUrl": "https://github.com/run-llama/llama_index/tree/baeabbfe26241a6916e13e2a8c8156a02e0602cd",
       "title": "GitHub - run-llama/llama_index at baeabbfe26241a6916e13e2a8c8156a02e0602cd · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 351832,
-      "sha256": "b4fd8e81bdfcb7a09cb206cb2a53a295b45536af709a99be476f6be8d3ea31c7",
+      "bytes": 351455,
+      "sha256": "68cc4fb4d925dafcc1a1d49c84d100edf5f30ff1b52cd5e48c797c3edbcae2f1",
       "ok": true
     },
     {
@@ -2363,8 +2477,8 @@
       "finalUrl": "https://github.com/run-llama/llama_index/blob/baeabbfe26241a6916e13e2a8c8156a02e0602cd/README.md",
       "title": "llama_index/README.md at baeabbfe26241a6916e13e2a8c8156a02e0602cd · run-llama/llama_index · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 277916,
-      "sha256": "e7d6be0e9bdb24adac529d1c328ca7c49b26f76f989ebf48f1cf6d6156117099",
+      "bytes": 277537,
+      "sha256": "54aeb334315744e3f573810848f4fb7cc58c62dbc31b396ba0c26621de69d947",
       "ok": true
     },
     {
@@ -2376,8 +2490,8 @@
       "finalUrl": "https://github.com/run-llama/llama_index/blob/baeabbfe26241a6916e13e2a8c8156a02e0602cd/LICENSE",
       "title": "llama_index/LICENSE at baeabbfe26241a6916e13e2a8c8156a02e0602cd · run-llama/llama_index · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 181479,
-      "sha256": "0a9eedf6aae2ae30148170de37ed3a14cfea30382818a201ed11dda1ac5c582d",
+      "bytes": 181103,
+      "sha256": "eee3b3ea70ccd0b87a297fec5f2ab97a3662f93181ec81202e92a266768bc50c",
       "ok": true
     },
     {
@@ -2389,8 +2503,8 @@
       "finalUrl": "https://github.com/run-llama/llama_index/tree/baeabbfe26241a6916e13e2a8c8156a02e0602cd/llama-index-core/",
       "title": "llama_index/llama-index-core at baeabbfe26241a6916e13e2a8c8156a02e0602cd · run-llama/llama_index · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 188743,
-      "sha256": "2b13e584d8076b512b4009ce77f859edd4e5bcc8f26783bd4c9f7f3090bbb3f2",
+      "bytes": 188371,
+      "sha256": "83342506ce8c21873e1b28aa0e071091c0c663171c1eeaeb76094508262965f4",
       "ok": true
     },
     {
@@ -2402,8 +2516,8 @@
       "finalUrl": "https://github.com/langgenius/dify/tree/ea974667af5e7674e6380dbb12466b66c2490fc8",
       "title": "GitHub - langgenius/dify at ea974667af5e7674e6380dbb12466b66c2490fc8 · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 403258,
-      "sha256": "00c82856de3427ee0f414f25becf8ad3e0ff53c392403c4003f6f1e892139e8b",
+      "bytes": 402881,
+      "sha256": "f8d581e902ed989bd8ac3d8191d659cd763d730fd148f50fa78f2d955167c7eb",
       "ok": true
     },
     {
@@ -2416,8 +2530,8 @@
       "finalUrl": "https://github.com/langgenius/dify/blob/ea974667af5e7674e6380dbb12466b66c2490fc8/README.md",
       "title": "dify/README.md at ea974667af5e7674e6380dbb12466b66c2490fc8 · langgenius/dify · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 290738,
-      "sha256": "676ab35ec7179ebad51f2643476a9d791ae5176503a758d34fe4e5cd34ce72ed",
+      "bytes": 290340,
+      "sha256": "37e40ecc0fff3af03d8949c71fe8f2630e1ea3c4ecdbc24942257e6f60fa5571",
       "ok": true
     },
     {
@@ -2430,8 +2544,8 @@
       "finalUrl": "https://github.com/langgenius/dify/blob/ea974667af5e7674e6380dbb12466b66c2490fc8/LICENSE",
       "title": "dify/LICENSE at ea974667af5e7674e6380dbb12466b66c2490fc8 · langgenius/dify · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 183421,
-      "sha256": "a7ba78691de62eb19eb3a2031f04071bd29d7461387cb9077f6f2c1db6d3e5b3",
+      "bytes": 183032,
+      "sha256": "4fd7efcb12a215fcd322630dbce6d476f621d6fd15e0fe4d84ead78b5b504456",
       "ok": true
     },
     {
@@ -2443,8 +2557,8 @@
       "finalUrl": "https://github.com/langgenius/dify/tree/ea974667af5e7674e6380dbb12466b66c2490fc8/api/",
       "title": "dify/api at ea974667af5e7674e6380dbb12466b66c2490fc8 · langgenius/dify · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 331313,
-      "sha256": "f575fa48e906b977fbab786b4b13ec498407baf76683b871065e163caf99a3b8",
+      "bytes": 330927,
+      "sha256": "5fdcf4957ea9b09ec80ef33bc29dac4f3e5613204fe7f5c02cb84b22c1cbb9e8",
       "ok": true
     },
     {
@@ -2456,8 +2570,8 @@
       "finalUrl": "https://github.com/langgenius/dify/tree/ea974667af5e7674e6380dbb12466b66c2490fc8/web/",
       "title": "dify/web at ea974667af5e7674e6380dbb12466b66c2490fc8 · langgenius/dify · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 328474,
-      "sha256": "e4755d17f9ea098c79fff3a0196af1d84d556d7125e9c9204b9d1286e9511467",
+      "bytes": 328092,
+      "sha256": "b5edfff19853e87691d70d94e97a3c3f3178629cca6e8364bd4b06e99e1739f0",
       "ok": true
     },
     {
@@ -2469,8 +2583,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/tree/592f14574184400a812584a92870a45b54e92234",
       "title": "GitHub - langfuse/langfuse at 592f14574184400a812584a92870a45b54e92234 · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 625411,
-      "sha256": "da54a989bb99526747f8f2d0b12fdce3bd6aa4d413782bcfab9e3f7edb09f6ba",
+      "bytes": 625044,
+      "sha256": "210a064f3f94a041b0678bb6511fa20d339d9447488be72a89d7952ba32d0c02",
       "ok": true
     },
     {
@@ -2483,8 +2597,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/592f14574184400a812584a92870a45b54e92234/README.md",
       "title": "langfuse/README.md at 592f14574184400a812584a92870a45b54e92234 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 610137,
-      "sha256": "edc72b37ca983ae539c47ac096e701114e8d682546cc405bfe8f05e6c1ec0f6e",
+      "bytes": 609749,
+      "sha256": "e00b5e62a2d68bc6a609005f0955fd164a14f2e245e92755f8371b8cb652abde",
       "ok": true
     },
     {
@@ -2497,8 +2611,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/592f14574184400a812584a92870a45b54e92234/LICENSE",
       "title": "langfuse/LICENSE at 592f14574184400a812584a92870a45b54e92234 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 185173,
-      "sha256": "ec1d499e389b84d30d40e6a989b0bce35574c15c2ba0d09f62cd922150e07c8e",
+      "bytes": 184783,
+      "sha256": "f79cc2035cc78f869d283a4270db33fe61e2093c4a585bed7957f0258a8e918e",
       "ok": true
     },
     {
@@ -2510,8 +2624,8 @@
       "finalUrl": "https://github.com/langfuse/langfuse/blob/592f14574184400a812584a92870a45b54e92234/ee/LICENSE",
       "title": "langfuse/ee/LICENSE at 592f14574184400a812584a92870a45b54e92234 · langfuse/langfuse · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 196485,
-      "sha256": "0499211f7db4e28d874d70c2f61be76595a8ec2165bbb2ba3fa6931080ad87bc",
+      "bytes": 196101,
+      "sha256": "c66b785325aac935df3f2e35b59096dc6c8f7a87d28b984181cf6a67a923e671",
       "ok": true
     },
     {
@@ -2523,8 +2637,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/tree/e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe",
       "title": "GitHub - promptfoo/promptfoo at e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 391005,
-      "sha256": "993dad856b94ad2f8710a00217395568ee73b595a389dcc133b455758c2c6554",
+      "bytes": 390628,
+      "sha256": "fba239e408bc58ccc5465079b4006cb78fe2e0114ab7a165ffb1a8f4b6aa16b0",
       "ok": true
     },
     {
@@ -2537,8 +2651,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/blob/e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe/README.md",
       "title": "promptfoo/README.md at e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 220073,
-      "sha256": "e410dcbe83479bd6564fe2cb6756adb09d51adfee9d787c96b69c8ba7236fb2c",
+      "bytes": 219674,
+      "sha256": "7f66fc0cbdfcb6854204fef9b165adca68cd8e24b14f60ec94c8e1383ad1c455",
       "ok": true
     },
     {
@@ -2550,8 +2664,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/blob/e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe/LICENSE",
       "title": "promptfoo/LICENSE at e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 181876,
-      "sha256": "c805b3fd8739204e3f5369b9bbbe56336e90f3c01d9059943adbcd174d6b4d63",
+      "bytes": 181493,
+      "sha256": "31595b92dbccbb447d3700c9bfb8bd34dd6601d3279eda70cd6150db43f661d7",
       "ok": true
     },
     {
@@ -2563,8 +2677,8 @@
       "finalUrl": "https://github.com/promptfoo/promptfoo/tree/e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe/examples/",
       "title": "promptfoo/examples at e4ecd0e48b08aedebe186b2ee868b0f31c62e3fe · promptfoo/promptfoo · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 430156,
-      "sha256": "24fc3bcdb5c978ad88050bfd522d7a57271a36c20a602a634d3fbd56e0834110",
+      "bytes": 429792,
+      "sha256": "b74dfabd756e70c204baccf5ad00513e48fcb28d4cec9ee67a994311368f7511",
       "ok": true
     },
     {
@@ -2576,8 +2690,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/tree/01de1979b22b8ee9d877be3c4b1a7f588ba1d662",
       "title": "GitHub - microsoft/agent-framework at 01de1979b22b8ee9d877be3c4b1a7f588ba1d662 · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 373916,
-      "sha256": "21ab8b38f9224388c8363f520d917dd1b7aa117881f47b00ee613866f4c8b4dd",
+      "bytes": 373524,
+      "sha256": "edec2855b5abe633162eb13b84dff2dd09842f109627fd396ea390a1f5024a1e",
       "ok": true
     },
     {
@@ -2590,8 +2704,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/blob/01de1979b22b8ee9d877be3c4b1a7f588ba1d662/README.md",
       "title": "agent-framework/README.md at 01de1979b22b8ee9d877be3c4b1a7f588ba1d662 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 318443,
-      "sha256": "2cba5e8612787c1431cf40ec48a71cf7488354b4cfdd63cc732f6cc034bfa175",
+      "bytes": 318058,
+      "sha256": "db05a96f3b4ca9f6a4fb7ad5fecedd89953c2c1cf2a835aebd56ce0d0ef770b8",
       "ok": true
     },
     {
@@ -2603,8 +2717,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/blob/01de1979b22b8ee9d877be3c4b1a7f588ba1d662/LICENSE",
       "title": "agent-framework/LICENSE at 01de1979b22b8ee9d877be3c4b1a7f588ba1d662 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 182920,
-      "sha256": "caf327a497cdcc62c941d67660465be28f0b2b4f7ddde7cfa31281d48e8073fd",
+      "bytes": 182526,
+      "sha256": "fd2a98d341c83054eea21c7db79be9de5ac719da5eb84ce335bca5975112399e",
       "ok": true
     },
     {
@@ -2616,8 +2730,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/tree/01de1979b22b8ee9d877be3c4b1a7f588ba1d662/python/samples/02-agents/",
       "title": "agent-framework/python/samples/02-agents at 01de1979b22b8ee9d877be3c4b1a7f588ba1d662 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 230727,
-      "sha256": "4660613952a2e3e8ca5306f5b6b720f537d1952b2e9e95a15e5926580cc2e85f",
+      "bytes": 230350,
+      "sha256": "fea9c8d5c33559af74948e670b86e5720c5274565b7252383e2d4edb0c6993f0",
       "ok": true
     },
     {
@@ -2629,8 +2743,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/tree/01de1979b22b8ee9d877be3c4b1a7f588ba1d662/python/samples/03-workflows/",
       "title": "agent-framework/python/samples/03-workflows at 01de1979b22b8ee9d877be3c4b1a7f588ba1d662 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 331837,
-      "sha256": "d77f0f19f9053d644e3b307f0d78d489294b3c90fd8e195de4e72cfefec40c32",
+      "bytes": 331458,
+      "sha256": "7dc6dfa8a9ef0c816a548e4a71618f513ffdfa04d2f95d07133ff72bb2b724cb",
       "ok": true
     },
     {
@@ -2642,8 +2756,8 @@
       "finalUrl": "https://github.com/microsoft/agent-framework/tree/01de1979b22b8ee9d877be3c4b1a7f588ba1d662/dotnet/samples/",
       "title": "agent-framework/dotnet/samples at 01de1979b22b8ee9d877be3c4b1a7f588ba1d662 · microsoft/agent-framework · GitHub",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 219032,
-      "sha256": "77ca831ebf1075d791c6b5ead029b4a800f50d84b4c310ba2603d32f617c75f9",
+      "bytes": 218645,
+      "sha256": "f1ead67f9569f65ddbc7941d22baa49232873d346b49d380f2fab7ed4deff20a",
       "ok": true
     },
     {
@@ -2655,97 +2769,75 @@
       "finalUrl": "https://learn.chatgpt.com/docs/sites/publishing-and-sharing",
       "title": "Publish and share | ChatGPT Learn",
       "contentType": "text/html; charset=utf-8",
-      "bytes": 424605,
-      "sha256": "d2fbef162cb68d318ae77d34e0e51850aa68d8575ad6d965bd2f7c03626290ae",
+      "bytes": 427011,
+      "sha256": "f1935f466104b944c9de8e1db8fb8f387cb01469722d5b3ad27092dfba3e2fd4",
       "ok": true
     },
     {
-      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
+      "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0",
       "usedBy": [
-        "openai-live-12-model"
+        "maf-129-release"
       ],
       "ok": true,
       "httpStatus": 200,
-      "finalUrl": "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
-      "bytes": 1661,
-      "sha256": "5e97c7865cbabc05abfdb27eac595db243a73bcb771b7c37b083e9478f826de0"
+      "finalUrl": "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0",
+      "bytes": 166629,
+      "sha256": "98b1030b1e3b9a9318be0efaa858787bc3692563be284b77cce1c784d7250ee2"
     },
     {
-      "url": "https://developers.openai.com/api/docs/guides/voice-webrtc?api=live#share-video",
+      "url": "https://github.com/microsoft/agent-framework/blob/cfb601ed0db8b41c6834a85b1d7062af8f28d528/docs/decisions/0062-python-agent-loop-budgets.md",
       "usedBy": [
-        "openai-live-webrtc-video"
+        "maf-129-budget-design"
       ],
       "ok": true,
       "httpStatus": 200,
-      "finalUrl": "https://developers.openai.com/api/docs/guides/voice-webrtc?api=live#share-video",
-      "bytes": 1009836,
-      "sha256": "a10af1b4a9c79060e23129741dda45506975427c5a55dcf01d13c3e0ee9e5a8c"
+      "finalUrl": "https://github.com/microsoft/agent-framework/blob/cfb601ed0db8b41c6834a85b1d7062af8f28d528/docs/decisions/0062-python-agent-loop-budgets.md",
+      "bytes": 206496,
+      "sha256": "bd42d5eaa4938b8d05d594ff70bf21a09cb7be06bef5df9f18ce9f83498f19ae"
     },
     {
-      "url": "https://developers.openai.com/api/docs/guides/live-delegation.md",
+      "url": "https://github.com/microsoft/agent-framework/blob/cfb601ed0db8b41c6834a85b1d7062af8f28d528/python/packages/core/tests/core/test_harness_loop.py",
       "usedBy": [
-        "openai-live-delegation-media"
+        "maf-129-budget-tests"
       ],
       "ok": true,
       "httpStatus": 200,
-      "finalUrl": "https://developers.openai.com/api/docs/guides/live-delegation.md",
-      "bytes": 61228,
-      "sha256": "da14dfe90fe4f006c7f63e0df23fbf4f718b46a6dd80c2921f04b0a4eb1a1318"
+      "finalUrl": "https://github.com/microsoft/agent-framework/blob/cfb601ed0db8b41c6834a85b1d7062af8f28d528/python/packages/core/tests/core/test_harness_loop.py",
+      "bytes": 1109471,
+      "sha256": "f0213a09012e20edf6e503b18d2a8e84aaf0c4fcbb2de4091638e6c2a8d3d821"
     },
     {
-      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
       "usedBy": [
-        "sdk-028-release"
+        "sdk-029-release"
       ],
       "ok": true,
       "httpStatus": 200,
-      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
-      "bytes": 186554,
-      "sha256": "dea9de72c3752fb0ce140c17227025e4961cf3c6a20a9440a6192fe431680519"
+      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0",
+      "bytes": 176367,
+      "sha256": "6326e028cca46460f87ae560b98fc64f856e75d8d0dad8fdb789a538fa474f47"
     },
     {
-      "url": "https://github.com/openai/openai-agents-python/pull/6658",
+      "url": "https://github.com/openai/openai-agents-python/commit/b939078e317553e9a316ce3c1151a53efb17eadb",
       "usedBy": [
-        "sdk-028-mcp-renewal"
+        "sdk-029-stream-write-change"
       ],
       "ok": true,
       "httpStatus": 200,
-      "finalUrl": "https://github.com/openai/openai-agents-python/pull/6658",
-      "bytes": 369649,
-      "sha256": "8ef20d1cbf817e8d0b6d57499531da7ea7ab19249921bad4055937417bf8f4bc"
+      "finalUrl": "https://github.com/openai/openai-agents-python/commit/b939078e317553e9a316ce3c1151a53efb17eadb",
+      "bytes": 345959,
+      "sha256": "ce1bd2ee72e960140f9bf91890ee1e1f92326bb1cc11e7ac5357bc03a20ad8f7"
     },
     {
-      "url": "https://github.com/openai/openai-agents-python/blob/bc66eb31a815c818e1b5c22a712114dfd0e725a2/tests/mcp/test_streamable_http_session_recovery.py",
+      "url": "https://github.com/openai/openai-agents-python/blob/853434bcd78ca542363ead8504d20cd56a49d011/tests/test_run_impl_resume_paths.py",
       "usedBy": [
-        "sdk-028-mcp-renewal-tests"
+        "sdk-029-stream-write-tests"
       ],
       "ok": true,
       "httpStatus": 200,
-      "finalUrl": "https://github.com/openai/openai-agents-python/blob/bc66eb31a815c818e1b5c22a712114dfd0e725a2/tests/mcp/test_streamable_http_session_recovery.py",
-      "bytes": 928193,
-      "sha256": "5de8875117c2b7b6fc9ab4ebfa4cfb2fd007a1c201820ed0262b483f30425a31"
-    },
-    {
-      "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
-      "usedBy": [
-        "sdk-alpha7-release"
-      ],
-      "ok": true,
-      "httpStatus": 200,
-      "finalUrl": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.7",
-      "bytes": 185524,
-      "sha256": "5ba67cb15e348ecb746fa4bb1b93f081e02c03ade5b4d63c4dd2a221a442514a"
-    },
-    {
-      "url": "https://github.com/openai/openai-agents-python/blob/cd4bbb420976627d2b9a59a1a35636b148581493/src/openai_agents/codex/extensions/mcp.py",
-      "usedBy": [
-        "sdk-alpha7-mcp-output-source"
-      ],
-      "ok": true,
-      "httpStatus": 200,
-      "finalUrl": "https://github.com/openai/openai-agents-python/blob/cd4bbb420976627d2b9a59a1a35636b148581493/src/openai_agents/codex/extensions/mcp.py",
-      "bytes": 550559,
-      "sha256": "78511f5466237d2d2e36025ea8aca5d2dd1a5e96bdebcae662279c59f18d41a4"
+      "finalUrl": "https://github.com/openai/openai-agents-python/blob/853434bcd78ca542363ead8504d20cd56a49d011/tests/test_run_impl_resume_paths.py",
+      "bytes": 1219358,
+      "sha256": "dc3578eea5e89d16d20cb24f82fe74c390d7a31b67f6b4039ddf2abbd3d6ac93"
     }
   ]
 }

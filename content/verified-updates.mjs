@@ -3,7 +3,8 @@ import { updateDate as december10, updates as december10Updates } from './update
 import { updateDate as december14, updates as december14Updates } from './updates-2026-12-14.mjs';
 import { updateDate as december17, updates as december17Updates } from './updates-2026-12-17.mjs';
 import { updateDate as december20, updates as december20Updates } from './updates-2026-12-20.mjs';
-import { updateDate, updates } from './updates-2026-12-23.mjs';
+import { updateDate as december23, updates as december23Updates } from './updates-2026-12-23.mjs';
+import { updateDate, updates } from './updates-2026-12-26.mjs';
 
 export { updateDate };
 export const validationReport = '/downloads/validation-' + updateDate + '.md';
@@ -99,7 +100,7 @@ export const interviewSupplements={
  }],
 };
 
-for (const [date, batch] of [[december7, december7Updates], [december10, december10Updates], [december14, december14Updates], [december17, december17Updates], [december20, december20Updates], [updateDate, updates]]) {
+for (const [date, batch] of [[december7, december7Updates], [december10, december10Updates], [december14, december14Updates], [december17, december17Updates], [december20, december20Updates], [december23, december23Updates], [updateDate, updates]]) {
   const report = '/downloads/validation-' + date + '.md';
   for (const { lesson, interview, ...item } of batch) {
     const refs = [...new Set(item.sections.flatMap(section => section.refs))];
@@ -147,4 +148,8 @@ export const updateNotes = `
 ## 2026-12-23 课程补充
 
 第 15、20 课更新流式会话首条输入的恢复条件与 Agent 循环预算实验功能。两道原创题附条件、参考答案和测试入口。[本期验证记录](validation-2026-12-23.md)记录固定版本和用例范围。
+
+## 2026-12-26 课程补充
+
+第 15、31 课更新 LangGraph 预览消息通道迁移与 Dify 滚动升级恢复顺序，并加入两道原创面试题。[本期验证记录](validation-2026-12-26.md)附适用版本、测试范围和来源。
 `;

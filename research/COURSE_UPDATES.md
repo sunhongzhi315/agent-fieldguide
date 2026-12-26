@@ -49,3 +49,7 @@
 ## 2026-12-23
 
 第 15、20 课及原创面试题增加流式会话写入未确认后的恢复，以及 Agent 循环预算。后者来自上次的待验证清单，AgentBudget 功能标为预览版。[本期验证记录](validation/2026-12-23/report.md)及[来源登记](verified-updates-2026-12-23.json)列出发行版本、确认范围和复现步骤。
+
+## 2026-12-26
+
+第 15、31 课及原创面试题补充 LangGraph 消息通道迁移和 Dify 滚动升级。LangGraph TranscriptChannel 标为预览版，附新旧组合的测试结果。Dify 案例以官方升级合同为依据。[验证记录](validation/2026-12-26/report.md) · [来源登记](verified-updates-2026-12-26.json)
